@@ -1,0 +1,30 @@
+# keys and secrets
+*.key
+*.keys
+*.sk
+*.pk
+*.evk
+*_key*
+keys/
+secrets/
+.env
+.env.*
+
+# model checkpoints
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+checkpoints/
+
+# build output
+build/
+
+# raw result temp files
+results/raw/*.tmp
+
+# python / tools
+__pycache__/
+*.pyc
+.venv/
