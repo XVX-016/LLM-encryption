@@ -31,3 +31,9 @@ target_link_libraries(t1_3_toy PRIVATE fideslib::fideslib)
 
 add_executable(t1_4_probe t1_4_probe.cpp)
 target_link_libraries(t1_4_probe PRIVATE fideslib::fideslib)
+
+add_executable(t1_4b_probe t1_4b_probe.cpp)
+target_link_libraries(t1_4b_probe PRIVATE fideslib::fideslib)
+
+add_executable(t1_4c_probe t1_4c_probe.cpp)
+target_link_libraries(t1_4c_probe PRIVATE fideslib::fideslib)

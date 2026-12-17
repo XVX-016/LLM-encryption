@@ -1,0 +1,52 @@
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+Rotation index 0/ -8not found.
+T14C tag=toy0 sec=INSECURE_TOY (HEStd_NotSet) depth=29 nkeys=0 gpu_mb=2355.5 smi_mb=1357 rss_mb=2000.92 hmult_median_ms=5.66767 hrotate_median_ms=-1 rot_shift=0 hr_ok=0
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=toy4 sec=INSECURE_TOY (HEStd_NotSet) depth=29 nkeys=4 gpu_mb=2355.5 smi_mb=1357 rss_mb=2585.23 hmult_median_ms=5.84096 hrotate_median_ms=5.24906 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=toy8 sec=INSECURE_TOY (HEStd_NotSet) depth=29 nkeys=8 gpu_mb=3379.5 smi_mb=2381 rss_mb=3182.11 hmult_median_ms=5.70538 hrotate_median_ms=5.15673 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=toy16 sec=INSECURE_TOY (HEStd_NotSet) depth=29 nkeys=16 gpu_mb=4403.5 smi_mb=3405 rss_mb=4438.98 hmult_median_ms=5.67514 hrotate_median_ms=5.27391 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=toy24 sec=INSECURE_TOY (HEStd_NotSet) depth=29 nkeys=24 gpu_mb=5427.5 smi_mb=4429 rss_mb=5592.95 hmult_median_ms=5.825 hrotate_median_ms=5.30664 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=toy32 sec=INSECURE_TOY (HEStd_NotSet) depth=29 nkeys=32 gpu_mb=6451.5 smi_mb=5453 rss_mb=6786.98 hmult_median_ms=8.50803 hrotate_median_ms=5.65874 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=toy48 sec=INSECURE_TOY (HEStd_NotSet) depth=29 nkeys=48 gpu_mb=8187.5 smi_mb=7917 rss_mb=9251.24 hmult_median_ms=61.2387 hrotate_median_ms=53.8999 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+Rotation index 0/ -8not found.
+T14C tag=128_0 sec=HEStd_128_classic depth=24 nkeys=0 gpu_mb=2487.5 smi_mb=1489 rss_mb=3020.38 hmult_median_ms=9.89973 hrotate_median_ms=-1 rot_shift=0 hr_ok=0
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=128_4 sec=HEStd_128_classic depth=24 nkeys=4 gpu_mb=3511.5 smi_mb=2513 rss_mb=4029.5 hmult_median_ms=9.93983 hrotate_median_ms=8.97931 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=128_8 sec=HEStd_128_classic depth=24 nkeys=8 gpu_mb=4535.5 smi_mb=3537 rss_mb=5095.62 hmult_median_ms=9.84238 hrotate_median_ms=9.11875 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=128_16 sec=HEStd_128_classic depth=24 nkeys=16 gpu_mb=6583.5 smi_mb=5585 rss_mb=7097 hmult_median_ms=12.6691 hrotate_median_ms=9.05906 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=128_24 sec=HEStd_128_classic depth=24 nkeys=24 gpu_mb=8187.5 smi_mb=7633 rss_mb=9128.25 hmult_median_ms=16.5386 hrotate_median_ms=20.4192 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=128_32 sec=HEStd_128_classic depth=24 nkeys=32 gpu_mb=8187.5 smi_mb=7921 rss_mb=11192 hmult_median_ms=184.309 hrotate_median_ms=167.89 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=128_48 sec=HEStd_128_classic depth=24 nkeys=48 gpu_mb=8187.5 smi_mb=7921 rss_mb=11285.4 hmult_median_ms=187.365 hrotate_median_ms=160.316 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=toy32_shared sec=INSECURE_TOY (HEStd_NotSet) depth=29 nkeys=32 gpu_mb=6451.5 smi_mb=5453 rss_mb=6760.1 hmult_median_ms=7.7544 hrotate_median_ms=5.45691 rot_shift=1 hr_ok=1
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T14C tag=128_16_shared sec=HEStd_128_classic depth=24 nkeys=16 gpu_mb=6583.5 smi_mb=5585 rss_mb=7117.75 hmult_median_ms=9.84244 hrotate_median_ms=9.02184 rot_shift=1 hr_ok=1
