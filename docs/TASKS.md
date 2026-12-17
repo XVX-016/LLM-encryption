@@ -10,7 +10,7 @@ Accept: delta sentence approved.
 - T1.1 [GPU] Provision GPU box; record versions in docs/ENV.md.
 - T1.2 [GPU] Build OpenFHE + chosen GPU backend; their own tests pass. Fill the Commands section of AGENTS.md.
 - T1.3 [GPU] Encrypt a vector, compute dot product + a polynomial on GPU, decrypt; compare with NumPy; log error and latency.
-- T1.4 [GPU] Measure peak GPU memory for key generation, one multiplication, and one rotation at the parameter set you'd use; this decides whether BERT-Tiny fits on 8 GB or headline runs need a rented A100.
+- T1.4 [GPU] Memory probe: measure peak GPU memory and time for context init, keygen with relinearization key, N rotation keys, one HMult, one HRotate, at FIDESlib's default parameter set. Accept: table of measured values in results/raw/, no estimates.
 Accept: CPU and GPU paths match NumPy within tolerance; one JSONL record each.
 
 ## M2 Plaintext model and FHE-friendly variant
