@@ -1,7 +1,8 @@
 # STATUS (agent: keep to 10 lines, overwrite each session)
-Milestone/task: M0 / T0.1b PDF rows done (FIDESlib, Perseus, 2026/1849, Cheddar) + HEaaN openness check
-Done: Filled FIDESlib row + notes (transformer ops, [N,L,Δ,dnum], key sizes), Perseus from ePrint PDF, 2026/1849 from ePrint PDF, Cheddar from arXiv v2; checked HEaaN not open (GPU version on request, non-commercial).
-Broken / blocked: none.
-Next: Human: run nvidia-smi to confirm RTX 4060 laptop VRAM, note laptop RAM, and spot-check new rows against PDFs; then draft and approve the one-sentence delta (T0.3). M0 is accepted after that.
-Decisions made by human: backend = FIDESlib; hardware = RTX 4060 laptop GPU (VRAM to confirm with nvidia-smi); Cheddar repo states a 16 GB GPU minimum, so it cannot run on this GPU: citation-only, use published numbers, flag different hardware; seed label renamed.
-Open questions: VRAM, delta sentence, model + dataset (M2).
+Milestone/task: M1 / T1.1 skipped on this CPU-only machine; remaining tasks tagged [CPU-OK]/[GPU]
+Done: Added [CPU-OK]/[GPU] tags to each remaining task in docs/TASKS.md, and added T1.4 (peak GPU memory probe, [GPU]).
+Broken / blocked: this Windows box has no NVIDIA GPU; T1.1 and all [GPU] tasks are blocked here; no CUDA installed here.
+Next: Run [GPU] tasks on the RTX 4060 laptop after pulling from GitHub; this machine can run only [CPU-OK] tasks.
+Machine: this Windows box = CPU-only (Intel UHD 770, 32 GB RAM, no NVIDIA GPU); RTX 4060 laptop = separate GPU machine. [GPU] tasks run there; [CPU-OK] tasks can run here.
+Decisions made by human: backend = FIDESlib; hardware = RTX 4060 laptop GPU (VRAM to confirm on that machine); Cheddar citation-only (16 GB GPU minimum, cannot run on RTX 4060); GPU work only on laptop; seed label renamed.
+Open questions: VRAM (on laptop), delta sentence (not recorded here), model + dataset (M2).
