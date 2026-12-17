@@ -1,10 +1,13 @@
 #include <fideslib.hpp>
 
 #include <cuda_runtime.h>
+#include <unistd.h>
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -12,6 +15,35 @@
 #include <vector>
 
 using namespace fideslib;
+
+static double gpu_used_mb() {
+    size_t freeb = 0, total = 0;
+    cudaMemGetInfo(&freeb, &total);
+    return (double)(total - freeb) / (1024.0 * 1024.0);
+}
+
+static double host_rss_mb() {
+    std::ifstream in("/proc/self/statm");
+    long size = 0, resident = 0;
+    if (!(in >> size >> resident)) return -1.0;
+    long page = sysconf(_SC_PAGESIZE);
+    return (double)resident * (double)page / (1024.0 * 1024.0);
+}
+
+static double meminfo_mb(const char* key) {
+    std::ifstream in("/proc/meminfo");
+    std::string line;
+    while (std::getline(in, line)) {
+        if (line.rfind(key, 0) == 0) {
+            double kb = 0.0;
+            if (sscanf(line.c_str() + strlen(key), "%lf", &kb) == 1) return kb / 1024.0;
+        }
+    }
+    return -1.0;
+}
+
+static double host_avail_mb() { return meminfo_mb("MemAvailable:"); }
+static double host_total_mb() { return meminfo_mb("MemTotal:"); }
 
 static std::string gpu_clock_temp() {
     char buf[256];
@@ -30,12 +62,6 @@ static std::string gpu_clock_temp() {
     return "\"gpu_clock_mhz\":null,\"gpu_temp_c\":null";
 }
 
-static double used_mb() {
-    size_t freeb = 0, total = 0;
-    cudaMemGetInfo(&freeb, &total);
-    return (double)(total - freeb) / (1024.0 * 1024.0);
-}
-
 static std::vector<int> load_shifts(const std::string& path) {
     std::vector<int> v;
     std::ifstream in(path);
@@ -44,9 +70,20 @@ static std::vector<int> load_shifts(const std::string& path) {
     return v;
 }
 
+static void step(const char* name, size_t keys = 0) {
+    std::cerr << "STEP " << name;
+    if (keys) std::cerr << " keys=" << keys;
+    std::cerr << " gpu_mb=" << gpu_used_mb()
+              << " host_rss_mb=" << host_rss_mb()
+              << " host_avail_mb=" << host_avail_mb()
+              << std::endl;
+}
+
 int main() {
     setbuf(stdout, nullptr);
     setbuf(stderr, nullptr);
+    std::cerr << "HOST total_mb=" << host_total_mb() << std::endl;
+
     const uint32_t multDepth = 29;
     const uint32_t scaleModSize = 59;
     const uint32_t firstModSize = 60;
@@ -67,25 +104,52 @@ int main() {
     parameters.SetNumLargeDigits(numLargeDigits);
     parameters.SetDevices({0});
 
-    double m_context = 0, m_keygen = 0, m_rot = 0, m_hmult = 0, m_hrot = 0, m_boot = 0;
-    std::string bootStatus = "not_tried";
-    size_t nshifts = 0;
+    auto allShifts = load_shifts("results/raw/t1_4_shifts.txt");
+    size_t totalShifts = allShifts.size();
+    auto shifts = allShifts;
+    if (const char* e = getenv("T14_MAX_KEYS")) {
+        size_t k = (size_t)atoi(e);
+        if (k > 0 && k < shifts.size()) shifts.resize(k);
+    }
+    size_t chunk = 16;
+    if (const char* e = getenv("T14_CHUNK")) {
+        size_t k = (size_t)atoi(e);
+        if (k > 0) chunk = k;
+    }
 
-    // context init
+    double g_context = 0, r_context = 0;
+    double g_keygen = 0, r_keygen = 0;
+    double g_rot = 0, r_rot = 0;
+    double g_load = 0, r_load = 0;
+    double g_hmult = 0, r_hmult = 0;
+    double g_hrot = 0, r_hrot = 0;
+    double g_boot = 0, r_boot = 0;
+    std::string bootStatus = "not_tried";
+
     CryptoContext<DCRTPoly> cc = GenCryptoContext(parameters);
-    m_context = used_mb();
-    std::cerr << "STEP context_init used_mb=" << m_context << std::endl;
+    g_context = gpu_used_mb(); r_context = host_rss_mb();
+    step("context_init");
+
     cc->Enable(PKE);
     cc->Enable(KEYSWITCH);
     cc->Enable(LEVELEDSHE);
 
-    // keygen incl relinearization key
     auto keys = cc->KeyGen();
     cc->EvalMultKeyGen(keys.secretKey);
-    m_keygen = used_mb();
-    std::cerr << "STEP keygen used_mb=" << m_keygen << std::endl;
+    g_keygen = gpu_used_mb(); r_keygen = host_rss_mb();
+    step("keygen");
 
-    // bootstrap keygen attempt (before LoadContext)
+    // Rotation keys, in chunks, so the last printed line shows memory before any kill.
+    for (size_t i = 0; i < shifts.size(); i += chunk) {
+        size_t end = std::min(i + chunk, shifts.size());
+        std::vector<int> sub(shifts.begin() + i, shifts.begin() + end);
+        cc->EvalRotateKeyGen(keys.secretKey, sub);
+        step("rot", end);
+    }
+    g_rot = gpu_used_mb(); r_rot = host_rss_mb();
+    step("rotation_done", shifts.size());
+
+    // bootstrap keygen attempt (must run before LoadContext)
     try {
         cc->Enable(ADVANCEDSHE);
         cc->Enable(FHE);
@@ -97,31 +161,20 @@ int main() {
     } catch (...) {
         bootStatus = "failed: unknown";
     }
-    m_boot = used_mb();
-    std::cerr << "STEP bootstrap " << bootStatus << " used_mb=" << m_boot << std::endl;
-
-    // rotation keys
-    auto shifts = load_shifts("results/raw/t1_4_shifts.txt");
-    if (const char* e = getenv("T14_MAX_KEYS")) {
-        size_t k = (size_t)atoi(e);
-        if (k > 0 && k < shifts.size()) shifts.resize(k);
-    }
-    nshifts = shifts.size();
-    std::cerr << "STEP rotation_start n=" << shifts.size() << std::endl;
-    cc->EvalRotateKeyGen(keys.secretKey, shifts);
-    m_rot = used_mb();
-    std::cerr << "STEP rotation_done used_mb=" << m_rot << std::endl;
+    g_boot = gpu_used_mb(); r_boot = host_rss_mb();
+    std::cerr << "STEP bootstrap status=" << bootStatus << " gpu_mb=" << g_boot
+              << " host_rss_mb=" << r_boot << " host_avail_mb=" << host_avail_mb() << std::endl;
 
     cc->LoadContext(keys.publicKey);
+    g_load = gpu_used_mb(); r_load = host_rss_mb();
+    step("context_loaded");
 
-    // inputs
     std::vector<double> a(batchSize, 0.5), b(batchSize, 0.25);
     Plaintext pa = cc->MakeCKKSPackedPlaintext(a);
     Plaintext pb = cc->MakeCKKSPackedPlaintext(b);
     auto ca = cc->Encrypt(keys.publicKey, pa);
     auto cb = cc->Encrypt(keys.publicKey, pb);
 
-    // warmup HMult
     for (int w = 0; w < 3; w++) { auto r = cc->EvalMult(ca, cb); (void)r; cudaDeviceSynchronize(); }
     const int N = 20;
     std::vector<double> hmTimes, hrTimes;
@@ -133,9 +186,9 @@ int main() {
         auto t1 = std::chrono::high_resolution_clock::now();
         hmTimes.push_back(std::chrono::duration<double, std::milli>(t1 - t0).count());
     }
-    m_hmult = used_mb();
+    g_hmult = gpu_used_mb(); r_hmult = host_rss_mb();
+    step("hmult");
 
-    // warmup HRotate
     for (int w = 0; w < 3; w++) { auto r = cc->EvalRotate(ca, 1); (void)r; cudaDeviceSynchronize(); }
     for (int r = 0; r < N; r++) {
         auto t0 = std::chrono::high_resolution_clock::now();
@@ -145,7 +198,8 @@ int main() {
         auto t1 = std::chrono::high_resolution_clock::now();
         hrTimes.push_back(std::chrono::duration<double, std::milli>(t1 - t0).count());
     }
-    m_hrot = used_mb();
+    g_hrot = gpu_used_mb(); r_hrot = host_rss_mb();
+    step("hrotate");
 
     auto median = [](std::vector<double> v) {
         std::sort(v.begin(), v.end());
@@ -163,34 +217,42 @@ int main() {
     double stdHm = stddev(hmTimes, medHm);
     double stdHr = stddev(hrTimes, medHr);
 
-
     std::string gct = gpu_clock_temp();
-    std::cout << "context_mb=" << m_context << "\n";
-    std::cout << "keygen_mb=" << m_keygen << "\n";
-    std::cout << "rotation_keys_mb=" << m_rot << " nshifts=" << nshifts << "\n";
-    std::cout << "hmult_median_ms=" << medHm << " std=" << stdHm << " mem_mb=" << m_hmult << "\n";
-    std::cout << "hrotate_median_ms=" << medHr << " std=" << stdHr << " mem_mb=" << m_hrot << "\n";
-    std::cout << "bootstrap=" << bootStatus << " mem_mb=" << m_boot << "\n";
+    std::cout << "context_gpu_mb=" << g_context << " host_rss_mb=" << r_context << "\n";
+    std::cout << "keygen_gpu_mb=" << g_keygen << " host_rss_mb=" << r_keygen << "\n";
+    std::cout << "rotation_subset=" << shifts.size() << "/" << totalShifts
+              << " gpu_mb=" << g_rot << " host_rss_mb=" << r_rot << " host_avail_mb=" << host_avail_mb() << "\n";
+    std::cout << "loaded_gpu_mb=" << g_load << " host_rss_mb=" << r_load << "\n";
+    std::cout << "hmult_median_ms=" << medHm << " std=" << stdHm << " gpu_mb=" << g_hmult << " host_rss_mb=" << r_hmult << "\n";
+    std::cout << "hrotate_median_ms=" << medHr << " std=" << stdHr << " gpu_mb=" << g_hrot << " host_rss_mb=" << r_hrot << "\n";
+    std::cout << "bootstrap=" << bootStatus << " gpu_mb=" << g_boot << " host_rss_mb=" << r_boot << "\n";
     std::cout << gct << "\n";
 
-    FILE* out = fopen("results/raw/t1_4.jsonl", "a");
+    FILE* out = fopen("results/raw/t1_4.jsonl", "w");
     if (out) {
-        fprintf(out, "{\"git_commit\":\"GIT_COMMIT_PLACEHOLDER\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[%u],\"metric\":\"context_init_peak_mb\",\"value\":%.3f,\"std\":0.0,\"n_runs\":1,\"max_abs_err\":null,\"notes\":\"used VRAM after GenCryptoContext\"}\n",
-            gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, batchSize, m_context);
-        fprintf(out, "{\"git_commit\":\"GIT_COMMIT_PLACEHOLDER\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[%u],\"metric\":\"keygen_incl_relin_peak_mb\",\"value\":%.3f,\"std\":0.0,\"n_runs\":1,\"max_abs_err\":null,\"notes\":\"KeyGen + EvalMultKeyGen\"}\n",
-            gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, batchSize, m_keygen);
-        fprintf(out, "{\"git_commit\":\"GIT_COMMIT_PLACEHOLDER\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[%u],\"metric\":\"rotation_keys_peak_mb\",\"value\":%.3f,\"std\":0.0,\"n_runs\":1,\"max_abs_err\":null,\"notes\":\"EvalRotateKeyGen for %zu BERT-Tiny layer shifts; full list in results/raw/t1_4_shifts.txt\"}\n",
-            gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, batchSize, m_rot, nshifts);
-        fprintf(out, "{\"git_commit\":\"GIT_COMMIT_PLACEHOLDER\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[%u],\"metric\":\"hmult_latency_ms\",\"value\":%.6f,\"std\":%.6f,\"n_runs\":%d,\"max_abs_err\":null,\"notes\":\"one HMult\"}\n",
-            gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, batchSize, medHm, stdHm, N);
-        fprintf(out, "{\"git_commit\":\"GIT_COMMIT_PLACEHOLDER\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[%u],\"metric\":\"hmult_peak_mb\",\"value\":%.3f,\"std\":0.0,\"n_runs\":1,\"max_abs_err\":null,\"notes\":\"after one HMult\"}\n",
-            gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, batchSize, m_hmult);
-        fprintf(out, "{\"git_commit\":\"GIT_COMMIT_PLACEHOLDER\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[%u],\"metric\":\"hrotate_latency_ms\",\"value\":%.6f,\"std\":%.6f,\"n_runs\":%d,\"max_abs_err\":null,\"notes\":\"one HRotate by 1\"}\n",
-            gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, batchSize, medHr, stdHr, N);
-        fprintf(out, "{\"git_commit\":\"GIT_COMMIT_PLACEHOLDER\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[%u],\"metric\":\"hrotate_peak_mb\",\"value\":%.3f,\"std\":0.0,\"n_runs\":1,\"max_abs_err\":null,\"notes\":\"after one HRotate\"}\n",
-            gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, batchSize, m_hrot);
-        fprintf(out, "{\"git_commit\":\"GIT_COMMIT_PLACEHOLDER\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[8],\"metric\":\"bootstrap_keygen\",\"value\":null,\"std\":null,\"n_runs\":1,\"max_abs_err\":null,\"notes\":\"status=%s; used_mb=%.3f\"}\n",
-            gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, bootStatus.c_str(), m_boot);
+        const char* gc = "bd2941e454fed0b83149358365a4ea47e56ab150";
+        auto rec = [&](const char* metric, const char* value, const char* std, int n_runs, const char* maxerr, const char* notes) {
+            fprintf(out, "{\"git_commit\":\"%s\",\"milestone\":\"M1\",\"task\":\"T1.4\",\"gpu\":\"RTX 4060 Laptop\",%s,\"library\":\"FIDESlib\",\"library_commit\":\"ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad\",\"params\":{\"N\":%u,\"levels\":%u,\"scale_bits\":%u,\"dnum\":%u,\"security\":\"INSECURE_TOY (HEStd_NotSet)\"},\"input_shape\":[%u],\"metric\":\"%s\",\"value\":%s,\"std\":%s,\"n_runs\":%d,\"max_abs_err\":%s,\"notes\":\"%s\"}\n",
+                gc, gct.c_str(), ringDim, multDepth, scaleModSize, numLargeDigits, batchSize, metric, value, std, n_runs, maxerr, notes);
+        };
+        char buf[256];
+        snprintf(buf, sizeof(buf), "rot_keys=0/%zu; context only", totalShifts);
+        rec("context_init_gpu_vram_mb", std::to_string(g_context).c_str(), "0.0", 1, "null", buf);
+        rec("context_init_host_rss_mb", std::to_string(r_context).c_str(), "0.0", 1, "null", "pre-keygen process RSS");
+        rec("keygen_gpu_vram_mb", std::to_string(g_keygen).c_str(), "0.0", 1, "null", "after KeyGen + EvalMultKeyGen");
+        rec("keygen_host_rss_mb", std::to_string(r_keygen).c_str(), "0.0", 1, "null", "after KeyGen + EvalMultKeyGen");
+        snprintf(buf, sizeof(buf), "subset=%zu/%zu of BERT-Tiny shifts (prefix of sorted list); host_avail_mb=%.1f", shifts.size(), totalShifts, host_avail_mb());
+        rec("rotation_keys_subset_gpu_vram_mb", std::to_string(g_rot).c_str(), "0.0", 1, "null", buf);
+        rec("rotation_keys_subset_host_rss_mb", std::to_string(r_rot).c_str(), "0.0", 1, "null", buf);
+        rec("context_loaded_gpu_vram_mb", std::to_string(g_load).c_str(), "0.0", 1, "null", "after LoadContext(publicKey)");
+        rec("context_loaded_host_rss_mb", std::to_string(r_load).c_str(), "0.0", 1, "null", "after LoadContext(publicKey)");
+        rec("hmult_latency_ms", std::to_string(medHm).c_str(), std::to_string(stdHm).c_str(), N, "null", "one HMult with subset rotation keys loaded");
+        rec("hmult_gpu_vram_mb", std::to_string(g_hmult).c_str(), "0.0", 1, "null", "after one HMult");
+        rec("hmult_host_rss_mb", std::to_string(r_hmult).c_str(), "0.0", 1, "null", "after one HMult");
+        rec("hrotate_latency_ms", std::to_string(medHr).c_str(), std::to_string(stdHr).c_str(), N, "null", "one HRotate by 1 with subset rotation keys loaded");
+        rec("hrotate_gpu_vram_mb", std::to_string(g_hrot).c_str(), "0.0", 1, "null", "after one HRotate");
+        rec("hrotate_host_rss_mb", std::to_string(r_hrot).c_str(), "0.0", 1, "null", "after one HRotate");
+        rec("bootstrap_keygen", "null", "null", 1, "null", (std::string("status=") + bootStatus + "; after rotation subset; host_avail_mb=" + std::to_string(host_avail_mb())).c_str());
         fclose(out);
     }
     return 0;
