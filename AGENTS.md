@@ -31,5 +31,7 @@
 ## Ask the human first
 New dependency or library switch · changing CKKS parameters, model, dataset, or tolerances · editing eval/ or tests/reference/ · starting M6 · anything that costs money.
 
-## Commands (fill in during M1; do not guess)
-build: ?    test: ?    bench: ?
+## Commands (filled in M1)
+build: wsl.exe -d Ubuntu-22.04 -- bash -lc 'cd /mnt/c/Computing/LLM-encryption/fhe && cmake --build build -j4'
+test: wsl.exe -d Ubuntu-22.04 -- bash -lc 'mkdir -p /tmp/opencode && cd /mnt/c/Computing/LLM-encryption/third_party/FIDESlib/build && ./fideslib-test'
+bench: wsl.exe -d Ubuntu-22.04 -- bash -lc 'cd /mnt/c/Computing/LLM-encryption && ./fhe/build/t1_3_toy && ./fhe/build/t1_4_probe'
