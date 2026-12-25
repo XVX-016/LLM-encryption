@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -106,7 +107,8 @@ def stream_metrics(count, full=False, single=False):
 
 
 def run_session(count, offset, single=False, transport=None):
-    cmd = ["wsl.exe", "-d", "Ubuntu-22.04", "--", "./fhe/build/r1_bench"]
+    launcher = [] if sys.platform == "linux" else ["wsl.exe", "-d", "Ubuntu-22.04", "--"]
+    cmd = launcher + ["./fhe/build/r1_bench"]
     if transport in ("mem872","upload","uploadmem","phase","scalar","hoist"):
         cmd[-1]="./fhe/build/p18/r1_bench"
     if transport:
