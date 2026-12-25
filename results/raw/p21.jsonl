@@ -1,0 +1,16 @@
+{"symbol": "_ZN8FIDESlib5INTT_ILb1ELNS_4ALGOE3ELNS_9INTT_MODEE0EEEvPKNS_6Global7GlobalsEPPviS8_S8_S8_S8_S8_S8_S8_S8_", "ns": 65001844, "calls": 7950, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4NTT_ILb0ELNS_4ALGOE3ELNS_8NTT_MODEE0EEEvPKNS_6Global7GlobalsEPPviS8_S8_iiS8_S8_", "ns": 42391965, "calls": 4056, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4NTT_ILb0ELNS_4ALGOE3ELNS_8NTT_MODEE3EEEvPKNS_6Global7GlobalsEPPviS8_S8_iiS8_S8_", "ns": 38651704, "calls": 3752, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib5INTT_ILb0ELNS_4ALGOE3ELNS_9INTT_MODEE0EEEvPKNS_6Global7GlobalsEPPviS8_S8_S8_S8_S8_S8_S8_S8_", "ns": 37713918, "calls": 7950, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4CKKS5copy_EPPvS2_", "ns": 34307757, "calls": 16056, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4CKKS22hoistedRotateDotKSK_2_EPPPvS2_S3_S3_S3_S3_iPKiS3_iiiiS2_b", "ns": 31023600, "calls": 1687, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4NTT_ILb1ELNS_4ALGOE3ELNS_8NTT_MODEE3EEEvPKNS_6Global7GlobalsEPPviS8_S8_iiS8_S8_", "ns": 24994021, "calls": 3752, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4NTT_ILb1ELNS_4ALGOE3ELNS_8NTT_MODEE0EEEvPKNS_6Global7GlobalsEPPviS8_S8_iiS8_S8_", "ns": 24897610, "calls": 4056, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4CKKS18DecompAndModUpConvILNS_4ALGOE3EEEvPPviS4_iPKNS_6Global7GlobalsE", "ns": 17784541, "calls": 3678, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4CKKS8ModDown2ILNS_4ALGOE3EEEvPPviS4_iPKNS_6Global7GlobalsE", "ns": 15900620, "calls": 3752, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4add_EPPvS1_ii", "ns": 13660083, "calls": 5830, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4CKKS5Mult_EPPvS2_S2_ii", "ns": 9373870, "calls": 3068, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4NTT_ILb0ELNS_4ALGOE3ELNS_8NTT_MODEE1EEEvPKNS_6Global7GlobalsEPPviS8_S8_iiS8_S8_", "ns": 4502386, "calls": 520, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4CKKS14fusedDotKSK_2_EPPvS2_S2_S2_PS2_iiii", "ns": 3266537, "calls": 378, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4NTT_ILb1ELNS_4ALGOE3ELNS_8NTT_MODEE1EEEvPKNS_6Global7GlobalsEPPviS8_S8_iiS8_S8_", "ns": 3023491, "calls": 520, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}
+{"symbol": "_ZN8FIDESlib4CKKS13binomialMult_EiPPvS2_S2_S2_S2_", "ns": 919319, "calls": 189, "gpu_clock_mhz": 2250, "gpu_temp_c": 62.2}

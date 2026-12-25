@@ -1,0 +1,123 @@
+T110_CONTEXT depth=1 dnum=1 ring_dim=16384 q_limbs=2 p_limbs=3 ct_bytes=524288 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=117.000 ms=30.209
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=1 dnum=1 fits=1 ms=101.580 gpu_mb=2171.500 rss_mb=209.750 error=
+T110_KEYMEM depth=1 dnum=1 n_rot=1 rot_mb_per_key=1.250000 eval_mb=1.250 precomp_mb=10.963 aux_mb=0.500
+T110_HMULT depth=1 dnum=1 median_ms=0.207539 min_ms=0.165845 max_ms=0.307783 n=20
+T110_HROTATE depth=1 dnum=1 shift=1 median_ms=0.234891 min_ms=0.207110 max_ms=0.354364 n=20
+T110_RESULT depth=1 dnum=1 ok=1 ring_dim=16384 q_limbs=2 p_limbs=3 load_fits=1 hmult_ms=0.207539 hrotate_ms=0.234891 error=
+EXIT 1 1 0
+T110_CONTEXT depth=1 dnum=2 ring_dim=16384 q_limbs=2 p_limbs=2 ct_bytes=524288 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=116.625 ms=29.766
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=1 dnum=2 fits=1 ms=153.489 gpu_mb=2169.500 rss_mb=211.500 error=
+T110_KEYMEM depth=1 dnum=2 n_rot=1 rot_mb_per_key=2.000000 eval_mb=2.000 precomp_mb=9.713 aux_mb=0.500
+T110_HMULT depth=1 dnum=2 median_ms=0.286986 min_ms=0.250969 max_ms=0.404147 n=20
+T110_HROTATE depth=1 dnum=2 shift=1 median_ms=0.250956 min_ms=0.239240 max_ms=0.346757 n=20
+T110_RESULT depth=1 dnum=2 ok=1 ring_dim=16384 q_limbs=2 p_limbs=2 load_fits=1 hmult_ms=0.286986 hrotate_ms=0.250956 error=
+EXIT 1 2 0
+T110_FAIL depth=1 dnum=3 stage=context error=/mnt/c/Computing/LLM-encryption/third_party/FIDESlib/deps/openfhe-src/src/pke/lib/schemerns/rns-cryptoparameters.cpp:l.95:PrecomputeCRTTables(): HYBRID key switching parameters: Can't appropriately distribute 2 towers into 3 digits. Please select different number of digits.
+T110_RESULT depth=1 dnum=3 ok=0 ring_dim=0 q_limbs=0 p_limbs=0 load_fits=0 hmult_ms=-1.000000 hrotate_ms=-1.000000 error=/mnt/c/Computing/LLM-encryption/third_party/FIDESlib/deps/openfhe-src/src/pke/lib/schemerns/rns-cryptoparameters.cpp:l.95:PrecomputeCRTTables(): HYBRID key switching parameters: Can't appropriately distribute 2 towers into 3 digits. Please select different number of digits.
+EXIT 1 3 0
+T110_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 ct_bytes=786432 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=118.125 ms=45.514
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=2 dnum=1 fits=1 ms=90.469 gpu_mb=2173.500 rss_mb=216.875 error=
+T110_KEYMEM depth=2 dnum=1 n_rot=1 rot_mb_per_key=1.750000 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T110_HMULT depth=2 dnum=1 median_ms=0.293350 min_ms=0.259017 max_ms=0.400630 n=20
+T110_HROTATE depth=2 dnum=1 shift=1 median_ms=0.256732 min_ms=0.233801 max_ms=0.329010 n=20
+T110_RESULT depth=2 dnum=1 ok=1 ring_dim=16384 q_limbs=3 p_limbs=4 load_fits=1 hmult_ms=0.293350 hrotate_ms=0.256732 error=
+EXIT 2 1 0
+T110_CONTEXT depth=2 dnum=2 ring_dim=16384 q_limbs=3 p_limbs=3 ct_bytes=786432 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=117.875 ms=34.778
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=2 dnum=2 fits=1 ms=84.497 gpu_mb=2171.500 rss_mb=220.875 error=
+T110_KEYMEM depth=2 dnum=2 n_rot=1 rot_mb_per_key=3.000000 eval_mb=3.000 precomp_mb=12.213 aux_mb=0.500
+T110_HMULT depth=2 dnum=2 median_ms=0.492274 min_ms=0.439997 max_ms=0.556742 n=20
+T110_HROTATE depth=2 dnum=2 shift=1 median_ms=0.259573 min_ms=0.234011 max_ms=0.402592 n=20
+T110_RESULT depth=2 dnum=2 ok=1 ring_dim=16384 q_limbs=3 p_limbs=3 load_fits=1 hmult_ms=0.492274 hrotate_ms=0.259573 error=
+EXIT 2 2 0
+T110_CONTEXT depth=2 dnum=3 ring_dim=16384 q_limbs=3 p_limbs=2 ct_bytes=786432 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=117.000 ms=32.184
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=2 dnum=3 fits=1 ms=86.481 gpu_mb=2171.500 rss_mb=223.625 error=
+T110_KEYMEM depth=2 dnum=3 n_rot=1 rot_mb_per_key=3.750000 eval_mb=3.750 precomp_mb=10.963 aux_mb=0.500
+T110_HMULT depth=2 dnum=3 median_ms=0.534730 min_ms=0.329538 max_ms=0.663871 n=20
+T110_HROTATE depth=2 dnum=3 shift=1 median_ms=0.324999 min_ms=0.281911 max_ms=0.447545 n=20
+T110_RESULT depth=2 dnum=3 ok=1 ring_dim=16384 q_limbs=3 p_limbs=2 load_fits=1 hmult_ms=0.534730 hrotate_ms=0.324999 error=
+EXIT 2 3 0
+T110_CONTEXT depth=3 dnum=1 ring_dim=32768 q_limbs=4 p_limbs=5 ct_bytes=2097152 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=124.750 ms=94.980
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=3 dnum=1 fits=1 ms=106.319 gpu_mb=2187.500 rss_mb=256.375 error=
+T110_KEYMEM depth=3 dnum=1 n_rot=1 rot_mb_per_key=4.500000 eval_mb=4.500 precomp_mb=27.213 aux_mb=1.000
+T110_HMULT depth=3 dnum=1 median_ms=0.359211 min_ms=0.339557 max_ms=0.481767 n=20
+T110_HROTATE depth=3 dnum=1 shift=1 median_ms=0.338998 min_ms=0.332971 max_ms=0.378724 n=20
+T110_RESULT depth=3 dnum=1 ok=1 ring_dim=32768 q_limbs=4 p_limbs=5 load_fits=1 hmult_ms=0.359211 hrotate_ms=0.338998 error=
+EXIT 3 1 0
+T110_CONTEXT depth=3 dnum=2 ring_dim=16384 q_limbs=4 p_limbs=3 ct_bytes=1048576 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=118.125 ms=36.723
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=3 dnum=2 fits=1 ms=96.988 gpu_mb=2173.500 rss_mb=226.750 error=
+T110_KEYMEM depth=3 dnum=2 n_rot=1 rot_mb_per_key=3.500000 eval_mb=3.500 precomp_mb=13.463 aux_mb=0.500
+T110_HMULT depth=3 dnum=2 median_ms=0.324898 min_ms=0.261395 max_ms=0.408095 n=20
+T110_HROTATE depth=3 dnum=2 shift=1 median_ms=0.274692 min_ms=0.263714 max_ms=0.372727 n=20
+T110_RESULT depth=3 dnum=2 ok=1 ring_dim=16384 q_limbs=4 p_limbs=3 load_fits=1 hmult_ms=0.324898 hrotate_ms=0.274692 error=
+EXIT 3 2 0
+T110_FAIL depth=3 dnum=3 stage=context error=/mnt/c/Computing/LLM-encryption/third_party/FIDESlib/deps/openfhe-src/src/pke/lib/schemerns/rns-cryptoparameters.cpp:l.456:EstimateLogP(): HYBRID key switching parameters: Can't appropriately distribute 4 towers into 3 digits. Please select different number of digits.
+T110_RESULT depth=3 dnum=3 ok=0 ring_dim=0 q_limbs=0 p_limbs=0 load_fits=0 hmult_ms=-1.000000 hrotate_ms=-1.000000 error=/mnt/c/Computing/LLM-encryption/third_party/FIDESlib/deps/openfhe-src/src/pke/lib/schemerns/rns-cryptoparameters.cpp:l.456:EstimateLogP(): HYBRID key switching parameters: Can't appropriately distribute 4 towers into 3 digits. Please select different number of digits.
+EXIT 3 3 0
+T110_CONTEXT depth=4 dnum=1 ring_dim=32768 q_limbs=5 p_limbs=6 ct_bytes=2621440 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=126.750 ms=131.118
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=4 dnum=1 fits=1 ms=127.360 gpu_mb=2193.500 rss_mb=271.250 error=
+T110_KEYMEM depth=4 dnum=1 n_rot=1 rot_mb_per_key=5.500000 eval_mb=5.500 precomp_mb=32.213 aux_mb=1.000
+T110_HMULT depth=4 dnum=1 median_ms=0.396370 min_ms=0.386052 max_ms=0.463888 n=20
+T110_HROTATE depth=4 dnum=1 shift=1 median_ms=0.368876 min_ms=0.355044 max_ms=0.381839 n=20
+T110_RESULT depth=4 dnum=1 ok=1 ring_dim=32768 q_limbs=5 p_limbs=6 load_fits=1 hmult_ms=0.396370 hrotate_ms=0.368876 error=
+EXIT 4 1 0
+T110_CONTEXT depth=4 dnum=2 ring_dim=32768 q_limbs=5 p_limbs=4 ct_bytes=2621440 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=124.750 ms=113.410
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=4 dnum=2 fits=1 ms=115.754 gpu_mb=2187.500 rss_mb=281.625 error=
+T110_KEYMEM depth=4 dnum=2 n_rot=1 rot_mb_per_key=9.000000 eval_mb=9.000 precomp_mb=27.213 aux_mb=1.000
+T110_HMULT depth=4 dnum=2 median_ms=0.606151 min_ms=0.545157 max_ms=0.701577 n=20
+T110_HROTATE depth=4 dnum=2 shift=1 median_ms=0.445885 min_ms=0.422718 max_ms=0.484695 n=20
+T110_RESULT depth=4 dnum=2 ok=1 ring_dim=32768 q_limbs=5 p_limbs=4 load_fits=1 hmult_ms=0.606151 hrotate_ms=0.445885 error=
+EXIT 4 2 0
+T110_CONTEXT depth=4 dnum=3 ring_dim=32768 q_limbs=5 p_limbs=3 ct_bytes=2621440 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=123.625 ms=94.575
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=4 dnum=3 fits=1 ms=112.649 gpu_mb=2185.500 rss_mb=292.625 error=
+T110_KEYMEM depth=4 dnum=3 n_rot=1 rot_mb_per_key=12.000000 eval_mb=12.000 precomp_mb=24.713 aux_mb=1.000
+T110_HMULT depth=4 dnum=3 median_ms=0.488997 min_ms=0.429058 max_ms=0.545835 n=20
+T110_HROTATE depth=4 dnum=3 shift=1 median_ms=0.482637 min_ms=0.453908 max_ms=0.557860 n=20
+T110_RESULT depth=4 dnum=3 ok=1 ring_dim=32768 q_limbs=5 p_limbs=3 load_fits=1 hmult_ms=0.488997 hrotate_ms=0.482637 error=
+EXIT 4 3 0
+T110_CONTEXT depth=5 dnum=1 ring_dim=32768 q_limbs=6 p_limbs=6 ct_bytes=3145728 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=127.625 ms=130.476
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=5 dnum=1 fits=1 ms=113.761 gpu_mb=2195.500 rss_mb=284.750 error=
+T110_KEYMEM depth=5 dnum=1 n_rot=1 rot_mb_per_key=6.000000 eval_mb=6.000 precomp_mb=34.713 aux_mb=1.000
+T110_HMULT depth=5 dnum=1 median_ms=0.458043 min_ms=0.443173 max_ms=0.531590 n=20
+T110_HROTATE depth=5 dnum=1 shift=1 median_ms=0.414454 min_ms=0.403814 max_ms=0.454821 n=20
+T110_RESULT depth=5 dnum=1 ok=1 ring_dim=32768 q_limbs=6 p_limbs=6 load_fits=1 hmult_ms=0.458043 hrotate_ms=0.414454 error=
+EXIT 5 1 0
+T110_CONTEXT depth=5 dnum=2 ring_dim=32768 q_limbs=6 p_limbs=4 ct_bytes=3145728 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=125.625 ms=115.417
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=5 dnum=2 fits=1 ms=110.834 gpu_mb=2189.500 rss_mb=296.625 error=
+T110_KEYMEM depth=5 dnum=2 n_rot=1 rot_mb_per_key=10.000000 eval_mb=10.000 precomp_mb=29.713 aux_mb=1.000
+T110_HMULT depth=5 dnum=2 median_ms=0.509842 min_ms=0.469118 max_ms=0.555450 n=20
+T110_HROTATE depth=5 dnum=2 shift=1 median_ms=0.476593 min_ms=0.445222 max_ms=0.522265 n=20
+T110_RESULT depth=5 dnum=2 ok=1 ring_dim=32768 q_limbs=6 p_limbs=4 load_fits=1 hmult_ms=0.509842 hrotate_ms=0.476593 error=
+EXIT 5 2 0
+T110_CONTEXT depth=5 dnum=3 ring_dim=32768 q_limbs=6 p_limbs=3 ct_bytes=3145728 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=124.750 ms=109.630
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T110_LOAD depth=5 dnum=3 fits=1 ms=143.546 gpu_mb=2187.500 rss_mb=309.000 error=
+T110_KEYMEM depth=5 dnum=3 n_rot=1 rot_mb_per_key=13.500000 eval_mb=13.500 precomp_mb=27.213 aux_mb=1.000
+T110_HMULT depth=5 dnum=3 median_ms=0.558615 min_ms=0.491970 max_ms=0.667642 n=20
+T110_HROTATE depth=5 dnum=3 shift=1 median_ms=0.531648 min_ms=0.509345 max_ms=0.561161 n=20
+T110_RESULT depth=5 dnum=3 ok=1 ring_dim=32768 q_limbs=6 p_limbs=3 load_fits=1 hmult_ms=0.558615 hrotate_ms=0.531648 error=
+EXIT 5 3 0

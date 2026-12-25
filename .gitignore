@@ -1,30 +1,110 @@
-# keys and secrets
+# Rename this file to .gitignore (leading dot) in the repo root.
+# NOTE: .gitignore does not untrack files that are already committed.
+# Use `git rm -r --cached <path>` for those (keeps them on disk).
+
+# --- secrets and key material (never commit) ---
+.env
+.env.*
 *.key
 *.keys
 *.sk
 *.pk
 *.evk
 *_key*
-keys/
+*.pem
 secrets/
-.env
-.env.*
+keys/
+serialized_keys/
 
-# model checkpoints
+# --- build outputs ---
+build/
+build-*/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.cubin
+*.fatbin
+
+# --- third-party code: do not vendor ---
+# Either keep this line and document the pinned commit in README/ENV,
+# or convert to a git submodule (then delete this line).
+third_party/
+openfhe-install/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# --- models, datasets, caches (large; regenerate with scripts) ---
+checkpoints/
+model/checkpoints/
+model/export/
 *.pt
 *.pth
-*.bin
-*.safetensors
 *.ckpt
-checkpoints/
+*.safetensors
+*.bin
+*.onnx
+data/
+datasets/
+.cache/
+wandb/
+runs/
 
-# build output
-build/
+# --- profiler output and logs ---
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+*.prof
+nsight/
+*.log
+logs/
+tmp/
+*.tmp
+core
+core.*
 
-# raw result temp files
+# --- results policy ---
+# Curated raw JSONL logs (results/raw/*.jsonl) STAY tracked: they are the
+# source for every table and figure (goal G5). Only scratch output is ignored.
+results/scratch/
 results/raw/*.tmp
+results/raw/*.log
 
-# python / tools
-__pycache__/
-*.pyc
-.venv/
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.code-workspace
+
+# --- agent tool state ---
+# After a session run `git status --short` and add your agent tool's
+# local state folder here if it shows up as untracked.
+
+# Local working notes and assistant instructions
+/AGENTS.md
+/CLAUDE.md
+/RULES.md
+/docs/STATUS.md
+/docs/PROMPTS.md
+/docs/TASKS.md
+/docs/HANDOFF.md
+/docs/ENV.md
+/docs/RESULTS_RETURN_6.md
+/.codex/
+/.agents/
