@@ -22,3 +22,7 @@ Created /tmp/opencode and ran a copy of the built binary with `--gtest_filter=NT
 
 ## P12 isolated reproduction
 After P11, WSL `mkdir -p /tmp/opencode && ./fhe/build/p43_ntt_test --gtest_filter=NTTTests/NTTTest.LimbBatchTestINTTtiming/3` returned exit code 1 with `NTTtests.cu:1702: Failure` at `ASSERT_EQ(res_cpu, res_gpu)`. Same vendor build as P0.3. Experiments stopped here. See results/raw/p12.jsonl. Cause UNVERIFIED.
+
+## P28b
+
+python scripts/return6.py raised AssertionError at the sample length check. The original partial log is in b951d04. No corresponding stdout or exit status was found in the working tree or temp search. WSL was stopped before inspection. Current dmesg had no matching OOM kill or segfault. In Ubuntu-22.04, journalctl -b 3393e8667f6045b9965f34b19bb1c5e3 shows system power off at 2026-12-23 23:20:42 IST and journal stop one second later. The last observed log modification was 23:20:25. No matching OOM kill, segfault or r1_bench crash entry in the retained day journal. Native termination and cause unknown. Added prefix validation to python model/pipeline.py --transport hoist and resumed offline. Resume stdout ended with PASS G1, exit 0.

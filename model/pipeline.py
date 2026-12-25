@@ -167,7 +167,7 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
             output=Path('results/raw/p24.jsonl')
             if output.with_suffix('.csv').exists():
                 raise FileExistsError(output.with_suffix('.csv'))
-        if output.exists() and transport!="mem872":
+        if output.exists() and transport not in ("mem872","hoist"):
             raise FileExistsError(output)
     if single:
         p43 = True
@@ -192,8 +192,26 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
         if not indices:
             return accuracy(completed)
         print("Validation indices", indices[0], "through", indices[-1], flush=True)
+    prefix = []
     if p42:
         indices = np.random.default_rng(42).choice(len(dev), 100, replace=False).tolist()
+        if transport=="hoist" and output.exists():
+            saved = output.read_bytes()
+            if saved and not saved.endswith(b"\n"):
+                raise ValueError("Incomplete final record")
+            prefix = [json.loads(line) for line in saved.splitlines()]
+            for i, row in enumerate(prefix):
+                if (row["ordinal"],row["index"],row["seed"],row["transport"],row["checkpoint_sha256"],row["label"]) != (
+                        i, indices[i], 42, transport, checkpoint, dev[indices[i]]["label"]):
+                    raise ValueError(f"Unexpected hoist prefix at {i}")
+                p,h = row["plaintext_logits"],row["hybrid_logits"]
+                if not (max(abs(u-v) for u,v in zip(p,h,strict=True)) == row["logit_error"] < .01
+                        and row["same_class"] and np.argmax(p)==np.argmax(h)):
+                    raise AssertionError(f"Invalid saved prediction at {i}")
+            indices = indices[len(prefix):]
+            if not indices:
+                print("Complete hoist sample",len(prefix))
+                return
         if transport=="scalar":
             indices=indices[:20]
         print("P4.2 fixed SST-2 validation indices", indices, flush=True)
@@ -258,7 +276,7 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
                    plaintext_logits=ref.logits[0].tolist(), hybrid_logits=logits[0].tolist(),
                    logit_error=error, same_class=bool(logits.argmax()==ref.logits.argmax()))
         if p42 or p43 or p44:
-            rec.update(ordinal=ordinal, split="validation", max_len=32,
+            rec.update(ordinal=ordinal+len(prefix), split="validation", max_len=32,
                        checkpoint_sha256=checkpoint, reference_dtype="float64",
                        gpu="RTX 4060 Laptop", valid_tokens=int((PRIVATE/f"valid{ordinal}").read_text()))
         if p42:
@@ -323,6 +341,8 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
             return
         return accuracy(full_results(dev, checkpoint, result))
     if p42:
+        metrics = prefix + metrics
+        indices = [r["index"] for r in prefix] + indices
         worst = max(metrics, key=lambda r: r["logit_error"])
         if transport=="scalar":
             assert len(metrics)==20 and worst["logit_error"]<1e-2
