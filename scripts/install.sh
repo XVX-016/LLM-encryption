@@ -7,6 +7,8 @@ test -f fhe/p18_build.py
 if [[ ${1:-} == replay ]]; then
     # Supply the README model and dataset caches in the container first.
     export HF_HUB_OFFLINE=1
+    # Windows users should dereference snapshot symlinks before docker cp.
+    # Preserve refs/main and snapshots/<revision>/{config.json,vocab.txt,pytorch_model.bin}.
     if [[ ! -f fhe/build/p4/best.pt ]]; then
         python3 model/t2_1_baseline.py --save-best --no-record
     fi

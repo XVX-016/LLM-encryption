@@ -30,3 +30,9 @@ python scripts/return6.py raised AssertionError at the sample length check. The 
 ## P29
 
 In a clean ubuntu:22.04 container with git archive b951d04, make reproduce and the README build commands returned command not found for make, cmake, python and python3. Installing make, python3 and python-is-python3 fixed table regeneration. Tests and python model/pipeline.py --transport phase stopped at ModuleNotFoundError for numpy, then the CPU tests needed torch. With CMake installed the historical configure reported No CMAKE_CXX_COMPILER could be found. python3 fhe/p18_build.py raised FileNotFoundError for third_party/FIDESlib. The plain image also lacked /usr/local/cuda. The Linux client attempted wsl.exe in the launcher test and archived p24 outputs block a new phase run. See scripts/install.sh for the CUDA image, vendor pins, Python packages and separate replay directory. The README alone does not provision these.
+
+After installing PyTorch the plain Ubuntu CPU test also required datasets. In the GPU-enabled container the documented package versions passed the CPU suite. An initial offline training run raised LocalEntryNotFoundError for config.json. Docker had preserved backslashes in Windows symlink targets, including a second link outside the model directory. A dereferenced tar of refs/main and the three model files in snapshots, extracted to a fresh HF_HUB_CACHE, allowed offline training to start. No credentials or existing trained checkpoint were copied.
+
+## P32
+
+The initial Windows ZIP used core.autocrlf=true. make reproduce completed, but sha256sum -c reported seven mismatches. git -c core.autocrlf=false archive restored LF and the checks passed on the replacement candidate. The public copy strips workspace prefixes from diagnostic text without changing repository evidence.

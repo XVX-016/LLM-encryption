@@ -101,4 +101,32 @@ All times below are milliseconds per inference. Warm includes the measured local
 
 For rate R in decimal Mbit/s, B bytes take 8B/(1000R) ms. Assume symmetric links, serialized transfers and no overlap. The extra setup RTT is an assumption. Local file IPC remains included. Tokenization, setup computation including key generation, framing, retransmissions and queueing are excluded. No remote link was measured.
 """
+# Freeze the audit at the last technical section to avoid self-reference.
+from collections import Counter
+import csv
+with Path("docs/claims.csv").open(encoding="utf8",newline="") as f:
+    totals=Counter(row["status"] for row in csv.DictReader(f))
+variants = [rows(n) for n in ("p10_base","p10_both","p13_fold","p19_upload")]
+for other in variants[1:]:
+    assert len(other)==len(variants[0])
+    assert all(x["index"]==y["index"] and x["plaintext_logits"]==y["plaintext_logits"]
+               and x["hybrid_logits"]!=y["hybrid_logits"] for x,y in zip(variants[0],other))
+assert all(x["same_class"] and x["logit_error"]<.01 for group in variants for x in group)
+text+=f"""
+## P31 · Claims audit
+
+[Sentence and table inventory](claims.csv) lists {totals['SUPPORTED']} SUPPORTED and {totals['UNVERIFIED']} UNVERIFIED entries. File and line locate each statement. The inventory includes prose fragments, directions and complete data rows for context, so the totals are entries rather than distinct research claims. Evidence means a supporting source, log or calculation was identified. UNVERIFIED also covers hypotheses, historical process details and instructions without supporting records. The audit covers README, the local return reports through this report's technical sections, and docs/paper/CAPTIONS.md. Commands in fenced blocks and the audit itself are excluded. Re-run python scripts/claims.py with the local sixth report and vendor checkout to reproduce the full inventory.
+
+- **Overclaim.** Return 4 line 101 says the paired logits are identical. Against p10_base, the plaintext logits match on all {len(variants[0])} inputs for each of p10_both, p13_fold and p19_upload. None of the corresponding hybrid logit pairs is exactly equal across those comparisons. All class and error checks pass.
+- Speedup mentions disclaim comparisons. Uses of “first” describe ordering. No first-of-kind or blanket 8 GB fit claim was found. The device-wide high of {max(x['device_high'] for x in data)} MiB is a sampled observation. Memory attribution and portability remain open.
+- The clean reproduction matched the README, first five returns and paper captions after line-ending normalization. Original claims were left intact.
+
+## P32 · Local release review
+
+The source ZIP uses git archive with the CipherLM/ prefix. The public candidate strips the absolute workspace prefix from diagnostic strings in results/raw/t1_10.jsonl, t1_10_stdout.txt, t1_6.jsonl, t1_9.jsonl and t1_9_stdout.txt. Only exported copies change. Retain t1_9.jsonl because eval/cost_model.py reads it. The path scan covers WSL mounts, user home paths and Windows workspace paths. It cannot establish absence of sensitive content.
+
+Included internal review material comprises docs/DELTA_OPTIONS.md, VIVA.md, BLOCKERS.md, verification.md, claims.csv and the return reports with historical commit references. These are linked evidence or review records. AGENTS.md, status, prompts, handoff, task list, local environment notes and the unfinished sixth report are outside the archive. The audit retains excerpts of the sixth report.
+
+Human license decision pending. Options for the project's own code include MIT, Apache-2.0 or GPL-3.0-only. No license was selected or added. Vendor code, caches, model checkpoints and keys are outside the export. No publication command is part of the export.
+"""
 report.write_text(text,encoding="utf8")
