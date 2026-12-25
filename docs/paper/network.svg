@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 630" font-family="Arial,sans-serif" fill="#162f41">
+<title>Modeled P19 latency in seconds per request</title><rect width="900" height="630" fill="#f5f8fa"/>
+<text x="28" y="42" text-anchor="start" font-size="27" fill="#162f41">P19   /   MODELED latency per request</text>
+<text x="28" y="72" text-anchor="start" font-size="17" fill="#162f41">Seconds including local processing and transport. Darker cells indicate longer delays.</text>
+<text x="70" y="115" text-anchor="middle" font-size="17" fill="#162f41">Mbit/s</text>
+<text x="175" y="115" text-anchor="middle" font-size="17" fill="#162f41">RTT (ms)</text>
+<text x="300" y="115" text-anchor="middle" font-size="17" fill="#162f41">Warm</text>
+<text x="460" y="115" text-anchor="middle" font-size="17" fill="#162f41">N = 1</text>
+<text x="620" y="115" text-anchor="middle" font-size="17" fill="#162f41">N = 28</text>
+<text x="780" y="115" text-anchor="middle" font-size="17" fill="#162f41">N = 872</text>
+<text x="70" y="158" text-anchor="middle" font-size="17" fill="#162f41">10</text>
+<text x="175" y="158" text-anchor="middle" font-size="17" fill="#162f41">10</text>
+<rect x="223" y="130" rx="5" width="154" height="44" fill="rgb(153,183,196)"/>
+<text x="300" y="158" text-anchor="middle" font-size="18" fill="#102a39">13.195</text>
+<rect x="383" y="130" rx="5" width="154" height="44" fill="rgb(17,67,108)"/>
+<text x="460" y="158" text-anchor="middle" font-size="18" fill="white">298.924</text>
+<rect x="543" y="130" rx="5" width="154" height="44" fill="rgb(128,161,180)"/>
+<text x="620" y="158" text-anchor="middle" font-size="18" fill="#102a39">23.399</text>
+<rect x="703" y="130" rx="5" width="154" height="44" fill="rgb(152,182,195)"/>
+<text x="780" y="158" text-anchor="middle" font-size="18" fill="#102a39">13.522</text>
+<text x="70" y="206" text-anchor="middle" font-size="17" fill="#162f41">10</text>
+<text x="175" y="206" text-anchor="middle" font-size="17" fill="#162f41">50</text>
+<rect x="223" y="178" rx="5" width="154" height="44" fill="rgb(152,182,195)"/>
+<text x="300" y="206" text-anchor="middle" font-size="18" fill="#102a39">13.515</text>
+<rect x="383" y="178" rx="5" width="154" height="44" fill="rgb(17,67,108)"/>
+<text x="460" y="206" text-anchor="middle" font-size="18" fill="white">299.284</text>
+<rect x="543" y="178" rx="5" width="154" height="44" fill="rgb(128,161,179)"/>
+<text x="620" y="206" text-anchor="middle" font-size="18" fill="#102a39">23.721</text>
+<rect x="703" y="178" rx="5" width="154" height="44" fill="rgb(151,181,194)"/>
+<text x="780" y="206" text-anchor="middle" font-size="18" fill="#102a39">13.842</text>
+<text x="70" y="254" text-anchor="middle" font-size="17" fill="#162f41">10</text>
+<text x="175" y="254" text-anchor="middle" font-size="17" fill="#162f41">100</text>
+<rect x="223" y="226" rx="5" width="154" height="44" fill="rgb(151,181,194)"/>
+<text x="300" y="254" text-anchor="middle" font-size="18" fill="#102a39">13.915</text>
+<rect x="383" y="226" rx="5" width="154" height="44" fill="rgb(17,67,108)"/>
+<text x="460" y="254" text-anchor="middle" font-size="18" fill="white">299.734</text>
+<rect x="543" y="226" rx="5" width="154" height="44" fill="rgb(127,160,179)"/>
+<text x="620" y="254" text-anchor="middle" font-size="18" fill="#102a39">24.122</text>
+<rect x="703" y="226" rx="5" width="154" height="44" fill="rgb(150,180,194)"/>
+<text x="780" y="254" text-anchor="middle" font-size="18" fill="#102a39">14.242</text>
+<text x="70" y="310" text-anchor="middle" font-size="17" fill="#162f41">100</text>
+<text x="175" y="310" text-anchor="middle" font-size="17" fill="#162f41">10</text>
+<rect x="223" y="282" rx="5" width="154" height="44" fill="rgb(209,230,231)"/>
+<text x="300" y="310" text-anchor="middle" font-size="18" fill="#102a39">3.741</text>
+<rect x="383" y="282" rx="5" width="154" height="44" fill="rgb(114,149,170)"/>
+<text x="460" y="310" text-anchor="middle" font-size="18" fill="#102a39">32.323</text>
+<rect x="543" y="282" rx="5" width="154" height="44" fill="rgb(198,221,224)"/>
+<text x="620" y="310" text-anchor="middle" font-size="18" fill="#102a39">4.762</text>
+<rect x="703" y="282" rx="5" width="154" height="44" fill="rgb(208,229,231)"/>
+<text x="780" y="310" text-anchor="middle" font-size="18" fill="#102a39">3.774</text>
+<text x="70" y="358" text-anchor="middle" font-size="17" fill="#162f41">100</text>
+<text x="175" y="358" text-anchor="middle" font-size="17" fill="#162f41">50</text>
+<rect x="223" y="330" rx="5" width="154" height="44" fill="rgb(205,227,229)"/>
+<text x="300" y="358" text-anchor="middle" font-size="18" fill="#102a39">4.061</text>
+<rect x="383" y="330" rx="5" width="154" height="44" fill="rgb(114,149,170)"/>
+<text x="460" y="358" text-anchor="middle" font-size="18" fill="#102a39">32.683</text>
+<rect x="543" y="330" rx="5" width="154" height="44" fill="rgb(195,218,223)"/>
+<text x="620" y="358" text-anchor="middle" font-size="18" fill="#102a39">5.083</text>
+<rect x="703" y="330" rx="5" width="154" height="44" fill="rgb(205,226,229)"/>
+<text x="780" y="358" text-anchor="middle" font-size="18" fill="#102a39">4.094</text>
+<text x="70" y="406" text-anchor="middle" font-size="17" fill="#162f41">100</text>
+<text x="175" y="406" text-anchor="middle" font-size="17" fill="#162f41">100</text>
+<rect x="223" y="378" rx="5" width="154" height="44" fill="rgb(201,223,226)"/>
+<text x="300" y="406" text-anchor="middle" font-size="18" fill="#102a39">4.461</text>
+<rect x="383" y="378" rx="5" width="154" height="44" fill="rgb(113,148,170)"/>
+<text x="460" y="406" text-anchor="middle" font-size="18" fill="#102a39">33.133</text>
+<rect x="543" y="378" rx="5" width="154" height="44" fill="rgb(192,215,220)"/>
+<text x="620" y="406" text-anchor="middle" font-size="18" fill="#102a39">5.485</text>
+<rect x="703" y="378" rx="5" width="154" height="44" fill="rgb(201,223,226)"/>
+<text x="780" y="406" text-anchor="middle" font-size="18" fill="#102a39">4.494</text>
+<text x="70" y="462" text-anchor="middle" font-size="17" fill="#162f41">1000</text>
+<text x="175" y="462" text-anchor="middle" font-size="17" fill="#162f41">10</text>
+<rect x="223" y="434" rx="5" width="154" height="44" fill="rgb(222,241,240)"/>
+<text x="300" y="462" text-anchor="middle" font-size="18" fill="#102a39">2.796</text>
+<rect x="383" y="434" rx="5" width="154" height="44" fill="rgb(191,214,220)"/>
+<text x="460" y="462" text-anchor="middle" font-size="18" fill="#102a39">5.663</text>
+<rect x="543" y="434" rx="5" width="154" height="44" fill="rgb(220,239,238)"/>
+<text x="620" y="462" text-anchor="middle" font-size="18" fill="#102a39">2.898</text>
+<rect x="703" y="434" rx="5" width="154" height="44" fill="rgb(221,240,239)"/>
+<text x="780" y="462" text-anchor="middle" font-size="18" fill="#102a39">2.799</text>
+<text x="70" y="510" text-anchor="middle" font-size="17" fill="#162f41">1000</text>
+<text x="175" y="510" text-anchor="middle" font-size="17" fill="#162f41">50</text>
+<rect x="223" y="482" rx="5" width="154" height="44" fill="rgb(217,236,236)"/>
+<text x="300" y="510" text-anchor="middle" font-size="18" fill="#102a39">3.116</text>
+<rect x="383" y="482" rx="5" width="154" height="44" fill="rgb(188,212,218)"/>
+<text x="460" y="510" text-anchor="middle" font-size="18" fill="#102a39">6.023</text>
+<rect x="543" y="482" rx="5" width="154" height="44" fill="rgb(215,235,236)"/>
+<text x="620" y="510" text-anchor="middle" font-size="18" fill="#102a39">3.219</text>
+<rect x="703" y="482" rx="5" width="154" height="44" fill="rgb(217,236,236)"/>
+<text x="780" y="510" text-anchor="middle" font-size="18" fill="#102a39">3.119</text>
+<text x="70" y="558" text-anchor="middle" font-size="17" fill="#162f41">1000</text>
+<text x="175" y="558" text-anchor="middle" font-size="17" fill="#162f41">100</text>
+<rect x="223" y="530" rx="5" width="154" height="44" fill="rgb(211,232,233)"/>
+<text x="300" y="558" text-anchor="middle" font-size="18" fill="#102a39">3.516</text>
+<rect x="383" y="530" rx="5" width="154" height="44" fill="rgb(185,209,216)"/>
+<text x="460" y="558" text-anchor="middle" font-size="18" fill="#102a39">6.473</text>
+<rect x="543" y="530" rx="5" width="154" height="44" fill="rgb(210,231,232)"/>
+<text x="620" y="558" text-anchor="middle" font-size="18" fill="#102a39">3.621</text>
+<rect x="703" y="530" rx="5" width="154" height="44" fill="rgb(211,232,233)"/>
+<text x="780" y="558" text-anchor="middle" font-size="18" fill="#102a39">3.519</text>
+<text x="28" y="606" text-anchor="start" font-size="16" fill="#162f41">Warm excludes setup. N columns spread one setup transfer and one extra RTT across N requests.</text>
+</svg>

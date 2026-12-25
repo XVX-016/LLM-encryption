@@ -37,3 +37,23 @@ Counts include packing, folding and expansion. Each shift counts once, including
 Original exit status, stdout tail and native crash status are unknown. The retained WSL journal shows shutdown near the end of the session. No OOM or segfault match was found. See [diagnostics](BLOCKERS.md#p28b). No causal attribution.
 
 Regenerate with python scripts/return7.py using results/raw/p28_scalar.jsonl, p28_hoist.jsonl and p19_upload.jsonl.
+
+## P30 · MODELED network latency
+
+![P19 latency by link and session length](paper/network.svg)
+
+All times below are milliseconds per inference. Warm includes the measured local median of 2610.533524 ms across 872 p19_memory examples (embedding, encoder IPC and classifier), plus 8 sequential RTTs and 13,129,960 B of bidirectional payload. The N columns add one setup RTT and 357,149,725 B divided across N requests.
+
+| Mbit/s | RTT-ms | Warm | N=1 | N=28 | N=872 |
+| --- | --- | --- | --- | --- | --- |
+| 10 | 10 | 13194.502 | 298924.282 | 23399.137 | 13522.173 |
+| 10 | 50 | 13514.502 | 299284.282 | 23720.565 | 13842.219 |
+| 10 | 100 | 13914.502 | 299734.282 | 24122.351 | 14242.277 |
+| 100 | 10 | 3740.930 | 32322.908 | 4761.715 | 3773.708 |
+| 100 | 50 | 4060.930 | 32682.908 | 5083.144 | 4093.754 |
+| 100 | 100 | 4460.930 | 33132.908 | 5484.930 | 4493.811 |
+| 1000 | 10 | 2795.573 | 5662.771 | 2897.973 | 2798.861 |
+| 1000 | 50 | 3115.573 | 6022.771 | 3219.402 | 3118.907 |
+| 1000 | 100 | 3515.573 | 6472.771 | 3621.187 | 3518.964 |
+
+For rate R in decimal Mbit/s, B bytes take 8B/(1000R) ms. Assume symmetric links, serialized transfers and no overlap. The extra setup RTT is an assumption. Local file IPC remains included. Tokenization, setup computation including key generation, framing, retransmissions and queueing are excluded. No remote link was measured.
