@@ -1,0 +1,1 @@
+{"test": "NTTTests/NTTTest.LimbBatchTestINTTtiming/3", "failure": "NTTtests.cu:1702: Failure", "gpu_clock_mhz": 1305, "gpu_temp_c": 63.8, "ok": false, "exit_code": 1}

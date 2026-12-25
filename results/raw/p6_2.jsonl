@@ -1,0 +1,13 @@
+{"name": "FIDESlib", "hardware": "GPUs: NVIDIA RTX 4090 for main results", "workload": "CKKS primitive", "latency": "HMult 1.084 ms", "url": "https://arxiv.org/abs/2507.04775"}
+{"name": "Cheddar", "hardware": "RTX 5090", "workload": "ResNet-20", "latency": "0.72 s", "url": "https://arxiv.org/abs/2407.13055"}
+{"name": "Sylph", "hardware": "8 NVIDIA RTX PRO 6000 GPUs", "workload": "Llama-3-8B", "latency": "decode 18 s per output token", "url": "https://arxiv.org/abs/2601.18511"}
+{"name": "Perseus", "hardware": "all Perseus measurements: one NVIDIA RTX PRO 6000", "workload": "Llama-3-8B", "latency": "decode 7.8 s/token", "url": "https://eprint.iacr.org/2026/2735"}
+{"name": "Private and Verifiable Outsourcing", "hardware": "two GCP VMs, each with 2\u00d7 NVIDIA A100-80GB GPUs", "workload": "Llama 2-70B", "latency": "5.21 s/token", "url": "https://eprint.iacr.org/2026/1849"}
+{"name": "POLARIS", "hardware": "1\u00d7 NVIDIA A100 GPU for all latency figures", "workload": "BERT-Tiny", "latency": "BERT-Tiny 18 s (24-token sequences)", "url": "https://eprint.iacr.org/2026/935"}
+{"name": "Phantom", "hardware": "GPU with CUDA", "workload": "GPU CKKS", "latency": "unknown here", "url": "https://eprint.iacr.org/2023/049"}
+{"name": "Terrazzo", "hardware": "RTX 5090", "workload": " BERT-base 128 tokens, one 256-input pass", "latency": "273.7 s", "url": "https://eprint.iacr.org/2026/1870"}
+{"name": "KeyMemRT", "hardware": "CPU server: Intel Xeon Gold 6154, 72 cores, 512 GB RAM", "workload": "memory study", "latency": "unknown here", "url": "https://arxiv.org/abs/2601.18445"}
+{"name": "BXT", "hardware": "simulated NVIDIA RTX A6000", "workload": "Logistic Regression and CNN", "latency": "unknown here", "url": "https://arxiv.org/abs/2609.04769"}
+{"name": "Safhire", "hardware": "CPU servers: (1) two AMD EPYC 7K62 CPUs", "workload": "ResNet-20, assumed network, 1.25 MB/s, l=0", "latency": "Safhire 8-bit 175.2 s", "url": "https://arxiv.org/abs/2509.01253"}
+{"name": "THE-X", "hardware": "not stated", "workload": "BERT-tiny", "latency": "unknown here", "url": "https://arxiv.org/pdf/2206.00216"}
+{"name": "THEMIS", "hardware": "Intel Xeon Platinum 8473C, 52 cores, 104 threads", "workload": "BERT-base, 12 layers, batch 256, length 128", "latency": "400.06 s per input amortized", "url": "https://opencryptology.org/2026/2264.pdf"}

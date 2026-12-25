@@ -1,0 +1,34 @@
+clocks.current.sm [MHz], temperature.gpu
+1305 MHz, 55.70
+clocks.current.sm [MHz], temperature.gpu
+1305 MHz, 56.40
+bash: line 1: /tmp/ciphercheck/decrypt: No such file or directory
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using FIDESlib.
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include (found version "12.4.131")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- FOUND PACKAGE FIDESlib
+-- Configuring done (12.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/ciphercheck
+[ 50%] Building CXX object CMakeFiles/decrypt.dir/decrypt.cpp.o
+[100%] Linking CXX executable decrypt
+lto-wrapper: warning: using serial compilation of 19 LTRANS jobs
+[100%] Built target decrypt
+clocks.current.sm [MHz], temperature.gpu
+1305 MHz, 56.20
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+{"ring":16384,"depth":2,"max_abs_err":6.36435e-13}
+clocks.current.sm [MHz], temperature.gpu
+2250 MHz, 57.70
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+{"ring":32768,"depth":4,"max_abs_err":7.60281e-13}

@@ -1,0 +1,26 @@
+{"task": "P0.1", "status": "DONE", "commits": ["ca2e085"], "source": "docs/verification.md"}
+{"task": "P0.2", "status": "DONE", "commits": ["e8592b9"], "source": "docs/verification.md"}
+{"task": "P0.3", "status": "DONE", "commits": ["fe2b825", "b774876"], "source": "p03,p03_vendor"}
+{"task": "P0.4", "status": "DONE", "commits": ["fa9ba66"], "source": "p04"}
+{"task": "P1.1", "status": "DONE", "commits": ["67c20f1"], "source": "docs/related_work.md"}
+{"task": "P1.2", "status": "DONE", "commits": ["694a61f"], "source": "docs/related_work.md"}
+{"task": "P1.3", "status": "DONE", "commits": ["5aa6c7c"], "source": "docs/DELTA_OPTIONS.md"}
+{"task": "P2.1", "status": "DONE", "commits": ["fa076b8"], "source": "docs/SPEC.md"}
+{"task": "P2.2", "status": "DONE", "commits": ["9f8b267"], "source": "docs/TASKS.md"}
+{"task": "P3.1", "status": "DONE", "commits": ["6726a1b"], "source": "r1,qk_heads"}
+{"task": "P3.2", "status": "DONE", "commits": ["3de2c24"], "source": "r2"}
+{"task": "P3.3", "status": "DONE", "commits": ["e05494b"], "source": "r3"}
+{"task": "P3.4", "status": "DONE", "commits": ["b2b0284"], "source": "r4"}
+{"task": "P3.5", "status": "DONE", "commits": ["a4ef191"], "source": "layer1"}
+{"task": "P4.1", "status": "DONE", "commits": ["d2395f7"], "source": "p4_1"}
+{"task": "P4.2", "status": "DONE", "commits": ["f67e133"], "source": "p4_2"}
+{"task": "P4.3", "status": "DONE", "commits": ["decc25e"], "source": "p4_3"}
+{"task": "P4.4", "status": "DONE", "commits": ["d89d80c"], "source": "p4_4"}
+{"task": "P5.1", "status": "DONE", "commits": ["2e771a3", "63f0ecd"], "source": "p5_ln,p5_ranges"}
+{"task": "P5.2", "status": "DONE", "commits": ["bf5fb91"], "source": "eval/cost_model.py"}
+{"task": "P6.1", "status": "DONE", "commits": ["4a3d1b6"], "source": "p6_1"}
+{"task": "P6.2", "status": "DONE", "commits": ["900a55a"], "source": "p6_2"}
+{"task": "P7.1", "status": "DONE", "commits": ["7d31144"], "source": "scripts/stop_report.py"}
+{"task": "P7.2", "status": "DONE", "commits": ["bf93a12"], "source": "README.md"}
+{"task": "P7.3", "status": "DONE", "commits": ["d5088d0"], "source": "p7_3"}
+{"task": "P8", "status": "DONE", "commits": ["this report"], "source": "docs/RESULTS_RETURN.md"}

@@ -1,0 +1,243 @@
+lto-wrapper: warning: using serial compilation of 19 LTRANS jobs
+100%] Linking CXX executable t3_2_qk
+[100%] Built target t3_2_qk
+CASE fhe/build/qk_heads/104_0
+clocks.current.sm [MHz], temperature.gpu
+1305 MHz, 56.40
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=47.456
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=172.959 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=155.647227 min_ms=152.805461 max_ms=175.061995 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=5.789257962e-13 max_abs_err_k=3.466116283e-13 max_abs_err_s=1.401354033e-11 max_ref_q=3.672628 max_ref_k=3.477595 max_ref_s=47.714316
+T32_RESULT ok=1 max_abs_err_s=1.401354033e-11 latency_median_ms=155.647227 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/104_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 62.20
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=61.033
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=167.668 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=168.767591 min_ms=161.138656 max_ms=183.477862 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=3.752553823e-13 max_abs_err_k=1.107502978e-12 max_abs_err_s=5.449862783e-12 max_ref_q=3.874883 max_ref_k=3.520513 max_ref_s=52.892716
+T32_RESULT ok=1 max_abs_err_s=5.449862783e-12 latency_median_ms=168.767591 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/143_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 63.30
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=47.250
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=156.700 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=166.829008 min_ms=153.476449 max_ms=172.446323 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=1.243893877e-12 max_abs_err_k=5.835332217e-13 max_abs_err_s=1.736838451e-11 max_ref_q=3.871035 max_ref_k=3.477595 max_ref_s=41.624294
+T32_RESULT ok=1 max_abs_err_s=1.736838451e-11 latency_median_ms=166.829008 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/143_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 64.20
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=42.792
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=189.563 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=156.603555 min_ms=151.518074 max_ms=177.418446 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=8.514855487e-13 max_abs_err_k=2.204125771e-12 max_abs_err_s=1.007727235e-11 max_ref_q=3.348649 max_ref_k=3.608792 max_ref_s=48.448318
+T32_RESULT ok=1 max_abs_err_s=1.007727235e-11 latency_median_ms=156.603555 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/165_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 65.00
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=65.135
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=174.576 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=170.639700 min_ms=164.330178 max_ms=180.512416 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=2.595701432e-12 max_abs_err_k=9.010570068e-13 max_abs_err_s=4.090061623e-11 max_ref_q=3.380594 max_ref_k=3.477595 max_ref_s=47.657193
+T32_RESULT ok=1 max_abs_err_s=4.090061623e-11 latency_median_ms=170.639700 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/165_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 65.90
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=44.518
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=188.015 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=162.360115 min_ms=157.093022 max_ms=168.962695 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=6.097344851e-13 max_abs_err_k=1.447564291e-12 max_abs_err_s=9.602985074e-12 max_ref_q=3.880502 max_ref_k=3.028205 max_ref_s=44.247405
+T32_RESULT ok=1 max_abs_err_s=9.602985074e-12 latency_median_ms=162.360115 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/203_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 66.40
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=45.036
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=149.349 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=156.601067 min_ms=147.375546 max_ms=169.888620 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=2.052524817e-12 max_abs_err_k=7.216449660e-13 max_abs_err_s=2.794897647e-11 max_ref_q=3.504437 max_ref_k=3.746714 max_ref_s=34.916021
+T32_RESULT ok=1 max_abs_err_s=2.794897647e-11 latency_median_ms=156.601067 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/203_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 66.80
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=65.979
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=174.515 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=156.818618 min_ms=150.717729 max_ms=168.891124 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=2.907674101e-13 max_abs_err_k=2.868261184e-13 max_abs_err_s=5.769607014e-12 max_ref_q=2.963869 max_ref_k=3.025722 max_ref_s=39.885334
+T32_RESULT ok=1 max_abs_err_s=5.769607014e-12 latency_median_ms=156.818618 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/227_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 67.40
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=47.641
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=153.513 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=157.889817 min_ms=153.201599 max_ms=164.404764 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=5.133671266e-13 max_abs_err_k=3.668176873e-13 max_abs_err_s=1.222311141e-11 max_ref_q=3.492248 max_ref_k=3.717284 max_ref_s=45.885335
+T32_RESULT ok=1 max_abs_err_s=1.222311141e-11 latency_median_ms=157.889817 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/227_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 67.80
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=52.319
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=186.071 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=166.347530 min_ms=152.515942 max_ms=186.206681 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=3.606004384e-13 max_abs_err_k=3.030908857e-13 max_abs_err_s=3.790745495e-12 max_ref_q=3.351387 max_ref_k=3.465121 max_ref_s=45.279161
+T32_RESULT ok=1 max_abs_err_s=3.790745495e-12 latency_median_ms=166.347530 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/537_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 68.70
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=55.370
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=200.427 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=172.754589 min_ms=166.798407 max_ms=184.520297 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=3.974598428e-13 max_abs_err_k=3.492761635e-13 max_abs_err_s=1.113154013e-11 max_ref_q=3.477495 max_ref_k=3.477595 max_ref_s=46.622843
+T32_RESULT ok=1 max_abs_err_s=1.113154013e-11 latency_median_ms=172.754589 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/537_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 68.00
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=44.784
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=175.970 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=164.676609 min_ms=154.737967 max_ms=177.507222 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=6.215028492e-13 max_abs_err_k=1.678046591e-12 max_abs_err_s=9.322320693e-12 max_ref_q=3.850621 max_ref_k=3.163131 max_ref_s=51.586512
+T32_RESULT ok=1 max_abs_err_s=9.322320693e-12 latency_median_ms=164.676609 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/611_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 68.60
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=43.283
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=170.070 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=156.334021 min_ms=153.326900 max_ms=161.900300 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=8.709977184e-13 max_abs_err_k=3.614886168e-13 max_abs_err_s=1.260502813e-11 max_ref_q=3.391867 max_ref_k=3.736072 max_ref_s=43.361883
+T32_RESULT ok=1 max_abs_err_s=1.260502813e-11 latency_median_ms=156.334021 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/611_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 69.20
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=51.231
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=166.139 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=161.968078 min_ms=157.444387 max_ms=177.494675 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=3.700373341e-13 max_abs_err_k=3.625988398e-13 max_abs_err_s=1.188382726e-11 max_ref_q=3.622557 max_ref_k=3.343621 max_ref_s=40.266640
+T32_RESULT ok=1 max_abs_err_s=1.188382726e-11 latency_median_ms=161.968078 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/679_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 68.90
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=51.898
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=170.377 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=161.292917 min_ms=155.705256 max_ms=167.332369 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=7.633893517e-13 max_abs_err_k=3.117506253e-13 max_abs_err_s=9.864997708e-12 max_ref_q=3.775181 max_ref_k=3.487003 max_ref_s=46.227620
+T32_RESULT ok=1 max_abs_err_s=9.864997708e-12 latency_median_ms=161.292917 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/679_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 69.70
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=49.090
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=307.009 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=174.948767 min_ms=170.131288 max_ms=191.093858 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=6.077360837e-13 max_abs_err_k=1.124489390e-12 max_abs_err_s=7.169376204e-12 max_ref_q=3.393575 max_ref_k=3.222416 max_ref_s=39.623995
+T32_RESULT ok=1 max_abs_err_s=7.169376204e-12 latency_median_ms=174.948767 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/691_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 70.00
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=52.271
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=170.658 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=171.202303 min_ms=165.332851 max_ms=198.954463 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=1.863675880e-12 max_abs_err_k=7.740474928e-13 max_abs_err_s=2.382449793e-11 max_ref_q=3.907840 max_ref_k=3.569567 max_ref_s=50.430951
+T32_RESULT ok=1 max_abs_err_s=2.382449793e-11 latency_median_ms=171.202303 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/691_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 69.90
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=52.484
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=228.008 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=157.269392 min_ms=147.135908 max_ms=166.695610 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=3.728128917e-13 max_abs_err_k=8.990030942e-13 max_abs_err_s=6.380673767e-12 max_ref_q=3.643315 max_ref_k=3.655282 max_ref_s=50.147583
+T32_RESULT ok=1 max_abs_err_s=6.380673767e-12 latency_median_ms=157.269392 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/809_0
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 69.60
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=55.735
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=210.381 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=153.357714 min_ms=147.790209 max_ms=158.563250 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=4.156675004e-13 max_abs_err_k=4.067857162e-13 max_abs_err_s=1.086997159e-11 max_ref_q=3.317153 max_ref_k=3.477595 max_ref_s=48.073500
+T32_RESULT ok=1 max_abs_err_s=1.086997159e-11 latency_median_ms=153.357714 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=
+CASE fhe/build/qk_heads/809_1
+clocks.current.sm [MHz], temperature.gpu
+2550 MHz, 70.00
+T32_CONTEXT depth=2 dnum=1 ring_dim=16384 q_limbs=3 p_limbs=4 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=64.512
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T32_LOAD fits=1 ms=169.401 gpu_mb=2173.500 error=
+T32_KEYMEM n_rot=85 rot_mb_per_key=1.750000 rot_total_mb=148.750 eval_mb=1.750 precomp_mb=13.463 aux_mb=0.500
+T32_LATENCY median_ms=160.272964 min_ms=149.931689 max_ms=168.991874 n=20 rotations=473 (proj=33 row=62 blocksum=378) distinct_shifts=85 relin=63 rescales=65 pt_mults=256 adds=634
+T32_ROT_BREAKDOWN total=473 projection=33 (shared_baby=9 q_giant=12 k_giant=12) layout_conversion_row_alignment=62 blocksum=378
+T32_ERR max_abs_err_q=4.624634009e-13 max_abs_err_k=1.019406781e-12 max_abs_err_s=5.659472890e-12 max_ref_q=3.276870 max_ref_k=3.050400 max_ref_s=46.203394
+T32_RESULT ok=1 max_abs_err_s=5.659472890e-12 latency_median_ms=160.272964 rotations=473 relin=63 gpu_peak_mb=2175.500 gpu_peak_delta_mb=1084.000 error=

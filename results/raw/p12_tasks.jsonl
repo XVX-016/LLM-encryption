@@ -1,0 +1,9 @@
+{"task": "P9.1", "hash": "a2095b7", "status": "DONE", "evidence": "p9, p7_3, qk4060"}
+{"task": "P10.1", "hash": "3c47525", "status": "DONE", "evidence": "p10_base"}
+{"task": "P10.2", "hash": "1961b02", "status": "DONE", "evidence": "p10_compact, p10_minimum"}
+{"task": "P10.3", "hash": "1ce00a9", "status": "DONE", "evidence": "p10_packed"}
+{"task": "P10.4", "hash": "c44efec", "status": "DONE", "evidence": "p10_both"}
+{"task": "P11.1", "hash": "ab84de0", "status": "DONE", "evidence": "p11_cpu"}
+{"task": "P11.2", "hash": "08bb612", "status": "DONE", "evidence": "p11_profile"}
+{"task": "P11.3", "hash": "6e741f9", "status": "DONE", "evidence": "scripts/scaling.py"}
+{"task": "P12.1", "hash": "fa1c5f4", "status": "DONE", "evidence": "p12"}

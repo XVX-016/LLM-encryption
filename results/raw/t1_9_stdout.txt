@@ -1,0 +1,25 @@
+=== depth 6 ===
+T19_CONTEXT depth=6 ring_dim=32768 q_limbs=7 p_limbs=3 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=125.625 ms=99.980
+T19_KEYS depth=6 keygen_ms=35.994 relin_ms=18.636 rss_mb=168.375
+T19_ROTKEYS depth=6 count=60 shifts=60 ms=1183.844 rss_mb=1380.250
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T19_LOAD depth=6 fits=1 ms=824.900 gpu_mb=3213.500 gpu_free_mb=4974.000 rss_mb=1531.000 rss_delta_mb=1405.375 error=
+T19_KEYMEM depth=6 n_rot=60 rot_mb_per_key=20.000000 rot_total_mb=1200.000 eval_mb=20.000 precomp_mb=29.713 aux_mb=1.000
+T19_HMULT depth=6 median_ms=0.668648 min_ms=0.608040 max_ms=0.728597 n=20
+T19_HROTATE depth=6 shift=1 median_ms=0.675323 min_ms=0.640787 max_ms=0.751511 n=20
+T19_RESULT depth=6 ok=1 ring_dim=32768 q_limbs=7 p_limbs=3 load_fits=1 swapped=0 hmult_ms=0.668648 hrotate_ms=0.675323 ok=1 error=
+=== depth 7 ===
+T19_CONTEXT depth=7 ring_dim=32768 q_limbs=8 p_limbs=3 gpu_mb=1091.500 delta_gpu_mb=0.000 rss_mb=126.750 ms=125.364
+T19_KEYS depth=7 keygen_ms=30.763 relin_ms=19.965 rss_mb=173.625
+T19_ROTKEYS depth=7 count=60 shifts=60 ms=1136.976 rss_mb=1506.750
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T19_LOAD depth=7 fits=1 ms=801.969 gpu_mb=3217.500 gpu_free_mb=4970.000 rss_mb=1670.250 rss_delta_mb=1543.500 error=
+T19_KEYMEM depth=7 n_rot=60 rot_mb_per_key=22.000000 rot_total_mb=1320.000 eval_mb=22.000 precomp_mb=32.213 aux_mb=1.000
+T19_HMULT depth=7 median_ms=0.933208 min_ms=0.701516 max_ms=1.021954 n=20
+T19_HROTATE depth=7 shift=1 median_ms=0.726931 min_ms=0.686928 max_ms=0.890229 n=20
+T19_RESULT depth=7 ok=1 ring_dim=32768 q_limbs=8 p_limbs=3 load_fits=1 swapped=0 hmult_ms=0.933208 hrotate_ms=0.726931 ok=1 error=
+=== depth 8 ===
+T19_FAIL depth=8 stage=context error=/mnt/c/Computing/LLM-encryption/third_party/FIDESlib/deps/openfhe-src/src/pke/lib/schemerns/rns-cryptoparameters.cpp:l.456:EstimateLogP(): HYBRID key switching parameters: Can't appropriately distribute 9 towers into 4 digits. Please select different number of digits.
+T19_RESULT depth=8 ok=0 ring_dim=0 q_limbs=0 p_limbs=0 load_fits=0 swapped=0 hmult_ms=-1.000000 hrotate_ms=-1.000000 ok=0 error=/mnt/c/Computing/LLM-encryption/third_party/FIDESlib/deps/openfhe-src/src/pke/lib/schemerns/rns-cryptoparameters.cpp:l.456:EstimateLogP(): HYBRID key switching parameters: Can't appropriately distribute 9 towers into 4 digits. Please select different number of digits.

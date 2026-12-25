@@ -1,0 +1,4 @@
+{"gpu_clock_mhz": 2250, "gpu_temp_c": 61.9, "pool_used": 2337, "pool_reserved": 2368, "pool_used_high": 2337.0002212524414, "pool_reserved_high": 2368, "reserved_at_peak": 2368, "used_at_peak": 2337, "device_high": 3487.5, "live_ct": 0}
+{"gpu_clock_mhz": 2370, "gpu_temp_c": 63.1, "pool_used": 2337, "pool_reserved": 2368, "pool_used_high": 2337.0002212524414, "pool_reserved_high": 2368, "reserved_at_peak": 2368, "used_at_peak": 2337, "device_high": 3487.5, "live_ct": 0}
+{"gpu_clock_mhz": 2640, "gpu_temp_c": 65.6, "pool_used": 2593, "pool_reserved": 2624, "pool_used_high": 2593.0002212524414, "pool_reserved_high": 2624, "reserved_at_peak": 2624, "used_at_peak": 2593, "device_high": 3743.5, "live_ct": 0}
+{"gpu_clock_mhz": 2640, "gpu_temp_c": 66.4, "pool_used": 2593, "pool_reserved": 2624, "pool_used_high": 2593.0002212524414, "pool_reserved_high": 2624, "reserved_at_peak": 2624, "used_at_peak": 2593, "device_high": 3743.5, "live_ct": 0}

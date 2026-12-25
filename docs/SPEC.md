@@ -1,30 +1,32 @@
-# SPEC (read only when you need goals, threat model, or layout)
+# CipherLM specification
 
-## Goal
-Client encrypts input with CKKS. Server runs a small open-weight transformer (BERT-tiny/mini class) on ciphertexts on GPU. Client decrypts.
-Contribution (fixed at M0, human approves): "Existing work does A but not B. We do B on hardware H vs baseline X."
+## Scope and trust
 
-## Success criteria (values marked (p) are proposals; human confirms in M2)
-- G1 Correctness: encrypted logits within max abs error 1e-2 (p) of the plaintext FHE-friendly model on 100 inputs; same predicted class on >= 99% (p).
-- G2 Model quality: FHE-friendly model loses <= 2 accuracy points (p) vs original.
-- G3 Baseline: reproducible latency of the stock GPU CKKS library on this model, on named hardware.
-- G4 Contribution: one custom kernel/fused op beating the stock baseline op, with ablations.
-- G5 Reproducibility: `make reproduce` rebuilds every table and plot from results/raw/.
+Evaluate public prajjwal1/bert-tiny fine-tuned for SST-2 with at most 32 tokens. Use the laptop RTX 4060 and a CPU client. A capable client can run the open model locally. A potential motivation is offloading work from a weak client. The experiment must quantify that trade-off before recommending deployment.
 
-## Non-goals
-No new crypto scheme or proof. No 7B-class model. No multi-party or verifiable inference. No production-security claims.
+The server follows the protocol but may inspect its inputs. It receives encrypted activations, context, public key and evaluation keys. Model parameters are public. The client alone holds the secret key and sees its own intermediates. Embeddings and the attention mask stay on the client. Shape, rounds and message sizes are observable. The local harness uses separate processes under one account and is not a host isolation boundary.
 
-## Threat model
-Semi-honest server. Client holds the secret key; server holds ciphertexts, public evaluation keys, and plaintext (open) weights. Side channels and malicious servers are out of scope; state this in the paper.
+Non-goals include model confidentiality, malicious servers, side channels, hiding metadata, and bootstrapping in the implemented path. No rental or paid compute.
 
-## Stack (UNVERIFIED until M0 and M1 confirm it builds)
-- Client CKKS + CPU reference: OpenFHE
-- Server GPU CKKS: FIDESlib (primary candidate); baselines: Phantom, Cheddar (check Cheddar's code availability first)
-- Model: PyTorch + Hugging Face. Kernels: CUDA C++. Profiling: Nsight Systems / Compute.
+## Computation
 
-## Layout
-model/ (train, fhe_friendly, export) · fhe/ (client, server, packing, nonlinear, params) · kernels/ (M6 only)
-eval/ and tests/reference/ (human-approved edits only) · tests/ · results/raw/*.jsonl · docs/
+Use the library HEStd_128_classic preset. The client uses OpenFHE through FIDESlib on CPU, plus PyTorch for embeddings, embedding LayerNorm, pooler with tanh and classifier. Each encoder layer executes the following rounds. The client decrypts each response and encrypts the next input with fresh randomness.
 
-## Result log (one JSON line per run in results/raw/<date>.jsonl)
-Fields: git_commit, milestone, task, gpu, cuda, library+commit, params (N, levels, scale_bits, security), input_shape, metric, value, std, n_runs (>=20 after warmup), max_abs_err, notes.
+| Round | Encrypted GPU evaluation | Client operation |
+|---|---|---|
+| R1 | Biased Q, K and V projections, then both QK transpose products. Keep V encrypted on the GPU. | Restore units, scale by the square root of head dimension, mask padded keys and apply softmax. |
+| R2 | Encrypted probabilities times retained V, followed by attention output projection. | Add the input residual and apply the first LayerNorm. |
+| R3 | Expand 128 features to 512 with public weights and bias. | Apply exact GELU. |
+| R4 | Contract 512 features to 128 with public weights and bias. | Add the post-attention residual and apply the second LayerNorm. |
+
+Two layers require eight exchanges. V traverses three multiplication levels through the R2 projection. Integration reuses one depth-three context and split feed-forward packing. Standalone lower-depth benchmarks include a larger ring as a layout comparison. Keep integrated and standalone results separate.
+
+## Acceptance criteria
+
+- G1. With 100 fixed validation examples, require maximum absolute logit error at most 0.01 and at least 99% class agreement with paired PyTorch. Keep the stricter implementation checks.
+- G2. Report both accuracies on all 872 validation examples, using identical tokenization and checkpoint. This is development accuracy because the validation split selects the checkpoint.
+- G3. Measure per-round and total GPU evaluation, client CPU work, serialized bytes in each direction, peak device memory and host resident memory. Separate session setup and network modeling.
+- G4. Distinguish implemented H0 from modeled H1 and the non-interactive bootstrap reference. Identify measured inputs and missing costs.
+- G5. Regenerate tables from logged data using the repository reproduction command. Never turn modeled values into measured claims.
+
+The numerical criteria are the proposals from the handoff. Round reference error must remain below 0.001. Log timed kernels over 20 trials after three warmups. Log integrated requests individually with identifiers, hardware telemetry and checkpoint identity.

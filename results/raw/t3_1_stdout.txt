@@ -1,0 +1,8 @@
+T31_CONTEXT depth=1 dnum=1 ring_dim=16384 q_limbs=2 p_limbs=3 slots=8192 gpu_mb=1091.500 delta_gpu_mb=0.000 ms=62.858
+GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+ SMs: 24, SharedMem: 100 KB, Blocks/SM: 24, Threads/SM: 1536, L2 size: 32 MB, Bus: 128-bit
+T31_LOAD fits=1 ms=122.219 gpu_mb=2171.500 error=
+T31_KEYMEM n_rot=21 rot_mb_per_key=1.250000 rot_total_mb=26.250 eval_mb=1.250 precomp_mb=10.963 aux_mb=0.500
+T31_MATMUL median_ms=16.960405 min_ms=15.113873 max_ms=20.459008 n=20 rot_count=21 shifts=21 pt_mults=128 adds=127
+T31_ERR max_abs_err=4.243272400e-13 max_ref_abs=3.588560
+T31_RESULT ok=1 max_abs_err=4.243272400e-13 matmul_median_ms=16.960405 gpu_peak_mb=2173.500 gpu_peak_delta_mb=1082.000 error=
