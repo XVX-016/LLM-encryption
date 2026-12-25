@@ -128,7 +128,23 @@ def audit(path):
                 ev="docs/SPEC.md"
             if "retained WSL journal" in sentence:
                 ev="docs/BLOCKERS.md"
+            if path.name=="RESULTS_RETURN_7.md" and no in (28,29,30,31,33):
+                vendor="third_party/FIDESlib/"
+                ev="fhe/r1.cpp scripts/return6.py scripts/install.sh"
+                if Path(vendor+"src/CKKS/Ciphertext.cpp").exists():
+                    ev+=" "+vendor+"api/CryptoContext.cpp "+vendor+"src/CKKS/Ciphertext.cpp"
+                else:
+                    ev=""
             tags=[]
+            if path.name=="RESULTS_RETURN_4.md" and "identical paired logits" in sentence:
+                ev=""
+                tags.append("overclaim: plaintext logits match, hybrid logits differ across runs")
+            if "Experiments stopped" in sentence or "cause remains unexplained" in sentence:
+                ev=""
+            if "vendor NTT failure" in sentence:
+                ev="p03_vendor docs/BLOCKERS.md"
+            if sentence.startswith("The NumPy packing check"):
+                ev="tests/test_heads.py"
             if re.search(r"speed[ -]?up",sentence,re.I):
                 tags.append("speedup disclaimer" if re.search(r"\bno\b",sentence,re.I) else "check speedup")
             if re.search(r"\bfirst\b",sentence,re.I):

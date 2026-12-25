@@ -23,14 +23,14 @@ Each observation sums the indicated rounds across both layers before taking the 
 
 ### Rotation counts per layer from source
 
-| Mode | Round | Rotations | Baby-rotations | Explicit-precomputations |
-| --- | --- | --- | --- | --- |
-| scalar | R1 | 1086 | 9 | 0 |
-| scalar | R2 | 525 | 9 | 0 |
-| hoist | R1 | 1086 | 9 | 1 |
-| hoist | R2 | 525 | 9 | 1 |
+| Mode | Round | Rotations | Baby-rotations | Precompute-API-calls | Baby-ModUp | Total-rotation-ModUp |
+| --- | --- | --- | --- | --- | --- | --- |
+| scalar | R1 | 1086 | 9 | 0 | 9 | 1086 |
+| scalar | R2 | 525 | 9 | 0 | 9 | 525 |
+| hoist | R1 | 1086 | 9 | 1 | 1 | 1078 |
+| hoist | R2 | 525 | 9 | 1 | 1 | 517 |
 
-Counts include packing, folding and expansion. Each shift counts once, including batched shifts. Explicit precomputations count calls to EvalFastRotationPrecompute. Internal work in EvalRotate is unmeasured. See fhe/r1.cpp make_baby, evaluate, evaluate_r2, run_proj, fold_scores and the transport loop. FIDESlib api/CryptoContext.cpp implements the precompute and vector EvalFastRotation overload.
+Counts include packing, folding and expansion. Each shift counts once. See fhe/r1.cpp make_baby, evaluate, evaluate_r2, run_proj, fold_scores and the transport loop. In pinned FIDESlib api/CryptoContext.cpp, EvalFastRotationPrecompute returns nullptr on GPU. The vector EvalFastRotation calls rotate_hoisted. In src/CKKS/Ciphertext.cpp, rotate performs modup per shift while rotate_hoisted on one GPU performs modupInto once for the batch. ModUp counts are source-derived rotation precomputations, not kernel measurements.
 
 ### Interruption
 
