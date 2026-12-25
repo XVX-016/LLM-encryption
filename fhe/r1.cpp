@@ -159,7 +159,16 @@ Weights encode(Context cc, int index) {
     return weights;
 }
 
+bool hoist_attention=false;
 std::vector<CT> make_baby(Context cc, CT ct_x, int stride=BLK) {
+    if (hoist_attention && stride==BLK) {
+        std::vector<int32_t> shifts;
+        for(int r=1;r<B;++r) shifts.push_back(stride*r);
+        auto digits=cc->EvalFastRotationPrecompute(ct_x);
+        auto rotated=cc->EvalFastRotation(ct_x,shifts,cc->GetCyclotomicOrder(),digits);
+        rotated.insert(rotated.begin(),ct_x);
+        return rotated;
+    }
     std::vector<Ciphertext<DCRTPoly>> baby(B);
     baby[0] = ct_x;
     for (int r = 1; r < B; r++) baby[r] = cc->EvalRotate(ct_x, stride * r);
@@ -1165,6 +1174,8 @@ int run(int count,int offset,bool single=false) {
 int main(int argc, char** argv) try {
     if (argc==4 && std::string(argv[1])=="--transport") {
         std::string mode=argv[3];
+        hoist_attention=mode=="hoist";
+        if(hoist_attention || mode=="scalar") mode="upload";
         pipeline::direct_client=mode=="direct" || mode=="directfull";
         pipeline::trace_phases=mode=="phase";
         if(pipeline::trace_phases) mode="uploadmem";

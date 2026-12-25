@@ -107,7 +107,7 @@ def stream_metrics(count, full=False, single=False):
 
 def run_session(count, offset, single=False, transport=None):
     cmd = ["wsl.exe", "-d", "Ubuntu-22.04", "--", "./fhe/build/r1_bench"]
-    if transport in ("mem872","upload","uploadmem","phase"):
+    if transport in ("mem872","upload","uploadmem","phase","scalar","hoist"):
         cmd[-1]="./fhe/build/p18/r1_bench"
     if transport:
         cmd += ["--transport", str(count), transport]
@@ -159,6 +159,8 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
             output=Path(f"results/raw/p18_{transport}.jsonl")
         if transport=="upload":
             output=Path("results/raw/p19_upload.jsonl")
+        if transport in ("scalar","hoist"):
+            output=Path(f"results/raw/p28_{transport}.jsonl")
         if full_upload:
             output = Path("results/raw/p19_memory.jsonl" if transport=="uploadmem" else "results/raw/p19_full.jsonl")
         if transport=='phase':
@@ -192,6 +194,8 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
         print("Validation indices", indices[0], "through", indices[-1], flush=True)
     if p42:
         indices = np.random.default_rng(42).choice(len(dev), 100, replace=False).tolist()
+        if transport=="scalar":
+            indices=indices[:20]
         print("P4.2 fixed SST-2 validation indices", indices, flush=True)
     if p44:
         sample = [json.loads(line) for line in Path("results/raw/r1.jsonl").read_text().splitlines()]
@@ -239,7 +243,7 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
         assert [(r["layer"], r["round"]) for r in rec["rounds"]] == [
             (layer, r) for layer in range(2) for r in range(1, 5)]
         assert all(r["upload"] > 0 and r["download"] > 0 for r in rec["rounds"])
-        if wire in ("upload","uploadmem","phase"):
+        if wire in ("upload","uploadmem","phase","scalar","hoist"):
             assert all(v["up_ct"]==1 for v in rec["rounds"] if v["round"]==2)
         if ref is None:
             if not torch.isfinite(logits).all():
@@ -261,6 +265,8 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
             rec.update(seed=42, selection="numpy.default_rng.choice without replacement")
         if full_upload and not rec["same_class"]:
             raise AssertionError(f"P19 prediction disagreement at validation index {idx}")
+        if transport in ("scalar","hoist") and not rec["same_class"]:
+            raise AssertionError(f"P28 disagreement at validation index {idx}")
         if transport and p43:
             rec["session_start"]=0
             if metrics and any(rec[k]!=metrics[0][k] for k in ("client_pid","server_pid")):
@@ -271,6 +277,8 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
             rec["transport"]=transport
             if not p43:
                 rec["task"]="P19" if transport=="upload" else "P11" if transport=="profile" else "P10"
+                if transport in ("scalar","hoist"):
+                    rec["task"]="P28"
             if transport in ("fold","direct"):
                 rec.update(task="P13" if transport=="fold" else "P14",score_errors=[])
                 head,r,j=np.indices((2,32,32))
@@ -316,6 +324,10 @@ def main(indices, reference_only, stdin, p42=False, p43=False, p44=False, single
         return accuracy(full_results(dev, checkpoint, result))
     if p42:
         worst = max(metrics, key=lambda r: r["logit_error"])
+        if transport=="scalar":
+            assert len(metrics)==20 and worst["logit_error"]<1e-2
+            print("PASS scalar timing prefix",len(metrics),worst["logit_error"])
+            return
         matches = sum(r["same_class"] for r in metrics)
         print("G1 max abs logit error", worst["logit_error"], "index", worst["index"],
               "class matches", matches, "of", len(metrics))
@@ -329,7 +341,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Default inference uses P19 upload. Explicit transport modes run benchmarks.")
     parser.add_argument("--indices", type=int, nargs="+")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--transport",choices=["base","compact","minimum","packed","both","profile","fold","direct","foldfull","directfull","mem200","mem872","upload","uploadfull","uploadmem","phase"])
+    mode.add_argument("--transport",choices=["base","compact","minimum","packed","both","profile","fold","direct","foldfull","directfull","mem200","mem872","upload","uploadfull","uploadmem","phase","scalar","hoist"])
     mode.add_argument("--p44", action="store_true", help="Profile the P3 length-stratified sample.")
     mode.add_argument("--p43-single", action="store_true", help="Run all validation inputs with one native process pair and fresh output.")
     mode.add_argument("--p43", action="store_true", help="Resume or report the complete SST-2 validation run.")
