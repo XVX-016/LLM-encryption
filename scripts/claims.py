@@ -105,7 +105,7 @@ def audit(path):
         if path.name=="RESULTS_RETURN_7.md" and section.startswith("## P30"):
             evidence=p19+" scripts/return7.py"
         if path.name=="RESULTS_RETURN_7.md" and section.startswith("## P29"):
-            evidence="docs/BLOCKERS.md scripts/install.sh"
+            evidence="docs/BLOCKERS.md scripts/install.sh p29 p29_replay model/pipeline.py"
         line=re.sub(r"^(?:>\s*|- |\d+\. )","",line)
         # Keep code spans intact, including commands with spaces.
         spans=[]

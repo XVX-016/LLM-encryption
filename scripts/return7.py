@@ -52,6 +52,34 @@ Original exit status, stdout tail and native crash status are unknown. The retai
 
 Regenerate with python scripts/return7.py using results/raw/p28_scalar.jsonl, p28_hoist.jsonl and p19_upload.jsonl.
 """
+env, = rows("p29")
+replay=rows("p29_replay")
+assert env["build_checks"].count("[100%] Built target r1")==2 and env["replay_check"]=="PASS memory sample 40"
+assert len(replay)==40 and len({(x["client_pid"],x["server_pid"],x["checkpoint_sha256"]) for x in replay})==1
+for i,x in enumerate(replay):
+    h,p=x["hybrid_logits"],x["plaintext_logits"]
+    assert x["index"]==i and len(x["rounds"])==8 and x["transport"]=="phase"
+    assert x["same_class"] and (h[1]>h[0])==(p[1]>p[0])
+    assert max(abs(u-v) for u,v in zip(h,p,strict=True))==x["logit_error"]<.01
+    assert max(x["hidden_errors"])<.001 and x["gpu_clock_mhz"] and x["gpu_temp_c"]
+assert replay[0]["checkpoint_sha256"]!=reference[0]["checkpoint_sha256"]
+text+=f"""
+## P29 · Fresh Ubuntu installation
+
+**README alone blocked.** In a new ubuntu:22.04 container with git archive b951d04, make, python, python3 and cmake were missing. Installing Make and Python was sufficient for make reproduce. The compiler, CUDA toolkit, vendor source, patched OpenFHE, FIDESlib, client packages, cached inputs and trained checkpoint were absent. GPU access requires container passthrough. The README does not give a phase replay command. The archived replay files occupy its output paths. The old Python launcher requires wsl.exe even inside Linux. See [diagnostics](BLOCKERS.md#p29).
+
+**After provisioning.** Both the historical and patched r1 targets built. The full installer exited successfully. The make reproduce target and patched phase replay passed. The clean GPU image was {env["image"]} ({env["image_digest"]}) with --gpus all. Run bash scripts/install.sh from an LF archive at its root as container root. The tables argument runs only reproduction. The script installs build-essential, git, certificates and pip, checks out the pinned FIDESlib and OpenFHE sources including submodules, applies the FIDESlib reference patch, builds static OpenFHE and the SM 89 vendor and project targets, and installs the CPU test dependencies. The Linux launcher now invokes the binary directly. Windows retains WSL.
+
+For bash scripts/install.sh replay, provide the README caches for BERT-Tiny and GLUE SST-2, dereferencing Windows links. Preserve the model refs/main file and config.json, vocab.txt and pytorch_model.bin under its snapshot. Set HF_HUB_CACHE for a custom Hub directory. The script trains offline if best.pt is absent and runs python model/pipeline.py --transport phase from a new working directory. This test used a fresh output directory and a checkpoint trained inside the clean container.
+
+{env["os"]}, driver {env["driver"]}, {env["nvcc"]}, GCC {env["gcc"]}, Python {env["python"]}. {", ".join(k+" "+v for k,v in env["packages"].items())}. FIDESlib {env["fides"]}, OpenFHE {env["openfhe"]}. See [versions](../results/raw/p29.jsonl) for apt versions, dataset and model revisions. The log records the installed Python package set. Apt and transitive dependencies may drift.
+
+The test used a Git archive plus installer and launcher changes. The build and training stages ran partly in parallel. The patched executable built in a separate directory within the same clean container. CPU packing and masked attention tests passed. The phase replay checked a newly trained checkpoint ({replay[0]["checkpoint_sha256"]}) against its own PyTorch reference. Its digest differs from P19. Vendor compilation ran concurrently, so this replay is for correctness only.
+
+{table("Run N Matches Max-abs-error Min-MHz Max-MHz Peak-C", [["p29_replay",len(replay),sum(x["same_class"] for x in replay),max(x["logit_error"] for x in replay),min(x["gpu_clock_mhz"] for x in replay),max(x["gpu_clock_mhz"] for x in replay),max(x["gpu_temp_c"] for x in replay)]])}
+"""
+
+
 # P30. MS per request, decimal rates, no overlap.
 from math import log10, isclose
 data = rows("p19_memory")
@@ -123,7 +151,7 @@ text+=f"""
 
 ## P32 · Local release review
 
-The source ZIP uses git archive with the CipherLM/ prefix. The public candidate strips the absolute workspace prefix from diagnostic strings in results/raw/t1_10.jsonl, t1_10_stdout.txt, t1_6.jsonl, t1_9.jsonl and t1_9_stdout.txt. Only exported copies change. Retain t1_9.jsonl because eval/cost_model.py reads it. The path scan covers WSL mounts, user home paths and Windows workspace paths. It cannot establish absence of sensitive content.
+The source ZIP uses git -c core.autocrlf=false archive with the CipherLM/ prefix. The public candidate strips the absolute workspace prefix from diagnostic strings in results/raw/t1_10.jsonl, t1_10_stdout.txt, t1_6.jsonl, t1_9.jsonl and t1_9_stdout.txt. Only exported copies change. Retain t1_9.jsonl because eval/cost_model.py reads it. The path scan covers WSL mounts, user home paths and Windows workspace paths. It cannot establish absence of sensitive content.
 
 Included internal review material comprises docs/DELTA_OPTIONS.md, VIVA.md, BLOCKERS.md, verification.md, claims.csv and the return reports with historical commit references. These are linked evidence or review records. AGENTS.md, status, prompts, handoff, task list, local environment notes and the unfinished sixth report are outside the archive. The audit retains excerpts of the sixth report.
 

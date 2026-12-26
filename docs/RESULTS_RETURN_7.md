@@ -38,6 +38,22 @@ Original exit status, stdout tail and native crash status are unknown. The retai
 
 Regenerate with python scripts/return7.py using results/raw/p28_scalar.jsonl, p28_hoist.jsonl and p19_upload.jsonl.
 
+## P29 · Fresh Ubuntu installation
+
+**README alone blocked.** In a new ubuntu:22.04 container with git archive b951d04, make, python, python3 and cmake were missing. Installing Make and Python was sufficient for make reproduce. The compiler, CUDA toolkit, vendor source, patched OpenFHE, FIDESlib, client packages, cached inputs and trained checkpoint were absent. GPU access requires container passthrough. The README does not give a phase replay command. The archived replay files occupy its output paths. The old Python launcher requires wsl.exe even inside Linux. See [diagnostics](BLOCKERS.md#p29).
+
+**After provisioning.** Both the historical and patched r1 targets built. The full installer exited successfully. The make reproduce target and patched phase replay passed. The clean GPU image was nvidia/cuda:12.4.1-devel-ubuntu22.04 (sha256:da6791294b0b04d7e65d87b7451d6f2390b4d36225ab0701ee7dfec5769829f5) with --gpus all. Run bash scripts/install.sh from an LF archive at its root as container root. The tables argument runs only reproduction. The script installs build-essential, git, certificates and pip, checks out the pinned FIDESlib and OpenFHE sources including submodules, applies the FIDESlib reference patch, builds static OpenFHE and the SM 89 vendor and project targets, and installs the CPU test dependencies. The Linux launcher now invokes the binary directly. Windows retains WSL.
+
+For bash scripts/install.sh replay, provide the README caches for BERT-Tiny and GLUE SST-2, dereferencing Windows links. Preserve the model refs/main file and config.json, vocab.txt and pytorch_model.bin under its snapshot. Set HF_HUB_CACHE for a custom Hub directory. The script trains offline if best.pt is absent and runs python model/pipeline.py --transport phase from a new working directory. This test used a fresh output directory and a checkpoint trained inside the clean container.
+
+Ubuntu 22.04.4 LTS, driver 621.47, Cuda compilation tools, release 12.4, V12.4.131, GCC 11.4.0, Python 3.10.12. cmake 4.4.0, torch 2.6.0+cu124, numpy 2.2.6, datasets 5.0.1, transformers 5.15.0, huggingface_hub 1.33.0. FIDESlib ba79c3c2f66b8c57ad615f3ea0fa6daacea223ad, OpenFHE b59e1f291965f14fbee5172cd83a20f5b856204f. See [versions](../results/raw/p29.jsonl) for apt versions, dataset and model revisions. The log records the installed Python package set. Apt and transitive dependencies may drift.
+
+The test used a Git archive plus installer and launcher changes. The build and training stages ran partly in parallel. The patched executable built in a separate directory within the same clean container. CPU packing and masked attention tests passed. The phase replay checked a newly trained checkpoint (d1028bef710db44e7c36f78b7313fd0ab698184405b591a1166c4d3ff9f2590a) against its own PyTorch reference. Its digest differs from P19. Vendor compilation ran concurrently, so this replay is for correctness only.
+
+| Run | N | Matches | Max-abs-error | Min-MHz | Max-MHz | Peak-C |
+| --- | --- | --- | --- | --- | --- | --- |
+| p29_replay | 40 | 40 | 1.1790345089135457e-10 | 210 | 2550 | 74.9 |
+
 ## P30 · MODELED network latency
 
 ![P19 latency by link and session length](paper/network.svg)
@@ -60,7 +76,7 @@ For rate R in decimal Mbit/s, B bytes take 8B/(1000R) ms. Assume symmetric links
 
 ## P31 · Claims audit
 
-[Sentence and table inventory](claims.csv) lists 861 SUPPORTED and 318 UNVERIFIED entries. File and line locate each statement. The inventory includes prose fragments, directions and complete data rows for context, so the totals are entries rather than distinct research claims. Evidence means a supporting source, log or calculation was identified. UNVERIFIED also covers hypotheses, historical process details and instructions without supporting records. The audit covers README, the local return reports through this report's technical sections, and docs/paper/CAPTIONS.md. Commands in fenced blocks and the audit itself are excluded. Re-run python scripts/claims.py with the local sixth report and vendor checkout to reproduce the full inventory.
+[Sentence and table inventory](claims.csv) lists 897 SUPPORTED and 318 UNVERIFIED entries. File and line locate each statement. The inventory includes prose fragments, directions and complete data rows for context, so the totals are entries rather than distinct research claims. Evidence means a supporting source, log or calculation was identified. UNVERIFIED also covers hypotheses, historical process details and instructions without supporting records. The audit covers README, the local return reports through this report's technical sections, and docs/paper/CAPTIONS.md. Commands in fenced blocks and the audit itself are excluded. Re-run python scripts/claims.py with the local sixth report and vendor checkout to reproduce the full inventory.
 
 - **Overclaim.** Return 4 line 101 says the paired logits are identical. Against p10_base, the plaintext logits match on all 100 inputs for each of p10_both, p13_fold and p19_upload. None of the corresponding hybrid logit pairs is exactly equal across those comparisons. All class and error checks pass.
 - Speedup mentions disclaim comparisons. Uses of “first” describe ordering. No first-of-kind or blanket 8 GB fit claim was found. The device-wide high of 8187.5 MiB is a sampled observation. Memory attribution and portability remain open.
@@ -68,7 +84,7 @@ For rate R in decimal Mbit/s, B bytes take 8B/(1000R) ms. Assume symmetric links
 
 ## P32 · Local release review
 
-The source ZIP uses git archive with the CipherLM/ prefix. The public candidate strips the absolute workspace prefix from diagnostic strings in results/raw/t1_10.jsonl, t1_10_stdout.txt, t1_6.jsonl, t1_9.jsonl and t1_9_stdout.txt. Only exported copies change. Retain t1_9.jsonl because eval/cost_model.py reads it. The path scan covers WSL mounts, user home paths and Windows workspace paths. It cannot establish absence of sensitive content.
+The source ZIP uses git -c core.autocrlf=false archive with the CipherLM/ prefix. The public candidate strips the absolute workspace prefix from diagnostic strings in results/raw/t1_10.jsonl, t1_10_stdout.txt, t1_6.jsonl, t1_9.jsonl and t1_9_stdout.txt. Only exported copies change. Retain t1_9.jsonl because eval/cost_model.py reads it. The path scan covers WSL mounts, user home paths and Windows workspace paths. It cannot establish absence of sensitive content.
 
 Included internal review material comprises docs/DELTA_OPTIONS.md, VIVA.md, BLOCKERS.md, verification.md, claims.csv and the return reports with historical commit references. These are linked evidence or review records. AGENTS.md, status, prompts, handoff, task list, local environment notes and the unfinished sixth report are outside the archive. The audit retains excerpts of the sixth report.
 
