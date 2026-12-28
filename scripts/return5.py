@@ -96,6 +96,8 @@ def annotate(path, note):
     text = path.read_text(encoding="utf8")
     title, body = text.split("\n",1)
     if "<!-- current -->" in body:
+        title, body = text.split("<!-- current -->", 1)
+        title = title.rstrip()
         body = body.split("<!-- /current -->",1)[1]
     write(path, f"{title}\n\n<!-- current -->\n{headline}\n> {note}\n<!-- /current -->\n\n{body.lstrip()}")
 
@@ -195,47 +197,6 @@ write(paper/"CAPTIONS.md",f"""# Figure and table captions
 """)
 
 trace = rows("p9")[-1]
-def recovery(op,known,n):
-    return ", ".join(f'L{x["layer"]} {x["relative_frobenius"]:.4g}' for x in fit
-                     if x["op"]==op and x["known_bias"]==known and x["n"]==n)
-
-
-qa = [
-("Which adversary does this protect against?",
- "The server follows the protocol and sees ciphertexts, public weights, evaluation material, shapes and traffic. A malicious host, a corrupted client and side channels are outside the [threat model](SPEC.md)."),
-("How do we know the server did not load a secret key?",
- f"The [P9 trace](../results/raw/p9.jsonl) on index {trace['index']} observed {trace['threads']} server tasks with setup reads {', '.join(trace['setup'])}. The [audit](RESULTS_RETURN_2.md) checked fork order and paths. This was a historical sample under one OS account. Isolation against a hostile host is UNVERIFIED."),
-("Is this end-to-end server-only encrypted inference?",
- f"No. Across {len(first['rounds'])} exchanges the client sees intermediate outputs and applies softmax, GELU, residuals and normalization. It also runs embeddings and the classifier. See [execution plan](SPEC.md) and [timings](paper/latency.md)."),
-("Can the client identify the expansion weights?",
- f"With public bias, four examples gave relative errors {recovery('up',True,4)}. Fitting the intercept at 80 gave {recovery('up',False,80)} with rank 128/129. Low prediction error alone does not identify unique coefficients. [P16](paper/weights.md)"),
-("What about contraction weights?",
- f"The fitted design reached rank 513/513 at 17 examples in both layers, versus 512 at 16. Relative errors at 17 were {recovery('down',False,17)}. This is a tested prefix of public data, not a universal sample bound. [P16](paper/weights.md)"),
-("Were the same weights and inputs used for the two accuracy numbers?",
- f"Each record pairs reference and hybrid logits. The logged SHA-256 is `{first['checkpoint_sha256']}`. All {len(full)} indices matched the [earlier run](../results/raw/p19_full.jsonl) in checkpoint, labels and reference logits. [Current log](../results/raw/p19_memory.jsonl)"),
-("Could equal accuracy hide disagreements?",
- f"The [paired run](../results/raw/p19_memory.jsonl) had {hits} correct on each path, zero class changes and maximum absolute logit difference {error}. Generalization beyond SST-2 development data is UNVERIFIED."),
-("Where did the byte reduction come from?",
- f"On paired inputs, packing and level reduction, score folding and probability packing moved total MB through {' → '.join(f'{sum(payload(a))/1e6:.2f}' for a in stages)}. [Chart](paper/traffic.svg), [P13](RESULTS_RETURN_3.md), [P19](RESULTS_RETURN_4.md)."),
-("What does a single fresh request really transfer?",
- f"Setup plus one payload is {setup+total:,} B. Rotation keys alone cost {sizes[1]:,} B. Payload overtakes setup at {crossover} requests with session reuse. [P19](../results/raw/p19_memory.jsonl)"),
-("Why not run locally?",
- f"On fixed inputs median CPU and GPU times were {median(x['median_ms'] for x in cpu)} and {median(x['median_ms'] for x in gpu)} ms. P19 took {median(map(wall,stages[-1])):.3f} ms before network delay. No local speed advantage was measured. [Cost](paper/cost.md)"),
-("Does smaller traffic imply a faster server?",
- "The [paired P20 table](RESULTS_RETURN_4.md) records higher mean GPU evaluation for P19 than P13 despite lower traffic. The server expands probability diagonals. Real network latency is UNVERIFIED."),
-("Does this fit below 6 GiB?",
- f"The [full trace](paper/vram.svg) reached {old_peak} MiB device-wide. The [quiet-start replay](../results/raw/p24.csv) reached {peak[2]} MiB. The pool excludes other allocations. A guaranteed device ceiling is UNVERIFIED."),
-("Did the stability workaround resolve the native crash?",
- "The [full run](../results/raw/p19_memory.jsonl) used one process pair with one server OpenMP worker and synchronization after serialization. The earlier crash cause and a permanent fix are UNVERIFIED. The unused vendor NTT discrepancy remains open. [Blockers](BLOCKERS.md)"),
-("Is the result faster than EncFormer?",
- "NOT COMPARABLE. [EncFormer Table VIII](related_work.md) covers BERT-base at 128 tokens on A100 with network estimates and MPC nonlinearities. Here the client runs plaintext nonlinearities at 32 tokens. [Systems table](paper/comparison.md)"),
-("Does THE-X establish an accuracy or performance advantage?",
- "NOT COMPARABLE. [THE-X Table 1](related_work.md) reports 82.45% baseline and 82.11% HE SST-2 with approximations. Here both paths use the same saved classifier with client nonlinearities. Matched checkpoints, traffic and latency are UNVERIFIED.")
-]
-assert len(qa)==15
-write(docs/"VIVA.md","# CipherLM viva notes\n\n"+"\n\n".join(
-    f"### {i}. {q}\n\n{a}" for i,(q,a) in enumerate(qa,1)))
-
 release, = rows("p23")
 fixed = stages[-1]
 assert all(x["logit_error"]<.01 for x in fixed) and sum(x["same_class"] for x in fixed)>=99
@@ -256,7 +217,7 @@ The quiet-start replay peaked at {peak[2]} MiB. Setup exceeds the first {crossov
 ["P24","PARTIAL","fdf546b","[Samples](../results/raw/p24.csv), [validation](../results/raw/p24.jsonl), historical phase unresolved"],
 ["P25","DONE","a915ad4","[Full P19](../results/raw/p19_memory.jsonl)"],
 ["P26","DONE","4693c36","[Figures and tables](paper/CAPTIONS.md)"],
-["P27","DONE","c588425","[Viva notes](VIVA.md)"]])}
+["P27","DONE","c588425","Internal review (archived in c588425)"]])}
 
 ## 3. Measured results
 
@@ -320,7 +281,7 @@ A separate destructive-template test in a temporary extract returned `{release['
 
 ## 8. Open decisions
 
-Contribution framing, venue and license remain open. GPU rental is excluded.
+Contribution framing and venue remain open. GPU rental is excluded.
 
 ## 9. UNVERIFIED
 
