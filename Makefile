@@ -8,6 +8,9 @@ build:
 
 ## test: CPU checks with Python, NumPy, PyTorch and a C++17 compiler
 test:
+	python fhe/packing/t3_0_slot_sim.py --out fhe/build/test_slots.jsonl
+	python fhe/packing/t3_0_slot_sim.py --t3-0b --out fhe/build/test_hoisted.jsonl
+	python fhe/packing/t3_0_slot_sim.py --t3-0c --out fhe/build/test_cache.jsonl
 	python tests/test_heads.py
 	python tests/test_numpy.py
 	python tests/test_session.py

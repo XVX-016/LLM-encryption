@@ -20,6 +20,7 @@ Depth:
 """
 
 import argparse
+from functools import cache
 import json
 import math
 import os
@@ -59,101 +60,48 @@ LN_INIT_ALPHA = 1.57
 N_LAYERS = 2
 
 
+@cache
+def _depth():
+    return t23.calculate("depth", [N_LAYERS, GELU_DEGREE, GELU_BSGS_M, 1,
+                                   INV_SQRT_DEGREE, INV_SQRT_BSGS_M])[0]
+
+
 def gelu_bsgs_depth():
-    return GELU_BSGS_BABY_DEPTH + (GELU_BSGS_J - 1)
+    return _depth()["gelu"]
 
 
 def attn_fixed_depth():
-    return 1
+    return _depth()["attention"]
 
 
 def invsqrt_bsgs_depth():
-    return INV_SQRT_BSGS_BABY_DEPTH + (INV_SQRT_BSGS_J - 1)
+    return _depth()["invsqrt"]
 
 
 def layernorm_depth():
-    # mean scale (1) + variance square (1) + invsqrt poly + normalise (1)
-    return 1 + 1 + invsqrt_bsgs_depth() + 1
+    return _depth()["layernorm"]
 
 
 def per_layer_depth():
-    return 2 * layernorm_depth() + gelu_bsgs_depth() + attn_fixed_depth()
+    return _depth()["layer"]
 
 
 def total_depth():
-    return N_LAYERS * per_layer_depth()
+    return _depth()["total"]
 
 
-# ---- BSGS Chebyshev polynomial (generic, fixed m=7 baby steps) ----
-class BSGSChebPoly(nn.Module):
+class BSGSChebPoly(t23.PolyGELUBSGS):
+    """Use the same differentiable recurrence on a clamped variance interval."""
+
     def __init__(self, coef_np, vmin, vmax, m=INV_SQRT_BSGS_M):
-        super().__init__()
+        super().__init__(1.0, len(coef_np) - 1, coef_np, m)
         self.vmin = float(vmin)
         self.vmax = float(vmax)
-        self.degree = int(len(coef_np) - 1)
-        self.m = int(m)
-        J = math.ceil((self.degree + 1) / self.m)
-        self.J = J
-        a_pad = np.zeros((J, self.m), dtype=np.float64)
-        a_pad.reshape(-1)[: self.degree + 1] = coef_np
-        self.register_buffer("a_pad", torch.tensor(a_pad, dtype=torch.float32))
 
     def forward(self, v):
         v = torch.clamp(v, self.vmin, self.vmax)
         u = 2.0 * (v - self.vmin) / (self.vmax - self.vmin) - 1.0
-        T0 = torch.ones_like(u)
-        T1 = u
-        T2 = 2.0 * u * u - 1.0
-        T3 = 2.0 * u * T2 - T1
-        T4 = 2.0 * T2 * T2 - 1.0
-        T5 = 2.0 * T2 * T3 - T1
-        T6 = 2.0 * T3 * T3 - 1.0
-        T = [T0, T1, T2, T3, T4, T5]
-        if self.m > 6:
-            T.append(T6)
-        U0 = torch.ones_like(u)
-        U1 = 2.0 * u
-        U2 = 2.0 * u * U1 - U0
-        U3 = 2.0 * u * U2 - U1
-        U4 = U2 * U2 - U1 * U1
-        U5 = U3 * U2 - U2 * U1
-        U6 = U3 * U3 - U2 * U2
-        U = [U0, U1, U2, U3, U4, U5, U6]
-        # v_cheb = T_m(u)
-        v_cheb = 2.0 * T3 * T4 - T1  # T_7
-
-        A_blocks = []
-        B_blocks = []
-        for j in range(self.J):
-            Aj = torch.zeros_like(u)
-            Bj = torch.zeros_like(u)
-            row = self.a_pad[j]
-            for i in range(self.m):
-                c = row[i]
-                Aj = Aj + c * T[i]
-                if i >= 1:
-                    Bj = Bj + c * U[i - 1]
-            A_blocks.append(Aj)
-            B_blocks.append(Bj)
-
-        b1 = torch.zeros_like(u)
-        b2 = torch.zeros_like(u)
-        for j in range(self.J - 1, -1, -1):
-            b0 = A_blocks[j] + 2.0 * v_cheb * b1 - b2
-            b2 = b1
-            b1 = b0
-        ST = b0 - v_cheb * b2
-
-        b1 = torch.zeros_like(u)
-        b2 = torch.zeros_like(u)
-        for l in range(self.J - 2, -1, -1):
-            b0 = B_blocks[l + 1] + 2.0 * v_cheb * b1 - b2
-            b2 = b1
-            b1 = b0
-        SU = b0 if self.J >= 2 else torch.zeros_like(u)
-
-        factor = (1.0 - u * u) * (U6 if self.m > 6 else U5)
-        return ST - factor * SU
+        return self.evaluate_normalized(u)
 
 
 # ---- LayerNorm with BSGS invsqrt ----
@@ -243,38 +191,12 @@ def calibrate_ranges(model_name="prajjwal1/bert-tiny", max_len=32, val_batch=128
     return dict(tracker.ranges), tok
 
 
-def gelu_interval_A(cal_ranges):
-    max_abs = max(max(abs(v[0]), abs(v[1])) for k, v in cal_ranges.items()
-                  if k.startswith("gelu_layer"))
-    return float(max(16.0, math.ceil(1.25 * max_abs / 2.0) * 2.0))
+gelu_interval_A = t23.gelu_interval_A
 
 
 def layernorm_specs(cal_ranges):
-    specs = {}
-    for key, (vmin, vmax) in cal_ranges.items():
-        if not key.startswith("layernorm_var_"):
-            continue
-        name = key[len("layernorm_var_"):]
-        vmin_int = max(LN_VAR_MIN_FACTOR * vmin, 1e-8)
-        vmax_int = LN_VAR_MAX_FACTOR * vmax
-        init = LN_INIT_ALPHA / math.sqrt(vmax_int)
-        # use chebyshev fit
-        from numpy.polynomial import chebyshev as npcheb
-        n = INV_SQRT_DEGREE + 1
-        kk = np.arange(n)
-        u_nodes = np.cos(np.pi * (kk + 0.5) / n)
-        v_nodes = 0.5 * (vmin_int + vmax_int) + 0.5 * (vmax_int - vmin_int) * u_nodes
-        y_nodes = 1.0 / np.sqrt(v_nodes)
-        coef = npcheb.chebfit(u_nodes, y_nodes, INV_SQRT_DEGREE)
-        specs[name] = {
-            "var_min_cal": vmin,
-            "var_max_cal": vmax,
-            "var_min_interval": vmin_int,
-            "var_max_interval": vmax_int,
-            "init_guess": init,
-            "inv_sqrt_coef": [float(x) for x in coef],
-        }
-    return specs
+    return t23.normalization_specs(cal_ranges, LN_VAR_MIN_FACTOR, LN_VAR_MAX_FACTOR,
+                                   LN_INIT_ALPHA, INV_SQRT_DEGREE)
 
 
 def replace_layernorms(module, specs, prefix=""):
@@ -384,51 +306,29 @@ def calibrate_both_splits(model_name, max_len):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
 
-    def run(loader):
-        tracker = t22.RangeTracker()
-        t22.set_tracker(tracker)
-        set_tracker(tracker)
-        handles = t22.register_range_hooks(model, is_approx=False)
-        model.eval()
-        with torch.no_grad():
-            for batch in loader:
-                batch = {k: v.to(device) for k, v in batch.items()}
-                model(**batch)
-        for h in handles:
-            h.remove()
-        t22.set_tracker(None)
-        set_tracker(None)
-        return dict(tracker.ranges)
-
-    train_ranges = run(train_loader)
-    val_ranges = run(val_loader)
+    train_ranges = measure_ranges(model, train_loader, device, False)
+    val_ranges = measure_ranges(model, val_loader, device, False)
     return train_ranges, val_ranges, tok
 
 
 def margin_check(train_ranges, val_ranges, A, specs):
-    # attention logits span <= 0.8 * R
     checks = {}
-    for split, rng in (("train", train_ranges), ("val", val_ranges)):
-        spans = {}
-        for k, v in rng.items():
-            if k.startswith("attention_logits_layer"):
-                spans[k] = v[1] - v[0]
-        checks[f"{split}_attention_span_ok"] = all(s <= 0.8 * ATTN_R for s in spans.values())
-        checks[f"{split}_attention_spans"] = spans
-        # gelu within 0.8*A
-        gelu_ok = all(max(abs(v[0]), abs(v[1])) <= 0.8 * A for k, v in rng.items()
-                      if k.startswith("gelu_layer"))
-        checks[f"{split}_gelu_margin_ok"] = bool(gelu_ok)
-        # ln variance within intervals with 20% headroom
-        # multiplicative headroom from 0.75/1.5 factors gives >=25% margin
-        ln_ok = True
-        for name, sp in specs.items():
-            k = f"layernorm_var_{name}"
-            if k in rng:
-                v = rng[k]
-                if not (sp["var_min_interval"] <= v[0] and v[1] <= sp["var_max_interval"]):
-                    ln_ok = False
-        checks[f"{split}_layernorm_margin_ok"] = bool(ln_ok)
+    for split, ranges in (("train", train_ranges), ("val", val_ranges)):
+        attention = []
+        rows = []
+        for name, bounds in ranges.items():
+            if name.startswith("attention_logits_layer"):
+                attention.append(name)
+                rows.append((0, *bounds))
+            elif name.startswith("gelu_layer"):
+                rows.append((1, *bounds))
+            elif name.startswith("layernorm_var_"):
+                spec = specs.get(name.removeprefix("layernorm_var_"))
+                if spec is not None:
+                    rows.append((2, *bounds, spec["var_min_interval"], spec["var_max_interval"]))
+        result = t23.calculate("margins", [ATTN_R, A, len(rows)], rows)[0]
+        result["attention_spans"] = dict(zip(attention, result["attention_spans"], strict=True))
+        checks.update({f"{split}_{name}": value for name, value in result.items()})
     return checks
 
 

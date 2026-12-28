@@ -26,6 +26,10 @@ Total depth = 2 encoder layers * 44 = 88.  (T2.2: per-layer 116, total 232.)
 """
 
 import argparse
+from functools import cache
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
 import json
 import math
 import os
@@ -36,7 +40,7 @@ import time
 import numpy as np
 import torch
 import torch.nn as nn
-from numpy.polynomial import chebyshev as npcheb
+
 import transformers.models.bert.modeling_bert as mb
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +55,6 @@ GELU_BSGS_BABY_DEPTH = math.ceil(math.log2(GELU_BSGS_M))
 
 ATTN_R = 32.0  # shifted logit range R; z = scores - row_max in [-R, 0]
 ATTN_SCALE_DENOM = 32.0  # max_seq_len; plaintext constant scaling is free
-ATTN_SQUARE_DEPTH = 1
 
 LN_INV_SQRT_ITERS = 6
 LN_VAR_MIN_FACTOR = 0.75
@@ -59,24 +62,44 @@ LN_VAR_MAX_FACTOR = 1.5
 LN_INIT_ALPHA = 1.57
 
 
+@cache
+def _calculator():
+    # Build lazily so importing the PyTorch modules needs no compiler.
+    directory = TemporaryDirectory()
+    binary = Path(directory.name) / ("approx.exe" if os.name == "nt" else "approx")
+    source = Path(__file__).with_name("approximation.cpp")
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-O2", "-ffp-contract=off",
+                    str(source), "-o", str(binary)], check=True)
+    return binary, directory
+
+
+def calculate(command, header, rows=()):
+    binary, _ = _calculator()
+    data = "\n".join(" ".join(map(str, row)) for row in (header, *rows))
+    output = subprocess.check_output([binary, command], input=data, text=True)
+    return [json.loads(line) for line in output.splitlines()]
+
+
+@cache
+def _depth(layers=1):
+    return calculate("depth", [layers, GELU_DEGREE, GELU_BSGS_M, 0, LN_INV_SQRT_ITERS])[0]
+
+
 def gelu_bsgs_depth():
-    # baby-step depth ceil(log2(m)) + giant-step Clenshaw depth (J-1)
-    return GELU_BSGS_BABY_DEPTH + (GELU_BSGS_J - 1)
+    return _depth()["gelu"]
 
 
 def attn_square_depth():
-    # one ciphertext squaring (scores^2); constant scaling and masking are free
-    return ATTN_SQUARE_DEPTH
+    return _depth()["attention"]
 
 
 def layernorm_depth():
-    # variance square + (iters-1) later Newton iterations at 3 levels each + normalise
-    return 1 + 3 * (LN_INV_SQRT_ITERS - 1) + 1
+    return _depth()["layernorm"]
 
 
 def per_layer_depth(n_layers):
-    one = 2 * layernorm_depth() + gelu_bsgs_depth() + attn_square_depth()
-    return one, n_layers * one
+    depth = _depth(n_layers)
+    return depth["layer"], depth["total"]
 
 
 # ---- BSGS Chebyshev GELU ----
@@ -96,6 +119,9 @@ class PolyGELUBSGS(nn.Module):
 
     def forward(self, x):
         u = x / self.A
+        return self.evaluate_normalized(u)
+
+    def evaluate_normalized(self, u):
         T0 = torch.ones_like(u)
         T1 = u
         T2 = 2.0 * u * u - 1.0
@@ -147,7 +173,7 @@ class PolyGELUBSGS(nn.Module):
             b0 = B_blocks[l + 1] + 2.0 * v * b1 - b2
             b2 = b1
             b1 = b0
-        SU = b0
+        SU = b0 if self.J >= 2 else torch.zeros_like(u)
 
         factor = (1.0 - u * u) * U6  # U_{m-1}(u)
         return ST - factor * SU
@@ -214,28 +240,26 @@ def load_calibration_ranges(path="results/raw/t2_2.jsonl"):
 
 
 def gelu_interval_A(cal_ranges):
-    max_abs = max(max(abs(v[0]), abs(v[1])) for k, v in cal_ranges.items()
-                  if k.startswith("gelu_layer"))
-    return float(max(16.0, math.ceil(1.25 * max_abs / 2.0) * 2.0))
+    bounds = [v for k, v in cal_ranges.items() if k.startswith("gelu_layer")]
+    return float(calculate("gelu", [len(bounds)], bounds)[0])
+
+
+def normalization_specs(cal_ranges, low, high, alpha, degree):
+    layers = {k.removeprefix("layernorm_var_"): v for k, v in cal_ranges.items()
+              if k.startswith("layernorm_var_")}
+    count = degree + 1 if degree else 0
+    nodes = np.cos(np.pi * (np.arange(count) + 0.5) / count) if count else []
+    specs = calculate("norm", [low, high, alpha, count, len(layers), *nodes], layers.values())
+    if degree:
+        for spec in specs:
+            samples = 1.0 / np.sqrt(spec.pop("variance_nodes"))
+            spec["inv_sqrt_coef"] = np.polynomial.chebyshev.chebfit(nodes, samples, degree).tolist()
+    return dict(zip(layers, specs, strict=True))
 
 
 def layernorm_specs(cal_ranges):
-    specs = {}
-    for key, (vmin, vmax) in cal_ranges.items():
-        if not key.startswith("layernorm_var_"):
-            continue
-        name = key[len("layernorm_var_"):]
-        vmin_int = max(LN_VAR_MIN_FACTOR * vmin, 1e-8)
-        vmax_int = LN_VAR_MAX_FACTOR * vmax
-        init = LN_INIT_ALPHA / math.sqrt(vmax_int)
-        specs[name] = {
-            "var_min_cal": vmin,
-            "var_max_cal": vmax,
-            "var_min_interval": vmin_int,
-            "var_max_interval": vmax_int,
-            "init_guess": init,
-        }
-    return specs
+    return normalization_specs(cal_ranges, LN_VAR_MIN_FACTOR, LN_VAR_MAX_FACTOR,
+                               LN_INIT_ALPHA, 0)
 
 
 def replace_layernorms(module, specs, prefix=""):

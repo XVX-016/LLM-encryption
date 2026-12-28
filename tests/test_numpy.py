@@ -52,5 +52,36 @@ def main():
     print("PASS packing, both heads, masked R2 and both FFN widths")
 
 
+def check_approximations():
+    # Exercise the native calculator without downloading a checkpoint.
+    import t2_3_depth as newton
+    import t2_4_fixed as fixed
+
+    assert newton.per_layer_depth(2) == (44, 88)
+    assert fixed.per_layer_depth() == 28 and fixed.total_depth() == 56
+    assert fixed.invsqrt_bsgs_depth() == 6
+    ranges = {"gelu_layer0": [-13., 2.], "attention_logits_layer0": [-16., 16.],
+              "layernorm_var_encoder": [1., 4.]}
+    radius = newton.gelu_interval_A(ranges)
+    assert radius == 18.
+    specs = fixed.layernorm_specs(ranges)
+    spec = specs["encoder"]
+    assert (spec["var_min_interval"], spec["var_max_interval"]) == (0.75, 6.)
+    assert newton.layernorm_specs(ranges)["encoder"]["init_guess"] == 1.57 / np.sqrt(6.)
+    nodes = np.cos(np.pi * (np.arange(24) + 0.5) / 24)
+    values = 1.0 / np.sqrt(3.375 + 2.625 * nodes)
+    reference = np.polynomial.chebyshev.chebfit(nodes, values, 23)
+    np.testing.assert_array_equal(spec["inv_sqrt_coef"], reference)
+
+    outside = {"gelu_layer0": [-15., 2.], "attention_logits_layer0": [-16., 17.],
+               "layernorm_var_encoder": [0.5, 6.]}
+    checks = fixed.margin_check(ranges, outside, radius, specs)
+    for name in ("attention_span_ok", "gelu_margin_ok", "layernorm_margin_ok"):
+        assert checks["train_" + name] and not checks["val_" + name]
+    assert checks["val_attention_spans"] == {"attention_logits_layer0": 33.}
+    print("PASS approximation depths, coefficients and margin boundaries")
+
+
 if __name__=="__main__":
     main()
+    check_approximations()
