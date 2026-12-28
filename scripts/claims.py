@@ -14,7 +14,7 @@ p15 = "p15_foldfull scripts/return3.py"
 p18 = "p18_mem200 p18_mem872 scripts/return4.py"
 p28 = "p28_hoist p28_scalar p19_upload scripts/return7.py"
 sources = {
-"README.md":{10:native,**dict.fromkeys(range(14,19),native+" docs/SPEC.md"),
+"README.md":{3:native+" docs/SPEC.md",**dict.fromkeys(range(14,19),native+" docs/SPEC.md"),
 22:"Makefile scripts/comparison.py eval/cost_model.py",26:"fhe/CMakeLists.txt p19_memory",
 34:"fhe/p18_build.py tests/test_numpy.py model/t2_1_baseline.py",38:"model/pipeline.py model/t2_1_baseline.py",
 52:native+" p19_memory docs/BLOCKERS.md eval/cost_model.py"},
@@ -49,12 +49,12 @@ tables = {
 }
 
 pins = {
-    "README.md": "ec760342b0aa32e8880f2f4eef4b8361a553e817c6dee25f33fbd2cc5201b0e7",
+    "README.md": "930939443d946752d7f4c5a0a8782071f8477df6ab53e7681c4efa915fbb8143",
     "RESULTS_RETURN.md": "0488244009f0828ffaed3569b00447c72555319d1d941bf6668f97afb198e59e",
     "RESULTS_RETURN_2.md": "77ceb14f59b0bd638b15c5d90601deae94f7cfadecb19c80476b7b58f2e74269",
     "RESULTS_RETURN_3.md": "bec98de831db32098604d83fac349dfa88997281403958dee80644650b89808a",
-    "RESULTS_RETURN_4.md": "c14237e53b0156c8c7b13a7b8b4a7a9814db9516decf58340c2f989981fd8d5d",
-    "RESULTS_RETURN_5.md": "26710e40df1f9eda4e959ec377aa758e9e79aac777b4702583904fcd912db275",
+    "RESULTS_RETURN_4.md": "a445947fb0c5e99374de811854683f115881e72932da740bec807cb18c2ce332",
+    "RESULTS_RETURN_5.md": "72e5595340bd5bd335b40c41a74b86657511241df5e0a6d63cd3bdd50b924ac2",
     "RESULTS_RETURN_6.md": "6de665b70f7dbac324118b7828737c1b8303d6dcf7b3a96c771743071e05abd6",
     "CAPTIONS.md": "cc723c12d7f5e816ca5afc8d4a1fe61e05a072c68fd019fa27c1723cf8f9605a",
 }
@@ -136,9 +136,10 @@ def audit(path):
                 else:
                     ev=""
             tags=[]
-            if path.name=="RESULTS_RETURN_4.md" and "identical paired logits" in sentence:
-                ev=""
-                tags.append("overclaim: plaintext logits match, hybrid logits differ across runs")
+            if path.name=="RESULTS_RETURN_4.md" and no==101 and sentence.startswith(("All four runs", "Plaintext logits", "Hybrid logits")):
+                ev="p10_base p10_both p13_fold p19_upload scripts/return7.py"
+            if path.name=="README.md" and sentence.startswith("CipherLM is available under"):
+                ev="LICENSE"
             if "Experiments stopped" in sentence or "cause remains unexplained" in sentence:
                 ev=""
             if "vendor NTT failure" in sentence:
@@ -151,7 +152,16 @@ def audit(path):
                 tags.append("first: order, no novelty claim")
             if re.search(r"\b8\s*Gi?B\b|8187\.5|fits? (?:in|on) .*memory",sentence,re.I):
                 tags.append("capacity: device sample cannot establish 8 GB fit")
-            paths=[key if "/" in key or key=="Makefile" else "results/raw/"+key+".jsonl" for key in ev.split()]
+            if not ev:
+                if tab:
+                    tags.append("historical table row: check revision and linked record")
+                elif re.search(r"unknown|unverified|unresolved|unconfirmed|unexplained|hypothes|possible|unavailable",sentence,re.I):
+                    tags.append("explicit uncertainty")
+                elif re.match(r"Run |Use |Select |Capture |Pin |Check |Install |Build |Rebuild |Repeat |Verify |Record ",sentence):
+                    tags.append("instruction or proposed work")
+                else:
+                    tags.append("needs source review")
+            paths=[key if "/" in key or key in ('Makefile','LICENSE') else "results/raw/"+key+".jsonl" for key in ev.split()]
             assert all(Path(k).is_file() for k in paths),paths
             yield [path.as_posix(),no,sentence,"SUPPORTED" if paths else "UNVERIFIED"," | ".join(paths)," / ".join(tags)]
 

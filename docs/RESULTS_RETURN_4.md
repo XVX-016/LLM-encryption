@@ -98,7 +98,7 @@ OpenFHE include/openfhe/pke/cryptocontext.h lines 1419 and 1445 and FIDESlib api
 | p13_fold | 140658326 | 2633070 | 143291396 | 1425.31987 | 1618.03981 | 4141.46092 | 4255.5 | 2.49045229e-12 | 100 |
 | p19_upload | 10496890 | 2633070 | 13129960 | 354.950959 | 1851.19695 | 2472.12598 | 3743.5 | 6.97294444e-11 | 100 |
 
-All rows use the fixed 100 inputs, identical paired logits and checkpoint, eight exchanges. Client is mean encrypt/write, read/decrypt, plain work, embedding and head. GPU is mean synchronized evaluation. Median wall covers the local encoder and IPC. Peak is device-wide. Runs differ in system load, capture overhead and allocator build. P19 used the patched build. P19 reduced local wall time but increased GPU evaluation time versus P13.
+All four runs used the same 100 inputs, checkpoint and eight exchanges. Plaintext logits matched across runs. Hybrid logits differed from p10_base on every input in each of the other runs, but all predicted classes agreed. Client is mean encrypt/write, read/decrypt, plain work, embedding and head. GPU is mean synchronized evaluation. Median wall covers the local encoder and IPC. Peak is device-wide. Runs differ in system load, capture overhead and allocator build. P19 used the patched build. P19 reduced local wall time but increased GPU evaluation time versus P13.
 
 ### P21 | MEASURED
 
