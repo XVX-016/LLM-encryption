@@ -1,4 +1,4 @@
-# CipherLM. Targets are TODO until M1 fills in the real commands (do not guess).
+# CipherLM
 
 .PHONY: build test bench reproduce
 
@@ -6,9 +6,11 @@
 build:
 	@echo "TODO: build command not set yet (fill in during M1)"
 
-## test: run tests/ against NumPy / PyTorch / library reference
+## test: CPU checks with Python, NumPy, PyTorch and a C++17 compiler
 test:
-	@echo "TODO: test command not set yet (fill in during M1)"
+	python tests/test_heads.py
+	python tests/test_numpy.py
+	python tests/test_session.py
 
 ## bench: run the latency benchmark and write results/raw/<date>.jsonl
 bench:

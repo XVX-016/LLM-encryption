@@ -1,17 +1,25 @@
-"""Check head lane mapping with row shifts and partially occupied blocks."""
+"""Check the native signed-diagonal packing simulation against dense NumPy."""
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
 import numpy as np
 
-for shift in range(-31,32):
-    scores=[]
-    for h in range(2):
-        q,k=np.zeros((2,128,64))
-        q[:64,:32]=np.sin(np.arange(2048).reshape(64,32)+h)
-        k[:64,:32]=np.cos(np.arange(2048).reshape(64,32)*.1+h)
-        z=q.flatten()*np.roll(k.flatten(),-shift)
-        for d in (1,2,4,8,16,32):
-            z+=np.roll(z,-64*d)
-        scores.append(z)
-    merged=scores[0]+np.roll(scores[1],-32)
-    for h,start in enumerate((0,8192-32)):
-        np.testing.assert_array_equal(merged[start:start+32],scores[h][:32])
-print("PASS all signed diagonals, two heads")
+
+def check():
+    with TemporaryDirectory() as tmp:
+        binary = Path(tmp) / ("packing.exe" if os.name == "nt" else "packing")
+        subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-O2",
+                        str(Path(__file__).with_suffix(".cpp")), "-o", str(binary)], check=True)
+        output = subprocess.check_output([str(binary)], text=True)
+
+    q, k = np.sin(np.arange(2 * 2 * 32 * 64).reshape(2, 2, 32, 64) * .231)
+    expected = q @ k.transpose(0, 2, 1)
+    actual = np.asarray(output.split(), dtype=float).reshape(expected.shape)
+    np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-9)
+    print("PASS signed diagonals and folded heads", actual.size, np.max(abs(actual - expected)))
+
+
+if __name__ == "__main__":
+    check()
