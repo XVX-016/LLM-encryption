@@ -18,7 +18,7 @@ The quiet-start replay peaked at 3615.5 MiB. Setup exceeds the first 27 requests
 | P24 | PARTIAL | fdf546b | [Samples](../results/raw/p24.csv), [validation](../results/raw/p24.jsonl), historical phase unresolved |
 | P25 | DONE | a915ad4 | [Full P19](../results/raw/p19_memory.jsonl) |
 | P26 | DONE | 4693c36 | [Figures and tables](paper/CAPTIONS.md) |
-| P27 | DONE | c588425 | [Viva notes](VIVA.md) |
+| P27 | DONE | c588425 | Internal review (archived in c588425) |
 
 ## 3. Measured results
 
@@ -117,7 +117,7 @@ A separate destructive-template test in a temporary extract returned `FileNotFou
 
 ## 8. Open decisions
 
-Contribution framing, venue and license remain open. GPU rental is excluded.
+Contribution framing and venue remain open. GPU rental is excluded.
 
 ## 9. UNVERIFIED
 

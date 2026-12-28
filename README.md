@@ -1,13 +1,13 @@
 # CipherLM
 
+CipherLM tests whether a laptop can classify a movie review as positive or negative while keeping the text private from a GPU server. The client encrypts numbers that represent the text. The server does part of the calculation on those encrypted numbers, and the client decrypts intermediate results and finishes the prediction. See the [design](docs/SPEC.md) for how BERT-Tiny and CKKS work together.
+
 <!-- current -->
 > **Current default · P19 on RTX 4060 Laptop**
 > 706/872 correct (80.963303%) on both paths, 872/872 matches, maximum logit error 1.49264e-10. Median local latency 2610.534 ms including embedding and classification. Device peak 8187.5 MiB.
 > Setup 357,149,725 B once (357,148,547 B keys), then 10,496,890 B up + 2,633,070 B down = 13,129,960 B per inference. Cumulative payload covers setup at request 28. Source `results/raw/p19_memory.jsonl`.
 > See [validation and setup accounting](docs/RESULTS_RETURN_5.md).
 <!-- /current -->
-
-A laptop experiment with two BERT-Tiny encoder layers on SST-2. A CPU client runs the nonlinear operations. A CUDA server evaluates encrypted projections, attention products and dense layers with CKKS. Start with [results](docs/RESULTS_RETURN_5.md) and [design](docs/SPEC.md).
 
 ## Threat model
 
@@ -53,4 +53,4 @@ The stdin command accepts one sentence. Use public examples only. The harness wr
 
 ## License
 
-Project license pending human selection. FIDESlib is MIT. Perseus is BUSL 1.1 and is not used.
+CipherLM is available under the [MIT License](LICENSE). Third-party components retain their own licenses. FIDESlib is MIT. Perseus is BUSL 1.1 and is not used.

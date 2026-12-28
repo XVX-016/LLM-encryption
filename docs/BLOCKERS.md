@@ -22,3 +22,19 @@ Created /tmp/opencode and ran a copy of the built binary with `--gtest_filter=NT
 
 ## P12 isolated reproduction
 After P11, WSL `mkdir -p /tmp/opencode && ./fhe/build/p43_ntt_test --gtest_filter=NTTTests/NTTTest.LimbBatchTestINTTtiming/3` returned exit code 1 with `NTTtests.cu:1702: Failure` at `ASSERT_EQ(res_cpu, res_gpu)`. Same vendor build as P0.3. Experiments stopped here. See results/raw/p12.jsonl. Cause UNVERIFIED.
+
+## P28b
+
+python scripts/return6.py raised AssertionError at the sample length check. The original partial log is in b951d04. No corresponding stdout or exit status was found in the working tree or temp search. WSL was stopped before inspection. Current dmesg had no matching OOM kill or segfault. In Ubuntu-22.04, journalctl -b 3393e8667f6045b9965f34b19bb1c5e3 shows system power off at 2026-12-23 23:20:42 IST and journal stop one second later. The last observed log modification was 23:20:25. No matching OOM kill, segfault or r1_bench crash entry in the retained day journal. Native termination and cause unknown. Added prefix validation to python model/pipeline.py --transport hoist and resumed offline. Resume stdout ended with PASS G1, exit 0.
+
+The P28b no-op retry on Windows stalled after reporting the cached dataset while container builds were active. That check was stopped. With HF_HUB_OFFLINE=1 and OMP_NUM_THREADS, MKL_NUM_THREADS and OPENBLAS_NUM_THREADS set to 1, python -u model/pipeline.py --transport hoist printed Complete hoist sample 100 and exited successfully. Git confirmed no change to the log. The cause of the delay is unknown.
+
+## P29
+
+In a clean ubuntu:22.04 container with git archive b951d04, make reproduce and the README build commands returned command not found for make, cmake, python and python3. Installing make, python3 and python-is-python3 fixed table regeneration. Tests and python model/pipeline.py --transport phase stopped at ModuleNotFoundError for numpy, then the CPU tests needed torch. With CMake installed the historical configure reported No CMAKE_CXX_COMPILER could be found. python3 fhe/p18_build.py raised FileNotFoundError for third_party/FIDESlib. The plain image also lacked /usr/local/cuda. The Linux client attempted wsl.exe in the launcher test and archived p24 outputs block a new phase run. See scripts/install.sh for the CUDA image, vendor pins, Python packages and separate replay directory. The README alone does not provision these.
+
+After installing PyTorch the plain Ubuntu CPU test also required datasets. In the GPU-enabled container the documented package versions passed the CPU suite. An initial offline training run raised LocalEntryNotFoundError for config.json. Docker had preserved backslashes in Windows symlink targets, including a second link outside the model directory. A dereferenced tar of refs/main and the three model files in snapshots, extracted to a fresh HF_HUB_CACHE, allowed offline training to start. No credentials or existing trained checkpoint were copied.
+
+## P32
+
+The initial Windows ZIP used core.autocrlf=true. make reproduce completed, but sha256sum -c reported seven mismatches. git -c core.autocrlf=false archive restored LF and the checks passed on the replacement candidate. The public copy strips workspace prefixes from diagnostic text without changing repository evidence.
