@@ -10,7 +10,7 @@ from collections import Counter
 p19 = "p19_memory scripts/return5.py"
 p28 = "p28_hoist p28_scalar p19_upload scripts/return7.py"
 pins = {
-    "README.md": "c4ab69e9a923b9167d35850d9dcaf98e90283a7818db38fc5e9ec9fef650173d",
+    "README.md": "7aadc06f616937c900bedbc5c97c0dff5e320e9c76c07a4e5b3e7539a436375e",
     "RESULTS_RETURN.md": "0488244009f0828ffaed3569b00447c72555319d1d941bf6668f97afb198e59e",
     "RESULTS_RETURN_2.md": "77ceb14f59b0bd638b15c5d90601deae94f7cfadecb19c80476b7b58f2e74269",
     "RESULTS_RETURN_3.md": "bec98de831db32098604d83fac349dfa88997281403958dee80644650b89808a",

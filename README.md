@@ -15,7 +15,7 @@
 
 <!-- current -->
 > **Current default · P19 on RTX 4060 Laptop**
-> 706/872 correct (80.963303%) on both paths, 872/872 matches, maximum logit error 1.49264e-10. Median local latency 2610.534 ms including embedding and classification. Device peak 8187.5 MiB.
+> 706/872 correct (80.963303%) on both paths, 872/872 matches, maximum logit error 1.49264e-10. Median local latency 2610.534 ms including embedding and classification. Peak GPU pool reservation was 2496 MiB. Typical device use was 3615.5 MiB (median after each input). A transient spike to 8187.5 MiB remains unexplained.
 > Setup 357,149,725 B once (357,148,547 B keys), then 10,496,890 B up + 2,633,070 B down = 13,129,960 B per inference. Cumulative payload covers setup at request 28. Source `results/raw/p19_memory.jsonl`.
 > See [validation and setup accounting](docs/RESULTS_RETURN_5.md).
 <!-- /current -->
@@ -71,6 +71,8 @@ The stdin command accepts one sentence. Use public examples only. The harness wr
 - **Model confidentiality.** The server knows the model weights. The privacy goal covers the client's input.
 - **Slab patch.** Building the [GPU memory allocation patch](fhe/p18_build.py) requires the FIDESlib source tree. The repository archive omits that vendor source.
 - **Reproduction.** `make reproduce` rebuilds tables from archived results and refreshes associated figures. It does not train the model, rerun inference or collect new measurements.
+- **Speed.** Median local time per review was about 2.6 s for the hybrid system versus about 0.98 ms for plaintext BERT-Tiny on a single CPU thread. The [timing comparison](docs/paper/cost.md) uses 872 hybrid inputs and 100 CPU inputs.
+- **Weight recovery.** A client can reconstruct feed-forward weights from its own activations. In [these experiments](docs/paper/weights.md), the client recovered the down-projection weights while fitting the bias. For the up-projection, it needed the bias to recover the weights uniquely.
 
 ## License
 
