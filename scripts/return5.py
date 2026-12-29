@@ -87,25 +87,36 @@ crossover = math.ceil(setup/total)
 hits = sum((x["hybrid_logits"][1]>x["hybrid_logits"][0]) == x["label"] for x in full)
 wall = lambda x: x["encoder_wall_ms"] + x["embedding_ms"] + x["classifier_ms"]
 error = max(x["logit_error"] for x in full)
+memory_note = f"Device peak {old_peak} MiB."
 headline = f"""> **Current default · P19 on RTX 4060 Laptop**
-> {hits}/{len(full)} correct ({hits/len(full):.6%}) on both paths, {len(full)}/{len(full)} matches, maximum logit error {error:.6g}. Median local latency {median(map(wall,full)):.3f} ms including embedding and classification. Device peak {old_peak} MiB.
+> {hits}/{len(full)} correct ({hits/len(full):.6%}) on both paths, {len(full)}/{len(full)} matches, maximum logit error {error:.6g}. Median local latency {median(map(wall,full)):.3f} ms including embedding and classification. {memory_note}
 > Setup {setup:,} B once ({keys:,} B keys), then {up:,} B up + {down:,} B down = {total:,} B per inference. Cumulative payload covers setup at request {crossover}. Source `results/raw/p19_memory.jsonl`."""
 
 
-def annotate(path, note):
+# The historical report headers are pinned. Show the full-run median and
+# reservation separately from the device high in the README only.
+pool_peak = max(x["pool_reserved_high"] for x in full)
+typical_device = median(x["vram"] for x in full)
+readme_memory = (f"Peak GPU pool reservation was {pool_peak:g} MiB. "
+                 f"Typical device use was {typical_device:g} MiB (median after each input). "
+                 f"A transient spike to {old_peak:g} MiB remains unexplained.")
+
+
+def annotate(path, note, header=headline):
     text = path.read_text(encoding="utf8")
     title, body = text.split("\n",1)
     if "<!-- current -->" in body:
         title, body = text.split("<!-- current -->", 1)
         title = title.rstrip()
         body = body.split("<!-- /current -->",1)[1]
-    write(path, f"{title}\n\n<!-- current -->\n{headline}\n> {note}\n<!-- /current -->\n\n{body.lstrip()}")
+    write(path, f"{title}\n\n<!-- current -->\n{header}\n> {note}\n<!-- /current -->\n\n{body.lstrip()}")
 
 
 for suffix in ("","_2","_3","_4"):
     annotate(docs/f"RESULTS_RETURN{suffix}.md",
              "Earlier experiments below retain their original layouts and sample sizes. See [current results](RESULTS_RETURN_5.md).")
-annotate(Path("README.md"),"See [validation and setup accounting](docs/RESULTS_RETURN_5.md).")
+annotate(Path("README.md"),"See [validation and setup accounting](docs/RESULTS_RETURN_5.md).",
+         headline.replace(memory_note, readme_memory))
 print(headline, sizes, math.ceil(setup/saving))
 
 paper = docs/"paper"

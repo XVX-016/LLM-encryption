@@ -1,59 +1,83 @@
 file,line,sentence_or_table_row,status,evidence,review
-README.md,3,CipherLM tests whether a laptop can classify a movie review as positive or negative while keeping the text private from a GPU server.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,3,The client encrypts numbers that represent the text.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,3,"The server does part of the calculation on those encrypted numbers, and the client decrypts intermediate results and finishes the prediction.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,3,See the [design](docs/SPEC.md) for how BERT-Tiny and CKKS work together.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,6,**Current default · P19 on RTX 4060 Laptop**,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
-README.md,7,"706/872 correct (80.963303%) on both paths, 872/872 matches, maximum logit error 1.49264e-10.",SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
-README.md,7,Median local latency 2610.534 ms including embedding and classification.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
-README.md,7,Device peak 8187.5 MiB.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,capacity: device sample cannot establish 8 GB fit
-README.md,8,"Setup 357,149,725 B once (357,148,547 B keys), then 10,496,890 B up + 2,633,070 B down = 13,129,960 B per inference.",SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
-README.md,8,Cumulative payload covers setup at request 28.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
-README.md,8,Source `results/raw/p19_memory.jsonl`.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
-README.md,9,See [validation and setup accounting](docs/RESULTS_RETURN_5.md).,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
-README.md,14,An honest-but-curious server follows the protocol.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,15,"The client keeps the secret key, plaintext inputs, masks and decrypted intermediate values.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,16,"The server gets public weights, evaluation material and serialized ciphertexts.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,17,"Message sizes, shapes and round counts are observable.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,18,The local processes share an account.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,18,"Malicious servers, host compromise, side channels and model secrecy are outside scope.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
-README.md,22,From the repository root in Ubuntu use `make reproduce`.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
-README.md,22,Use WSL on Windows.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
-README.md,22,Keep the tracked templates.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
-README.md,22,Reproduction uses archived measurements and the literature ledger.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
-README.md,22,Run with assertions enabled.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
-README.md,22,The cost table alone is available via `python eval/cost_model.py`.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
-README.md,22,The literature snapshot comes from `python scripts/comparison.py` and the reviewed ledger.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
-README.md,26,The verified environment uses a Windows RTX 4060 Laptop GPU and WSL Ubuntu-22.04.,SUPPORTED,fhe/CMakeLists.txt | results/raw/p19_memory.jsonl,
-README.md,26,"The following commands assume a configured CUDA toolchain under /usr/local/cuda, CMake, OpenFHE installed in $HOME/openfhe-install and FIDESlib installed in $HOME/fideslib-install.",SUPPORTED,fhe/CMakeLists.txt | results/raw/p19_memory.jsonl,
-README.md,26,Vendor source and installations are external to git archive.,SUPPORTED,fhe/CMakeLists.txt | results/raw/p19_memory.jsonl,
-README.md,26,Fresh installation on another host is unverified.,UNVERIFIED,,explicit uncertainty
-README.md,34,The first build is historical.,SUPPORTED,fhe/p18_build.py | tests/test_numpy.py | model/t2_1_baseline.py,"first: order, no novelty claim"
-README.md,34,The second creates the current P19 executable using external third_party/FIDESlib source in a temporary copy.,SUPPORTED,fhe/p18_build.py | tests/test_numpy.py | model/t2_1_baseline.py,
-README.md,34,CPU tests import the existing model modules.,SUPPORTED,fhe/p18_build.py | tests/test_numpy.py | model/t2_1_baseline.py,
-README.md,34,"The observed Windows environment had Python 3.10, PyTorch 2.6.0+cu124, NumPy 2.2.6, transformers 5.15.0, datasets 5.0.1 and huggingface_hub 1.33.0.",UNVERIFIED,,Unverified. Missing historical Windows package inventory
-README.md,34,The training and evaluation commands require cached prajjwal1/bert-tiny assets and nyu-mll/glue SST-2 data for offline use.,SUPPORTED,fhe/p18_build.py | tests/test_numpy.py | model/t2_1_baseline.py,
-README.md,38,Use a separate working copy with a fresh output directory for new runs.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
-README.md,38,Preserve the published logs.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
-README.md,38,"P4.3 validates and resumes its existing file, other measurements append.",SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
-README.md,38,The report checks expect one complete sample per file.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
-README.md,38,"To rerun against a newly trained checkpoint, start with the original r1.jsonl selection in results/raw and keep the published P4 and P6 logs in the original copy.",SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
-README.md,38,Training writes the local best checkpoint under fhe/build/p4.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
-README.md,38,Its hash may differ across training runs.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
-README.md,52,The stdin command accepts one sentence.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,Use public examples only.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,"The harness writes intermediate plaintext locally, uses temporary files for bulk IPC and can consume substantial disk space.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,Session setup and measured local I/O are separate from modeled network delays.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,Sequence length is capped at 32.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,The full run validates functional agreement on development data.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,A vendor NTT case still fails on a different ring.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,See [failures](docs/BLOCKERS.md).,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,H1 is a partial cost estimate.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
-README.md,52,No server-only inference or cross-system speedup is claimed.,SUPPORTED,docs/SPEC.md,speedup disclaimer
-README.md,56,CipherLM is available under the [MIT License](LICENSE).,SUPPORTED,LICENSE,
-README.md,56,Third-party components retain their own licenses.,UNVERIFIED,,Unverified. No third-party license inventory or archived Perseus license in this checkout
-README.md,56,FIDESlib is MIT.,SUPPORTED,third_party/FIDESlib/LICENSE.txt,
-README.md,56,Perseus is BUSL 1.1 and is not used.,UNVERIFIED,,Unverified. No third-party license inventory or archived Perseus license in this checkout
+README.md,3,CipherLM uses a small language model to tell whether a movie review is positive or negative.,SUPPORTED,docs/SPEC.md | model/pipeline.py,
+README.md,4,The goal is to let a GPU help without giving the server the review in plain text.,SUPPORTED,docs/SPEC.md,
+README.md,5,A client turns the words into numbers and encrypts them before sending them to the server.,SUPPORTED,model/pipeline.py | fhe/r1.cpp,
+README.md,6,The GPU works on the encrypted numbers using a method called CKKS.,SUPPORTED,docs/SPEC.md | fhe/r1.cpp,
+README.md,7,The client decrypts intermediate results and finishes the prediction.,SUPPORTED,model/pipeline.py | fhe/r1.cpp,
+README.md,8,The two sides exchange messages eight times per review.,SUPPORTED,docs/SPEC.md | results/raw/p19_memory.jsonl,
+README.md,9,We tested BERT-Tiny on 872 reviews from the SST-2 validation set.,SUPPORTED,model/pipeline.py | results/raw/p19_memory.jsonl,
+README.md,10,The encrypted and ordinary versions agreed on every prediction.,SUPPORTED,results/raw/p19_memory.jsonl,
+README.md,11,Both versions classified 706 reviews correctly.,SUPPORTED,results/raw/p19_memory.jsonl,
+README.md,12,The chart shows how much data each version of the protocol sends and receives per review.,SUPPORTED,docs/paper/traffic.svg | scripts/return5.py,
+README.md,17,**Current default · P19 on RTX 4060 Laptop**,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,18,"706/872 correct (80.963303%) on both paths, 872/872 matches, maximum logit error 1.49264e-10.",SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,18,Median local latency 2610.534 ms including embedding and classification.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,18,Peak GPU pool reservation was 2496 MiB.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,18,Typical device use was 3615.5 MiB (median after each input).,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,18,A transient spike to 8187.5 MiB remains unexplained.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,capacity: device sample cannot establish 8 GB fit
+README.md,19,"Setup 357,149,725 B once (357,148,547 B keys), then 10,496,890 B up + 2,633,070 B down = 13,129,960 B per inference.",SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,19,Cumulative payload covers setup at request 28.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,19,Source `results/raw/p19_memory.jsonl`.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,20,See [validation and setup accounting](docs/RESULTS_RETURN_5.md).,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
+README.md,25,An honest-but-curious server follows the protocol.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
+README.md,26,"The client keeps the secret key, plaintext inputs, masks and decrypted intermediate values.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
+README.md,27,"The server gets public weights, evaluation material and serialized ciphertexts.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
+README.md,28,"Message sizes, shapes and round counts are observable.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
+README.md,29,The local processes share an account.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
+README.md,29,"Malicious servers, host compromise, side channels and model secrecy are outside scope.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | docs/SPEC.md,
+README.md,33,From the repository root in Ubuntu use `make reproduce`.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
+README.md,33,Use WSL on Windows.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
+README.md,33,Keep the tracked templates.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
+README.md,33,Reproduction uses archived measurements and the literature ledger.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
+README.md,33,Run with assertions enabled.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
+README.md,33,The cost table alone is available via `python eval/cost_model.py`.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
+README.md,33,The literature snapshot comes from `python scripts/comparison.py` and the reviewed ledger.,SUPPORTED,Makefile | scripts/comparison.py | eval/cost_model.py,
+README.md,37,The verified environment uses a Windows RTX 4060 Laptop GPU and WSL Ubuntu-22.04.,SUPPORTED,fhe/CMakeLists.txt | results/raw/p19_memory.jsonl,
+README.md,37,"The following commands assume a configured CUDA toolchain under /usr/local/cuda, CMake, OpenFHE installed in $HOME/openfhe-install and FIDESlib installed in $HOME/fideslib-install.",SUPPORTED,fhe/CMakeLists.txt | results/raw/p19_memory.jsonl,
+README.md,37,Vendor source and installations are external to git archive.,SUPPORTED,fhe/CMakeLists.txt | results/raw/p19_memory.jsonl,
+README.md,37,Fresh installation on another host is unverified.,UNVERIFIED,,explicit uncertainty
+README.md,45,The first build is historical.,SUPPORTED,fhe/p18_build.py | tests/test_numpy.py | model/t2_1_baseline.py,"first: order, no novelty claim"
+README.md,45,The second creates the current P19 executable using external third_party/FIDESlib source in a temporary copy.,SUPPORTED,fhe/p18_build.py | tests/test_numpy.py | model/t2_1_baseline.py,
+README.md,45,CPU tests import the existing model modules.,SUPPORTED,fhe/p18_build.py | tests/test_numpy.py | model/t2_1_baseline.py,
+README.md,45,"The observed Windows environment had Python 3.10, PyTorch 2.6.0+cu124, NumPy 2.2.6, transformers 5.15.0, datasets 5.0.1 and huggingface_hub 1.33.0.",UNVERIFIED,,Unverified. Missing historical Windows package inventory
+README.md,45,The training and evaluation commands require cached prajjwal1/bert-tiny assets and nyu-mll/glue SST-2 data for offline use.,SUPPORTED,fhe/p18_build.py | tests/test_numpy.py | model/t2_1_baseline.py,
+README.md,49,Use a separate working copy with a fresh output directory for new runs.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
+README.md,49,Preserve the published logs.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
+README.md,49,"P4.3 validates and resumes its existing file, other measurements append.",SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
+README.md,49,The report checks expect one complete sample per file.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
+README.md,49,"To rerun against a newly trained checkpoint, start with the original r1.jsonl selection in results/raw and keep the published P4 and P6 logs in the original copy.",SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
+README.md,49,Training writes the local best checkpoint under fhe/build/p4.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
+README.md,49,Its hash may differ across training runs.,SUPPORTED,model/pipeline.py | model/t2_1_baseline.py,
+README.md,63,The stdin command accepts one sentence.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
+README.md,63,Use public examples only.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
+README.md,63,"The harness writes intermediate plaintext locally, uses temporary files for bulk IPC and can consume substantial disk space.",SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
+README.md,63,Sequence length is capped at 32.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
+README.md,63,See the [design](docs/SPEC.md).,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p19_memory.jsonl | docs/BLOCKERS.md | eval/cost_model.py,
+README.md,67,**Network performance.** We ran the client and server on one laptop.,SUPPORTED,docs/SPEC.md | scripts/return7.py,
+README.md,67,Network delays are estimates.,SUPPORTED,docs/SPEC.md | scripts/return7.py,
+README.md,67,We have no real-network test.,SUPPORTED,docs/SPEC.md | scripts/return7.py,
+README.md,68,**GPU memory.** Device memory use spiked early in the full run.,SUPPORTED,results/raw/p19_memory.jsonl | results/raw/p24.jsonl | scripts/return5.py,
+README.md,68,"The spike did not recur in a shorter replay, and its cause remains unexplained.",UNVERIFIED,,explicit uncertainty
+README.md,69,**Reliability.** A native process crashed during an early run.,SUPPORTED,docs/BLOCKERS.md | results/raw/p4_3.jsonl,
+README.md,69,We recovered the completed examples and finished in shorter sessions.,SUPPORTED,docs/BLOCKERS.md | results/raw/p4_3.jsonl,
+README.md,69,The [crash investigation](docs/BLOCKERS.md) did not establish the cause.,SUPPORTED,docs/BLOCKERS.md | results/raw/p4_3.jsonl,
+README.md,70,**Vendor test.** A FIDESlib NTT test produced different CPU and GPU results for a ring size outside the inference configuration.,SUPPORTED,docs/BLOCKERS.md | results/raw/p12.jsonl,
+README.md,70,The [mismatch](docs/BLOCKERS.md) remains unresolved.,UNVERIFIED,,explicit uncertainty
+README.md,71,**Model confidentiality.** The server knows the model weights.,SUPPORTED,docs/SPEC.md,
+README.md,71,The privacy goal covers the client's input.,SUPPORTED,docs/SPEC.md,
+README.md,72,**Slab patch.** Building the [GPU memory allocation patch](fhe/p18_build.py) requires the FIDESlib source tree.,SUPPORTED,fhe/p18_build.py | scripts/install.sh,
+README.md,72,The repository archive omits that vendor source.,SUPPORTED,fhe/p18_build.py | scripts/install.sh,
+README.md,73,**Reproduction.** `make reproduce` rebuilds tables from archived results and refreshes associated figures.,SUPPORTED,Makefile | scripts/return5.py,
+README.md,73,"It does not train the model, rerun inference or collect new measurements.",SUPPORTED,Makefile | scripts/return5.py,
+README.md,74,**Speed.** Median local time per review was about 2.6 s for the hybrid system versus about 0.98 ms for plaintext BERT-Tiny on a single CPU thread.,SUPPORTED,results/raw/p19_memory.jsonl | results/raw/p11_cpu.jsonl | scripts/return5.py | docs/paper/cost.md,
+README.md,74,The [timing comparison](docs/paper/cost.md) uses 872 hybrid inputs and 100 CPU inputs.,SUPPORTED,results/raw/p19_memory.jsonl | results/raw/p11_cpu.jsonl | scripts/return5.py | docs/paper/cost.md,
+README.md,75,**Weight recovery.** A client can reconstruct feed-forward weights from its own activations.,SUPPORTED,results/raw/p16.jsonl | scripts/ffn_fit.py | docs/paper/weights.md,
+README.md,75,"In [these experiments](docs/paper/weights.md), the client recovered the down-projection weights while fitting the bias.",SUPPORTED,results/raw/p16.jsonl | scripts/ffn_fit.py | docs/paper/weights.md,
+README.md,75,"For the up-projection, it needed the bias to recover the weights uniquely.",SUPPORTED,results/raw/p16.jsonl | scripts/ffn_fit.py | docs/paper/weights.md,
+README.md,79,CipherLM is available under the [MIT License](LICENSE).,SUPPORTED,LICENSE,
+README.md,79,Third-party components retain their own licenses.,UNVERIFIED,,Unverified. No third-party license inventory or archived Perseus license in this checkout
+README.md,79,FIDESlib is MIT.,SUPPORTED,third_party/FIDESlib/LICENSE.txt,
+README.md,79,Perseus is BUSL 1.1 and is not used.,UNVERIFIED,,Unverified. No third-party license inventory or archived Perseus license in this checkout
 docs/RESULTS_RETURN.md,4,**Current default · P19 on RTX 4060 Laptop**,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
 docs/RESULTS_RETURN.md,5,"706/872 correct (80.963303%) on both paths, 872/872 matches, maximum logit error 1.49264e-10.",SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
 docs/RESULTS_RETURN.md,5,Median local latency 2610.534 ms including embedding and classification.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
@@ -64,10 +88,10 @@ docs/RESULTS_RETURN.md,6,Source `results/raw/p19_memory.jsonl`.,SUPPORTED,result
 docs/RESULTS_RETURN.md,7,Earlier experiments below retain their original layouts and sample sizes.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
 docs/RESULTS_RETURN.md,7,See [current results](RESULTS_RETURN_5.md).,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
 docs/RESULTS_RETURN.md,13,CipherLM ran both BERT-Tiny layers on the laptop RTX 4060 with an OpenFHE CPU client and FIDESlib GPU server.,SUPPORTED,fhe/r1.cpp | model/pipeline.py | results/raw/p4_3.jsonl,
-docs/RESULTS_RETURN.md,14,G1 and G2 passed.,SUPPORTED,results/raw/p4_2.jsonl | results/raw/p4_3.jsonl | results/raw/p9.jsonl | docs/SPEC.md | scripts/stop_report.py,Fixed sample and full validation checked against G1 and G2
-docs/RESULTS_RETURN.md,14,G3 passed for the measured processes.,SUPPORTED,results/raw/p4_3_single_1797900809211028800.jsonl | scripts/audit9.py | docs/SPEC.md,G3 covers sampled device use and native process RSS only
-docs/RESULTS_RETURN.md,14,G4 passed as a conditional model.,SUPPORTED,eval/cost_model.py | results/raw/t2_5.jsonl | results/raw/t1_8.jsonl | results/raw/t1_9.jsonl | results/raw/p5_ln.jsonl | docs/SPEC.md,"Conditional model and omitted costs, no measured H1 run"
-docs/RESULTS_RETURN.md,14,G5 passed from the archived logs.,SUPPORTED,Makefile | results/raw/p23.jsonl,Archived v0.1 table reproduction with templates
+docs/RESULTS_RETURN.md,14,G1 and G2 passed.,SUPPORTED,results/raw/p4_2.jsonl | results/raw/p4_3.jsonl | results/raw/p9.jsonl | docs/SPEC.md | scripts/stop_report.py,H4 #66 Fixed sample and full validation checked against G1 and G2
+docs/RESULTS_RETURN.md,14,G3 passed for the measured processes.,SUPPORTED,results/raw/p4_3_single_1797900809211028800.jsonl | scripts/audit9.py | docs/SPEC.md,"H4 #67 H3 #67 Direct. The single-session log records eight rounds per request, client and GPU timings, traffic, setup and host and device memory."
+docs/RESULTS_RETURN.md,14,G4 passed as a conditional model.,SUPPORTED,eval/cost_model.py | results/raw/t2_5.jsonl | results/raw/t1_8.jsonl | results/raw/t1_9.jsonl | results/raw/p5_ln.jsonl | docs/SPEC.md,"H4 #68 Conditional model and omitted costs, no measured H1 run"
+docs/RESULTS_RETURN.md,14,G5 passed from the archived logs.,SUPPORTED,Makefile | results/raw/p23.jsonl,H4 #69 Archived v0.1 table reproduction with templates
 docs/RESULTS_RETURN.md,16,All 872 predictions matched.,SUPPORTED,results/raw/p4_3.jsonl | results/raw/p4_2.jsonl,
 docs/RESULTS_RETURN.md,16,Both paths scored 706/872 (80.9633%).,SUPPORTED,results/raw/p4_3.jsonl | results/raw/p4_2.jsonl,
 docs/RESULTS_RETURN.md,16,The fixed 100 had maximum logit error 2.236918983378189e-12.,SUPPORTED,results/raw/p4_3.jsonl | results/raw/p4_2.jsonl,
@@ -84,8 +108,8 @@ docs/RESULTS_RETURN.md,23,The crash was avoided with one server OpenMP worker an
 docs/RESULTS_RETURN.md,23,A race is possible but unconfirmed.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN.md,23,The original binary also passed a short retry.,UNVERIFIED,,Unverified. No short replay log tied to the original binary
 docs/RESULTS_RETURN.md,23,The vendor NTT failure remains unresolved on an unused ring.,SUPPORTED,results/raw/p03_vendor.jsonl | docs/BLOCKERS.md,
-docs/RESULTS_RETURN.md,27,Evidence names without extensions refer to results/raw/*.jsonl.,SUPPORTED,scripts/stop_report.py | results/raw/p8.jsonl,Raw log naming convention
-docs/RESULTS_RETURN.md,27,P0.3 completed the investigation.,SUPPORTED,results/raw/p8.jsonl | results/raw/p03.jsonl | results/raw/p03_vendor.jsonl,"Task marked done, vendor mismatch still unresolved"
+docs/RESULTS_RETURN.md,27,Evidence names without extensions refer to results/raw/*.jsonl.,SUPPORTED,scripts/stop_report.py | results/raw/p8.jsonl,H4 #86 Raw log naming convention
+docs/RESULTS_RETURN.md,27,P0.3 completed the investigation.,SUPPORTED,results/raw/p8.jsonl | results/raw/p03.jsonl | results/raw/p03_vendor.jsonl,"H4 #87 Task marked done, vendor mismatch still unresolved"
 docs/RESULTS_RETURN.md,27,The vendor failure remains unresolved.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN.md,27,P8 identifies this report to avoid a self-referential hash.,UNVERIFIED,,Unverified. Task ledger says this report but does not record the reason for the placeholder
 docs/RESULTS_RETURN.md,32,| P0.1 | DONE | ca2e085 | docs/verification.md |,UNVERIFIED,,historical table row: check revision and linked record
@@ -218,8 +242,8 @@ docs/RESULTS_RETURN.md,156,Hypothesis.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN.md,156,Recalibrating approximations for the deployed checkpoint may reduce errors outside the fitted intervals.,UNVERIFIED,,Unverified. Hypothesis without an isolated comparison or attribution
 docs/RESULTS_RETURN.md,160,Literature and specification work followed the initial GPU milestones.,UNVERIFIED,,Unverified. Missing historical chronology or handoff record
 docs/RESULTS_RETURN.md,160,The original attention stop was superseded after the user requested continuation.,UNVERIFIED,,Unverified. Missing historical chronology or handoff record
-docs/RESULTS_RETURN.md,160,The fix scaled projections before the product and restored the reference scale.,SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"Projection divisor and bias scaling, client restores squared factor before normalization"
-docs/RESULTS_RETURN.md,160,The unscaled control failed even though Q and K individually agreed.,SUPPORTED,results/raw/qk4060.jsonl,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
+docs/RESULTS_RETURN.md,160,The fix scaled projections before the product and restored the reference scale.,SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"H4 #220 Projection divisor and bias scaling, client restores squared factor before normalization"
+docs/RESULTS_RETURN.md,160,The unscaled control failed even though Q and K individually agreed.,SUPPORTED,results/raw/qk4060.jsonl,"H4 #221 Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
 docs/RESULTS_RETURN.md,160,The exact low-level cause remains open.,UNVERIFIED,,"Unverified. Open question or missing measurement, no conclusion established"
 docs/RESULTS_RETURN.md,161,P3 uses pretrained inputs.,SUPPORTED,model/pipeline.py | results/raw/p4_3.jsonl,
 docs/RESULTS_RETURN.md,161,"P4 uses a regenerated best SST-2 checkpoint, selected on dev.",SUPPORTED,model/pipeline.py | results/raw/p4_3.jsonl,
@@ -228,32 +252,32 @@ docs/RESULTS_RETURN.md,161,The CPU reference uses float64 and the GPU baseline u
 docs/RESULTS_RETURN.md,161,The input limit remained 32.,SUPPORTED,model/pipeline.py | results/raw/p4_3.jsonl,
 docs/RESULTS_RETURN.md,161,No model weights or keys were added to Git.,SUPPORTED,model/pipeline.py | results/raw/p4_3.jsonl,
 docs/RESULTS_RETURN.md,162,"T1.10 and slot capacity motivate small standalone rings for shallow circuits, a larger ring for single-object FFN and dnum two for retained V.",UNVERIFIED,,"Unverified. Interpretation or scope qualification, not a measured result"
-docs/RESULTS_RETURN.md,162,Integration uses a single depth-three ring-16384 context and split FFN throughout to avoid context changes.,SUPPORTED,fhe/r1.cpp | results/raw/p4_2.jsonl,Integrated context and tiled feed-forward path
+docs/RESULTS_RETURN.md,162,Integration uses a single depth-three ring-16384 context and split FFN throughout to avoid context changes.,SUPPORTED,fhe/r1.cpp | results/raw/p4_2.jsonl,H4 #230 H3 #230 Direct. The pipeline reuses one depth-three context and tiles the feed-forward layers. All 100 rows report ring dimension 16384.
 docs/RESULTS_RETURN.md,162,Standalone timings cannot be summed to predict it.,UNVERIFIED,,"Unverified. Interpretation or scope qualification, not a measured result"
 docs/RESULTS_RETURN.md,163,During part of P4.3 a low-priority CPU vendor build ran concurrently.,UNVERIFIED,,Unverified. No synchronized workload timeline to establish overlap or isolation
 docs/RESULTS_RETURN.md,163,P4.4 ran separately.,UNVERIFIED,,Unverified. No synchronized workload timeline to establish overlap or isolation
-docs/RESULTS_RETURN.md,163,GPU memory is sampled device usage.,SUPPORTED,fhe/r1.cpp,cudaMemGetInfo samples total device usage without process attribution
-docs/RESULTS_RETURN.md,163,RSS is the process high-water mark for each native WSL process and excludes Windows Python.,SUPPORTED,fhe/r1.cpp | results/raw/p4_3_single_1797900809211028800.jsonl,Native getrusage high-water marks do not attribute retained memory
-docs/RESULTS_RETURN.md,163,"These are elapsed times, not CPU utilization.",SUPPORTED,fhe/r1.cpp | results/raw/p4_4.jsonl,Elapsed intervals measured by native timers
-docs/RESULTS_RETURN.md,163,Clocks vary.,SUPPORTED,results/raw/p4_3.jsonl,Distinct gpu_clock_mhz readings
+docs/RESULTS_RETURN.md,163,GPU memory is sampled device usage.,SUPPORTED,fhe/r1.cpp,H4 #234 cudaMemGetInfo samples total device usage without process attribution
+docs/RESULTS_RETURN.md,163,RSS is the process high-water mark for each native WSL process and excludes Windows Python.,SUPPORTED,fhe/r1.cpp | results/raw/p4_3_single_1797900809211028800.jsonl,H4 #235 Native getrusage high-water marks do not attribute retained memory
+docs/RESULTS_RETURN.md,163,"These are elapsed times, not CPU utilization.",SUPPORTED,fhe/r1.cpp | results/raw/p4_4.jsonl,H4 #236 Elapsed intervals measured by native timers
+docs/RESULTS_RETURN.md,163,Clocks vary.,SUPPORTED,results/raw/p4_3.jsonl,H4 #237 Distinct gpu_clock_mhz readings
 docs/RESULTS_RETURN.md,163,No claim of thermal throttling.,UNVERIFIED,,"Unverified. Interpretation or scope qualification, not a measured result"
 docs/RESULTS_RETURN.md,164,Local client and server use file-backed ciphertext IPC and socket notifications under one account.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,
 docs/RESULTS_RETURN.md,164,Setup includes public evaluation material.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,
 docs/RESULTS_RETURN.md,164,This experiment provides no operating-system isolation.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,
 docs/RESULTS_RETURN.md,164,Standalone numerical probes use local keys inside a test harness.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,
 docs/RESULTS_RETURN.md,164,Only the integrated path enforces the process split.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,
-docs/RESULTS_RETURN.md,165,H1 uses T2.5 approximations and omits unpriced work.,SUPPORTED,eval/cost_model.py | results/raw/t2_5.jsonl | results/raw/t1_8.jsonl | results/raw/t1_9.jsonl | results/raw/p5_ln.jsonl | docs/SPEC.md,"Conditional model and omitted costs, no measured H1 run"
-docs/RESULTS_RETURN.md,165,The optional probe ran one in-range case with a balanced recurrence and a local refresh.,SUPPORTED,results/raw/p5_ln.jsonl | results/raw/p5_ranges.jsonl | fhe/ln_probe.cpp | model/ln_reference.py,"Index 203 output LayerNorm has zero outside tokens, balanced recurrence and local refresh"
+docs/RESULTS_RETURN.md,165,H1 uses T2.5 approximations and omits unpriced work.,SUPPORTED,eval/cost_model.py | results/raw/t2_5.jsonl | results/raw/t1_8.jsonl | results/raw/t1_9.jsonl | results/raw/p5_ln.jsonl | docs/SPEC.md,"H4 #244 Conditional model and omitted costs, no measured H1 run"
+docs/RESULTS_RETURN.md,165,The optional probe ran one in-range case with a balanced recurrence and a local refresh.,UNVERIFIED,,H4 #245 UNVERIFIED. The probe log gives the input and parameters but does not identify a build using the balanced recurrence and local refresh. Sources checked: results/raw/p5_ln.jsonl | results/raw/p5_ranges.jsonl | fhe/ln_probe.cpp | model/ln_reference.py
 docs/RESULTS_RETURN.md,165,I initially reused historical dnum four outside the approved range.,UNVERIFIED,,Unverified. Probe log confirms dnum 4 but does not document the approval history
-docs/RESULTS_RETURN.md,165,That exploratory record is preserved and excluded from probe results.,SUPPORTED,results/raw/p5_ln.jsonl | eval/cost_model.py,"Both records retained, model filters for dnum 3"
-docs/RESULTS_RETURN.md,165,The corrected probe uses three.,SUPPORTED,results/raw/p5_ln.jsonl | eval/cost_model.py,"Both records retained, model filters for dnum 3"
-docs/RESULTS_RETURN.md,165,Historical T1.9 and T1.8 inputs retain their recorded parameters.,SUPPORTED,results/raw/t1_9.jsonl | results/raw/t1_8.jsonl | eval/cost_model.py,Model reads historical rows directly
+docs/RESULTS_RETURN.md,165,That exploratory record is preserved and excluded from probe results.,SUPPORTED,results/raw/p5_ln.jsonl | eval/cost_model.py,"H4 #247 Both records retained, model filters for dnum 3"
+docs/RESULTS_RETURN.md,165,The corrected probe uses three.,SUPPORTED,results/raw/p5_ln.jsonl | eval/cost_model.py,H4 #248 H3 #248 Direct. The second probe records dnum 3 and the cost model selects it.
+docs/RESULTS_RETURN.md,165,Historical T1.9 and T1.8 inputs retain their recorded parameters.,SUPPORTED,results/raw/t1_9.jsonl | results/raw/t1_8.jsonl | eval/cost_model.py,H4 #249 Model reads historical rows directly
 docs/RESULTS_RETURN.md,166,"Reviewed additions since the pre-handoff commit for thresholds, dependencies and crypto.",UNVERIFIED,,Unverified. No complete historical change or dependency audit
 docs/RESULTS_RETURN.md,166,"No relaxed acceptance threshold, new project dependency or custom encryption, RNG, noise sampling or parameter selector identified.",UNVERIFIED,,Unverified. No complete historical change or dependency audit
 docs/RESULTS_RETURN.md,166,The vendor build fetched its existing test dependency.,UNVERIFIED,,Unverified. No complete historical change or dependency audit
-docs/RESULTS_RETURN.md,166,Model sampling uses NumPy.,SUPPORTED,model/pipeline.py,NumPy default_rng selects the validation sample
-docs/RESULTS_RETURN.md,166,Result tables derive from logs.,SUPPORTED,scripts/stop_report.py | Makefile,Measured tables use the raw row loader
-docs/RESULTS_RETURN.md,166,"Literature, task metadata and design assumptions have separate provenance.",SUPPORTED,docs/related_work.md | results/raw/p8.jsonl | docs/SPEC.md,"Separate literature, task and design records"
+docs/RESULTS_RETURN.md,166,Model sampling uses NumPy.,SUPPORTED,model/pipeline.py,H4 #253 NumPy default_rng selects the validation sample
+docs/RESULTS_RETURN.md,166,Result tables derive from logs.,SUPPORTED,scripts/stop_report.py | Makefile,H4 #254 Measured tables use the raw row loader
+docs/RESULTS_RETURN.md,166,"Literature, task metadata and design assumptions have separate provenance.",SUPPORTED,docs/related_work.md | results/raw/p8.jsonl | docs/SPEC.md,"H4 #255 Separate literature, task and design records"
 docs/RESULTS_RETURN.md,166,"No rental, push or license decision.",UNVERIFIED,,Unverified. Historical funding or release decision without a decision record
 docs/RESULTS_RETURN.md,171,Archive bf93a12 contained 96 files.,SUPPORTED,results/raw/p7_3.jsonl,
 docs/RESULTS_RETURN.md,171,Pattern matches by category follow.,SUPPORTED,results/raw/p7_3.jsonl,
@@ -262,22 +286,22 @@ docs/RESULTS_RETURN.md,173,"mount had 13 matches in docs/HANDOFF.md, results/raw
 docs/RESULTS_RETURN.md,174,user had 0 matches.,SUPPORTED,results/raw/p7_3.jsonl,
 docs/RESULTS_RETURN.md,175,names had 0 matches.,SUPPORTED,results/raw/p7_3.jsonl,
 docs/RESULTS_RETURN.md,176,credential had 0 matches.,SUPPORTED,results/raw/p7_3.jsonl,
-docs/RESULTS_RETURN.md,179,"The checks covered home and mount paths, Windows user paths, local account and author names, and common credential patterns.",SUPPORTED,results/raw/p7_3.jsonl,"Scan records five pattern categories, limited to the recorded archive"
+docs/RESULTS_RETURN.md,179,"The checks covered home and mount paths, Windows user paths, local account and author names, and common credential patterns.",SUPPORTED,results/raw/p7_3.jsonl,"H4 #264 Scan records five pattern categories, limited to the recorded archive"
 docs/RESULTS_RETURN.md,179,Findings only.,UNVERIFIED,,"Unverified. Interpretation or scope qualification, not a measured result"
-docs/RESULTS_RETURN.md,179,"This is a scoped scan, not a guarantee of absence.",SUPPORTED,results/raw/p7_3.jsonl,"Scan records five pattern categories, limited to the recorded archive"
+docs/RESULTS_RETURN.md,179,"This is a scoped scan, not a guarantee of absence.",SUPPORTED,results/raw/p7_3.jsonl,"H4 #266 Scan records five pattern categories, limited to the recorded archive"
 docs/RESULTS_RETURN.md,179,Review raw logs before publication.,UNVERIFIED,,"Unverified. Recommendation or pending decision, no completed result asserted"
 docs/RESULTS_RETURN.md,183,See [commands and diagnostics](BLOCKERS.md).,SUPPORTED,docs/verification.md | results/raw/p03_vendor.jsonl,
 docs/RESULTS_RETURN.md,183,The initial vendor command failed with `bash: line 1: cd: third_party/FIDESlib/build: No such file or directory`.,SUPPORTED,docs/verification.md | results/raw/p03_vendor.jsonl,
 docs/RESULTS_RETURN.md,183,"Offline configuration reported `Could not find a package configuration file provided by ""OpenFHE"" (requested version 1.6.1)`.",SUPPORTED,docs/verification.md | results/raw/p03_vendor.jsonl,
 docs/RESULTS_RETURN.md,183,"Supplying the installed prefix and rebuilding reproduced `NTTtests.cu:1702: Failure` on params64_16, logN 16, L 29, dnum four.",SUPPORTED,docs/verification.md | results/raw/p03_vendor.jsonl,
 docs/RESULTS_RETURN.md,183,The independent checks cover different rings.,SUPPORTED,docs/verification.md | results/raw/p03_vendor.jsonl,
-docs/RESULTS_RETURN.md,185,The earlier T3.2 log reported `failed_stage=correctness` with an empty error.,SUPPORTED,docs/BLOCKERS.md,Historical account corroborated by both local t3_2.jsonl records. The log itself is untracked
-docs/RESULTS_RETURN.md,185,The later scaled QK checks passed.,SUPPORTED,results/raw/qk4060.jsonl,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
-docs/RESULTS_RETURN.md,185,P4.1 hit `TypeError: 'list_iterator' object is not callable` during conversion.,SUPPORTED,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
-docs/RESULTS_RETURN.md,185,Explicit tensor construction worked.,SUPPORTED,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
-docs/RESULTS_RETURN.md,185,"P4.3 reported `*** stack smashing detected ***: terminated`, `R1 failure: IPC peer closed` and `RuntimeError: Pipeline stopped after 16 of 872 examples`.",SUPPORTED,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
-docs/RESULTS_RETURN.md,185,A rebuild hit `std_function.h:288:7: internal compiler error: Segmentation fault` and succeeded unchanged on retry.,SUPPORTED,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
-docs/RESULTS_RETURN.md,185,Validated prefix recovery with short sessions completed the split.,SUPPORTED,docs/BLOCKERS.md | results/raw/p4_3.jsonl | model/pipeline.py,Ordered split completed across multiple sessions
+docs/RESULTS_RETURN.md,185,The earlier T3.2 log reported `failed_stage=correctness` with an empty error.,SUPPORTED,docs/BLOCKERS.md,H4 #273 Historical account corroborated by both local t3_2.jsonl records. The log itself is untracked
+docs/RESULTS_RETURN.md,185,The later scaled QK checks passed.,SUPPORTED,results/raw/qk4060.jsonl,H4 #274 H3 #274 Direct. Both divisor-eight rows passed.
+docs/RESULTS_RETURN.md,185,P4.1 hit `TypeError: 'list_iterator' object is not callable` during conversion.,SUPPORTED,docs/BLOCKERS.md,"H4 #275 Contemporaneous incident account only, no independent console transcript"
+docs/RESULTS_RETURN.md,185,Explicit tensor construction worked.,SUPPORTED,docs/BLOCKERS.md,"H4 #276 Contemporaneous incident account only, no independent console transcript"
+docs/RESULTS_RETURN.md,185,"P4.3 reported `*** stack smashing detected ***: terminated`, `R1 failure: IPC peer closed` and `RuntimeError: Pipeline stopped after 16 of 872 examples`.",SUPPORTED,docs/BLOCKERS.md,"H4 #277 Contemporaneous incident account only, no independent console transcript"
+docs/RESULTS_RETURN.md,185,A rebuild hit `std_function.h:288:7: internal compiler error: Segmentation fault` and succeeded unchanged on retry.,SUPPORTED,docs/BLOCKERS.md,"H4 #278 Contemporaneous incident account only, no independent console transcript"
+docs/RESULTS_RETURN.md,185,Validated prefix recovery with short sessions completed the split.,SUPPORTED,docs/BLOCKERS.md | results/raw/p4_3.jsonl | model/pipeline.py,H4 #279 H3 #279 Direct. The incident log records the restart. The ordered split covers 872 indices with at most 12 per resumed session.
 docs/RESULTS_RETURN.md,185,The process abort remains a reliability issue.,UNVERIFIED,,"Unverified. Historical abort documented, recurrence risk not quantified"
 docs/RESULTS_RETURN.md,189,"Choose the contribution framing from [the three options](DELTA_OPTIONS.md) covering consumer GPU measurements, cut points or packing.",UNVERIFIED,,"Unverified. Recommendation or pending decision, no completed result asserted"
 docs/RESULTS_RETURN.md,190,Select a project license and publication venue.,UNVERIFIED,,instruction or proposed work
@@ -311,9 +335,9 @@ docs/RESULTS_RETURN_2.md,14,"Packing and one-limb downloads cut traffic from 346
 docs/RESULTS_RETURN_2.md,15,The single-thread local median was 0.980075 ms.,SUPPORTED,results/raw/p11_cpu.jsonl | scripts/scaling.py,
 docs/RESULTS_RETURN_2.md,15,No modeled case favored offloading.,SUPPORTED,results/raw/p11_cpu.jsonl | scripts/scaling.py,
 docs/RESULTS_RETURN_2.md,16,The isolated vendor INTT case failed on the unused ring after P11.,SUPPORTED,results/raw/p12.jsonl,
-docs/RESULTS_RETURN_2.md,16,Experiments stopped there.,SUPPORTED,docs/BLOCKERS.md | results/raw/p12.jsonl,"Recorded stop at P12, scoped to that report"
-docs/RESULTS_RETURN_2.md,20,Evidence names denote results/raw/*.jsonl unless otherwise indicated.,SUPPORTED,scripts/return2.py | results/raw/p12_tasks.jsonl,Raw log naming convention
-docs/RESULTS_RETURN_2.md,20,The P12 failure is the expected subject of the reproduction.,SUPPORTED,results/raw/p12.jsonl | results/raw/p12_tasks.jsonl | scripts/return2.py,Vendor reproduction records an expected nonzero exit
+docs/RESULTS_RETURN_2.md,16,Experiments stopped there.,SUPPORTED,docs/BLOCKERS.md | results/raw/p12.jsonl,H4 #313 H3 #313 Direct. BLOCKERS records the stop at the failed P12 rerun. This applies to that reporting period.
+docs/RESULTS_RETURN_2.md,20,Evidence names denote results/raw/*.jsonl unless otherwise indicated.,SUPPORTED,scripts/return2.py | results/raw/p12_tasks.jsonl,H4 #314 Raw log naming convention
+docs/RESULTS_RETURN_2.md,20,The P12 failure is the expected subject of the reproduction.,SUPPORTED,results/raw/p12.jsonl | results/raw/p12_tasks.jsonl | scripts/return2.py,H4 #315 Vendor reproduction records an expected nonzero exit
 docs/RESULTS_RETURN_2.md,24,"| P9.1 | DONE | a2095b7 | p9, p7_3, qk4060 |",UNVERIFIED,,historical table row: check revision and linked record
 docs/RESULTS_RETURN_2.md,25,| P10.1 | DONE | 3c47525 | p10_base |,UNVERIFIED,,historical table row: check revision and linked record
 docs/RESULTS_RETURN_2.md,26,"| P10.2 | DONE | 1961b02 | p10_compact, p10_minimum |",UNVERIFIED,,historical table row: check revision and linked record
@@ -341,14 +365,14 @@ docs/RESULTS_RETURN_2.md,50,"Only the parent constructs Client, generates keys a
 docs/RESULTS_RETURN_2.md,50,Wire::read_ct imports typed ciphertexts.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,
 docs/RESULTS_RETURN_2.md,50,"The child calls server with a directory, socket, count and transport mode.",SUPPORTED,fhe/r1.cpp | model/pipeline.py,
 docs/RESULTS_RETURN_2.md,50,"It imports context, public key and evaluation keys.",SUPPORTED,fhe/r1.cpp | model/pipeline.py,
-docs/RESULTS_RETURN_2.md,50,FIDESlib api/CryptoContext.cpp LoadContext accepts a PublicKey.,SUPPORTED,third_party/FIDESlib/api/CryptoContext.cpp,LoadContext signature accepts a public key
+docs/RESULTS_RETURN_2.md,50,FIDESlib api/CryptoContext.cpp LoadContext accepts a PublicKey.,SUPPORTED,third_party/FIDESlib/api/CryptoContext.cpp,H4 #343 H3 #343 Direct. CryptoContext.cpp line 211 accepts a PublicKey in LoadContext.
 docs/RESULTS_RETURN_2.md,50,Standalone benchmark paths in the same binary have their own local keys.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,
 docs/RESULTS_RETURN_2.md,52,"For input 203, strace -ff tracked open/openat and process creation through the server subtree.",SUPPORTED,results/raw/p9.jsonl | scripts/audit9.py,
 docs/RESULTS_RETURN_2.md,52,"Client PID 344, server PID 345, 28 traced server tasks, 36 public weight paths, 134 ciphertext reads.",SUPPORTED,results/raw/p9.jsonl | scripts/audit9.py,
 docs/RESULTS_RETURN_2.md,52,"Setup reads were context, context.dev, mult, public, rot.",SUPPORTED,results/raw/p9.jsonl | scripts/audit9.py,
 docs/RESULTS_RETURN_2.md,52,"No secret-key, checkpoint or client-private file open was observed.",SUPPORTED,results/raw/p9.jsonl | scripts/audit9.py,
 docs/RESULTS_RETURN_2.md,52,"The audit checks filenames, types in source and fork order.",SUPPORTED,results/raw/p9.jsonl | scripts/audit9.py,
-docs/RESULTS_RETURN_2.md,52,The shared OS account provides no host isolation.,SUPPORTED,fhe/r1.cpp | docs/SPEC.md,Local fork shares account privileges
+docs/RESULTS_RETURN_2.md,52,The shared OS account provides no host isolation.,SUPPORTED,fhe/r1.cpp | docs/SPEC.md,H4 #350 Local fork shares account privileges
 docs/RESULTS_RETURN_2.md,52,Trace files remain local.,UNVERIFIED,,Unverified. No historical file or host activity record establishes this negative claim
 docs/RESULTS_RETURN_2.md,52,"Reproduce with the CPU reference for index 203, then WSL `strace -ff -e trace=open,openat,clone,clone3,fork,vfork -o fhe/build/p4/audit9 ./fhe/build/r1_bench --pipeline-single 1` and the audit script with --trace in a fresh output workspace.",SUPPORTED,results/raw/p9.jsonl | scripts/audit9.py,
 docs/RESULTS_RETURN_2.md,56,Each row lists per-inference serialized bytes.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_both.jsonl | results/raw/p10_compact.jsonl | results/raw/p10_minimum.jsonl | results/raw/p10_packed.jsonl | scripts/return2.py,
@@ -406,17 +430,17 @@ docs/RESULTS_RETURN_2.md,107,| packed | 140658326 | 106622930 | 247281256 | 100 
 docs/RESULTS_RETURN_2.md,108,| both | 140658326 | 35283138 | 175941464 | 100 | 2.28167e-12 | 4107.65 |,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_both.jsonl | results/raw/p10_compact.jsonl | results/raw/p10_minimum.jsonl | results/raw/p10_packed.jsonl | results/raw/p11_profile.jsonl | scripts/return2.py,
 docs/RESULTS_RETURN_2.md,109,| profile | 140658326 | 205894676 | 346553002 | 100 | 2.74003e-12 | 7397.55 |,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_both.jsonl | results/raw/p10_compact.jsonl | results/raw/p10_minimum.jsonl | results/raw/p10_packed.jsonl | results/raw/p11_profile.jsonl | scripts/return2.py,
 docs/RESULTS_RETURN_2.md,111,Run `python model/pipeline.py --transport MODE` in a fresh results workspace with p4_2.jsonl and the same checkpoint.,UNVERIFIED,,instruction or proposed work
-docs/RESULTS_RETURN_2.md,111,The profile repeats base with extra timing.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p11_profile.jsonl | fhe/r1.cpp,Base layout with extra per-round timing fields
-docs/RESULTS_RETURN_2.md,111,Compact requests two limbs.,SUPPORTED,results/raw/p10_compact.jsonl | fhe/r1.cpp,Compact requests two output limbs
-docs/RESULTS_RETURN_2.md,111,Minimum requests one.,SUPPORTED,results/raw/p10_minimum.jsonl | fhe/r1.cpp,Minimum requests one output limb
-docs/RESULTS_RETURN_2.md,111,Packed rotates head one's scores by 32 slots and adds them to head zero using zero-padded lanes.,SUPPORTED,results/raw/p10_packed.jsonl | fhe/r1.cpp,Packed head rotation by ROWS and addition into padded lanes
-docs/RESULTS_RETURN_2.md,111,Both combines packing and minimum.,SUPPORTED,results/raw/p10_both.jsonl | fhe/r1.cpp,Both flags enabled with a one-limb target
+docs/RESULTS_RETURN_2.md,111,The profile repeats base with extra timing.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p11_profile.jsonl | fhe/r1.cpp,H4 #408 Base layout with extra per-round timing fields
+docs/RESULTS_RETURN_2.md,111,Compact requests two limbs.,SUPPORTED,results/raw/p10_compact.jsonl | fhe/r1.cpp,H4 #409 Compact requests two output limbs
+docs/RESULTS_RETURN_2.md,111,Minimum requests one.,SUPPORTED,results/raw/p10_minimum.jsonl | fhe/r1.cpp,H4 #410 Minimum requests one output limb
+docs/RESULTS_RETURN_2.md,111,Packed rotates head one's scores by 32 slots and adds them to head zero using zero-padded lanes.,SUPPORTED,results/raw/p10_packed.jsonl | fhe/r1.cpp,H4 #411 Packed head rotation by ROWS and addition into padded lanes
+docs/RESULTS_RETURN_2.md,111,Both combines packing and minimum.,SUPPORTED,results/raw/p10_both.jsonl | fhe/r1.cpp,H4 #412 Both flags enabled with a one-limb target
 docs/RESULTS_RETURN_2.md,111,No parameter or tolerance change.,UNVERIFIED,,"Unverified. Logged settings cover only part of the claim, no complete before-and-after configuration"
-docs/RESULTS_RETURN_2.md,111,"Encoder wall includes local IPC and excludes setup, embeddings and final head.",SUPPORTED,fhe/r1.cpp | model/pipeline.py,Encoder timer wraps exchanges after setup and outside embedding and classifier
-docs/RESULTS_RETURN_2.md,113,"OpenFHE `include/openfhe/pke/cryptocontext.h`, `CryptoContextImpl::Compress` reduces the modulus after reducing scale degree.",SUPPORTED,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h | fhe/r1.cpp | results/raw/p10_compact.jsonl,"Compress lines 2740-2757 describe scale reduction then limb dropping, not seeded serialization"
+docs/RESULTS_RETURN_2.md,111,"Encoder wall includes local IPC and excludes setup, embeddings and final head.",SUPPORTED,fhe/r1.cpp | model/pipeline.py,H4 #414 Encoder timer wraps exchanges after setup and outside embedding and classifier
+docs/RESULTS_RETURN_2.md,113,"OpenFHE `include/openfhe/pke/cryptocontext.h`, `CryptoContextImpl::Compress` reduces the modulus after reducing scale degree.",SUPPORTED,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h | fhe/r1.cpp | results/raw/p10_compact.jsonl,"H4 #415 Compress lines 2740-2757 describe scale reduction then limb dropping, not seeded serialization"
 docs/RESULTS_RETURN_2.md,113,It implements both the low-level download and the verified compressed option.,UNVERIFIED,,Unverified. Only for_download calls Compress in fhe/r1.cpp. A distinct second implementation is unclear
-docs/RESULTS_RETURN_2.md,113,See `fhe/r1.cpp` for_download and `third_party/FIDESlib/api/Serialize.cpp` Serial::SerializeToFile for materialization of the native object.,SUPPORTED,fhe/r1.cpp | third_party/FIDESlib/api/Serialize.cpp,Host materialization in the download and serialization paths
-docs/RESULTS_RETURN_2.md,113,Binary and JSON are listed in api/Serialize.hpp.,SUPPORTED,third_party/FIDESlib/api/Serialize.hpp,SerType enum lists BINARY and JSON
+docs/RESULTS_RETURN_2.md,113,See `fhe/r1.cpp` for_download and `third_party/FIDESlib/api/Serialize.cpp` Serial::SerializeToFile for materialization of the native object.,SUPPORTED,fhe/r1.cpp | third_party/FIDESlib/api/Serialize.cpp,H4 #417 Host materialization in the download and serialization paths
+docs/RESULTS_RETURN_2.md,113,Binary and JSON are listed in api/Serialize.hpp.,SUPPORTED,third_party/FIDESlib/api/Serialize.hpp,H4 #418 SerType enum lists BINARY and JSON
 docs/RESULTS_RETURN_2.md,113,Seeded ciphertext serialization is **UNVERIFIED**.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_2.md,113,No independent seeded result is claimed.,UNVERIFIED,,"Unverified. Interpretation or scope qualification, not a measured result"
 docs/RESULTS_RETURN_2.md,117,"Mean milliseconds on the original layout, including the file I/O inside the library serialization calls.",SUPPORTED,results/raw/p11_profile.jsonl | scripts/return2.py,
@@ -504,23 +528,23 @@ docs/RESULTS_RETURN_2.md,197,Hypothesis.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_2.md,197,Reducing probability uploads would now help more than further score compression.,UNVERIFIED,,Unverified. Hypothesis without an isolated comparison or attribution
 docs/RESULTS_RETURN_2.md,198,Hypothesis.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_2.md,198,The RSS drift may reflect a leak or allocator retention.,UNVERIFIED,,Unverified. Hypothesis without an isolated comparison or attribution
-docs/RESULTS_RETURN_2.md,198,Peak RSS cannot distinguish them.,SUPPORTED,fhe/r1.cpp | results/raw/p4_3_single_1797900809211028800.jsonl,Native getrusage high-water marks do not attribute retained memory
+docs/RESULTS_RETURN_2.md,198,Peak RSS cannot distinguish them.,SUPPORTED,fhe/r1.cpp | results/raw/p4_3_single_1797900809211028800.jsonl,H4 #506 Native getrusage high-water marks do not attribute retained memory
 docs/RESULTS_RETURN_2.md,199,Hypothesis.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_2.md,199,The earlier crash may involve a race.,UNVERIFIED,,Unverified. Hypothesis without an isolated comparison or attribution
 docs/RESULTS_RETURN_2.md,199,Small errors in completed runs do not rule out an intermittent race.,UNVERIFIED,,"Unverified. Interpretation or scope qualification, not a measured result"
-docs/RESULTS_RETURN_2.md,203,The original attention discrepancy involved scale and units.,SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"Projection divisor and bias scaling, client restores squared factor before normalization"
-docs/RESULTS_RETURN_2.md,203,"Dividing both Q and K projections, including biases, by 8 puts the dot product in units of 1/64 of raw QK.",SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"Projection divisor and bias scaling, client restores squared factor before normalization"
-docs/RESULTS_RETURN_2.md,203,The client restores this factor before applying the separate attention normalization by sqrt(head dimension).,SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"Projection divisor and bias scaling, client restores squared factor before normalization"
-docs/RESULTS_RETURN_2.md,203,Direct comparison in different units would be invalid.,SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"Projection divisor and bias scaling, client restores squared factor before normalization"
-docs/RESULTS_RETURN_2.md,203,The unscaled control nevertheless showed a score error of 15.642 while separately recovered Q and K agreed to 2.32214e-12.,SUPPORTED,results/raw/qk4060.jsonl,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
-docs/RESULTS_RETURN_2.md,203,The scaled run's score error was 3.9817e-12 (qk4060).,SUPPORTED,results/raw/qk4060.jsonl,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
-docs/RESULTS_RETURN_2.md,203,The logs support the scaling remedy but do not establish that a missing conversion alone caused the original failure.,SUPPORTED,results/raw/qk4060.jsonl,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
+docs/RESULTS_RETURN_2.md,203,The original attention discrepancy involved scale and units.,SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"H4 #510 Projection divisor and bias scaling, client restores squared factor before normalization"
+docs/RESULTS_RETURN_2.md,203,"Dividing both Q and K projections, including biases, by 8 puts the dot product in units of 1/64 of raw QK.",SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"H4 #511 Projection divisor and bias scaling, client restores squared factor before normalization"
+docs/RESULTS_RETURN_2.md,203,The client restores this factor before applying the separate attention normalization by sqrt(head dimension).,SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,H4 #512 H3 #512 Direct. The client multiplies by the divisor twice before dividing by the square root of the head dimension.
+docs/RESULTS_RETURN_2.md,203,Direct comparison in different units would be invalid.,SUPPORTED,fhe/r1.cpp | results/raw/qk4060.jsonl,"H4 #513 Projection divisor and bias scaling, client restores squared factor before normalization"
+docs/RESULTS_RETURN_2.md,203,The unscaled control nevertheless showed a score error of 15.642 while separately recovered Q and K agreed to 2.32214e-12.,SUPPORTED,results/raw/qk4060.jsonl,"H4 #514 Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
+docs/RESULTS_RETURN_2.md,203,The scaled run's score error was 3.9817e-12 (qk4060).,SUPPORTED,results/raw/qk4060.jsonl,H4 #515 H3 #515 Direct. Row 4 records 3.9817e-12. The other scaled run has a different error.
+docs/RESULTS_RETURN_2.md,203,The logs support the scaling remedy but do not establish that a missing conversion alone caused the original failure.,SUPPORTED,results/raw/qk4060.jsonl,"H4 #516 Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
 docs/RESULTS_RETURN_2.md,205,All new inference variants use the existing HEStd_128_classic context and the same fixed sample.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_both.jsonl | results/raw/p10_compact.jsonl | results/raw/p10_minimum.jsonl | results/raw/p10_packed.jsonl | scripts/return2.py,
 docs/RESULTS_RETURN_2.md,205,The NumPy packing check covers all signed offsets.,SUPPORTED,tests/test_heads.py,
 docs/RESULTS_RETURN_2.md,205,G1 uses the original 0.01 logit and 99% agreement thresholds.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_both.jsonl | results/raw/p10_compact.jsonl | results/raw/p10_minimum.jsonl | results/raw/p10_packed.jsonl | scripts/return2.py,
 docs/RESULTS_RETURN_2.md,205,The new variants were not validated over the full split.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_both.jsonl | results/raw/p10_compact.jsonl | results/raw/p10_minimum.jsonl | results/raw/p10_packed.jsonl | scripts/return2.py,
 docs/RESULTS_RETURN_2.md,205,"No new dependency, secret material, custom crypto, or rental was added.",UNVERIFIED,,Unverified. No complete historical change or dependency audit
-docs/RESULTS_RETURN_2.md,209,The earlier native abort reported `*** stack smashing detected ***: terminated` and `R1 failure: IPC peer closed`.,SUPPORTED,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
+docs/RESULTS_RETURN_2.md,209,The earlier native abort reported `*** stack smashing detected ***: terminated` and `R1 failure: IPC peer closed`.,SUPPORTED,docs/BLOCKERS.md,"H4 #522 Contemporaneous incident account only, no independent console transcript"
 docs/RESULTS_RETURN_2.md,209,One server OpenMP worker and a synchronization after serialization avoided the abort for the full run.,UNVERIFIED,,"Unverified. Single-worker run completed with synchronization, but no controlled test isolates what prevented recurrence"
 docs/RESULTS_RETURN_2.md,209,The original binary passed a short replay.,UNVERIFIED,,Unverified. No short replay log tied to the original binary
 docs/RESULTS_RETURN_2.md,209,Cause unresolved.,UNVERIFIED,,explicit uncertainty
@@ -532,9 +556,9 @@ docs/RESULTS_RETURN_2.md,211,The cause remains unexplained.,UNVERIFIED,,explicit
 docs/RESULTS_RETURN_2.md,211,Experiments stopped immediately.,UNVERIFIED,,"Unverified. Stop recorded after P12, exact timing not established"
 docs/RESULTS_RETURN_2.md,211,See [blockers](BLOCKERS.md).,SUPPORTED,results/raw/p12.jsonl | docs/verification.md,
 docs/RESULTS_RETURN_2.md,215,"Select contribution framing, license and venue.",UNVERIFIED,,instruction or proposed work
-docs/RESULTS_RETURN_2.md,215,See [options](DELTA_OPTIONS.md).,SUPPORTED,docs/DELTA_OPTIONS.md,Document link checked
+docs/RESULTS_RETURN_2.md,215,See [options](DELTA_OPTIONS.md).,SUPPORTED,docs/DELTA_OPTIONS.md,H4 #534 Document link checked
 docs/RESULTS_RETURN_2.md,216,Decide whether to promote packed one-limb transport after full-dev validation.,UNVERIFIED,,"Unverified. Recommendation or pending decision, no completed result asserted"
-docs/RESULTS_RETURN_2.md,216,The baseline remains available.,SUPPORTED,model/pipeline.py | fhe/r1.cpp,Base mode remains selectable
+docs/RESULTS_RETURN_2.md,216,The baseline remains available.,SUPPORTED,model/pipeline.py | fhe/r1.cpp,H4 #536 Base mode remains selectable
 docs/RESULTS_RETURN_2.md,217,Rental remains excluded.,UNVERIFIED,,Unverified. Historical funding or release decision without a decision record
 docs/RESULTS_RETURN_2.md,217,Review exported local paths before publication.,UNVERIFIED,,"Unverified. Recommendation or pending decision, no completed result asserted"
 docs/RESULTS_RETURN_2.md,221,"Seeded transport availability, equivalence to an independent historical T2.1 checkpoint, crash and NTT causes, a memory leak, fresh-host isolation, network performance and generalization to larger models.",UNVERIFIED,,"Unverified. Open question or missing measurement, no conclusion established"
@@ -560,11 +584,11 @@ docs/RESULTS_RETURN_3.md,14,Fixed-sample median latency exceeded P10 both.,SUPPO
 docs/RESULTS_RETURN_3.md,15,The wrapper and direct OpenFHE binary produced identical sizes.,SUPPORTED,results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl,
 docs/RESULTS_RETURN_3.md,15,Direct calls were slower in these runs.,SUPPORTED,results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl,
 docs/RESULTS_RETURN_3.md,16,The client could identify the down projection with bias.,SUPPORTED,results/raw/p16.jsonl | scripts/ffn_fit.py,
-docs/RESULTS_RETURN_3.md,16,Up weights were identifiable only in the known-bias control.,SUPPORTED,results/raw/p16.jsonl | scripts/ffn_fit.py,Sampled up designs only. Rank 128 of 128 with known bias versus 128 of 129 with fitted intercept
-docs/RESULTS_RETURN_3.md,17,G3 costs are measured below.,SUPPORTED,results/raw/p15_foldfull.jsonl | scripts/return3.py,"Per-round timings, bytes and memory in the full log"
-docs/RESULTS_RETURN_3.md,17,G4 link delays are modeled separately.,SUPPORTED,scripts/return3.py | eval/cost_model.py,Link delays are calculations
-docs/RESULTS_RETURN_3.md,17,G5 tables regenerate via make reproduce.,SUPPORTED,Makefile | results/raw/p23.jsonl,Archived v0.1 table reproduction with templates
-docs/RESULTS_RETURN_3.md,21,Evidence names refer to results/raw/*.jsonl.,SUPPORTED,scripts/return3.py | results/raw/p17_tasks.jsonl,Raw log naming convention
+docs/RESULTS_RETURN_3.md,16,Up weights were identifiable only in the known-bias control.,SUPPORTED,results/raw/p16.jsonl | scripts/ffn_fit.py,H4 #562 Sampled up designs only. Rank 128 of 128 with known bias versus 128 of 129 with fitted intercept
+docs/RESULTS_RETURN_3.md,17,G3 costs are measured below.,SUPPORTED,results/raw/p15_foldfull.jsonl | scripts/return3.py,"H4 #563 Per-round timings, bytes and memory in the full log"
+docs/RESULTS_RETURN_3.md,17,G4 link delays are modeled separately.,SUPPORTED,scripts/return3.py | eval/cost_model.py,H4 #564 Link delays are calculations
+docs/RESULTS_RETURN_3.md,17,G5 tables regenerate via make reproduce.,SUPPORTED,Makefile | results/raw/p23.jsonl,H4 #565 Archived v0.1 table reproduction with templates
+docs/RESULTS_RETURN_3.md,21,Evidence names refer to results/raw/*.jsonl.,SUPPORTED,scripts/return3.py | results/raw/p17_tasks.jsonl,H4 #566 Raw log naming convention
 docs/RESULTS_RETURN_3.md,21,P17 identifies this report to avoid a self-referential commit hash.,UNVERIFIED,,Unverified. Task ledger says this report but does not record the reason for the placeholder
 docs/RESULTS_RETURN_3.md,25,| P13 | DONE | c9e45d6 | p13_fold |,UNVERIFIED,,historical table row: check revision and linked record
 docs/RESULTS_RETURN_3.md,26,| P14 | DONE | f631881 | p14_direct |,UNVERIFIED,,historical table row: check revision and linked record
@@ -621,7 +645,7 @@ docs/RESULTS_RETURN_3.md,60,Rotations and additions add no levels.,SUPPORTED,fhe
 docs/RESULTS_RETURN_3.md,60,R2 still uses retained V on its original branch.,SUPPORTED,fhe/r1.cpp,
 docs/RESULTS_RETURN_3.md,60,R3 and R4 each use one level.,SUPPORTED,fhe/r1.cpp,
 docs/RESULTS_RETURN_3.md,60,One-limb compression applies only to returned objects.,SUPPORTED,fhe/r1.cpp,
-docs/RESULTS_RETURN_3.md,60,No new rotation keys were required.,SUPPORTED,results/raw/p11_profile.jsonl | results/raw/p13_fold.jsonl | fhe/r1.cpp,Shared rotation key generation and equal setup_rot sizes
+docs/RESULTS_RETURN_3.md,60,No new rotation keys were required.,SUPPORTED,results/raw/p11_profile.jsonl | results/raw/p13_fold.jsonl | fhe/r1.cpp,H4 #623 H3 #623 Direct. The folding shifts already appear in the generated key set. Both logs record identical rotation-key sizes.
 docs/RESULTS_RETURN_3.md,62,All raw score lanes in both layers were checked against PyTorch on the fixed sample.,SUPPORTED,results/raw/p15_foldfull.jsonl | scripts/return3.py | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl,
 docs/RESULTS_RETURN_3.md,62,Maximum absolute errors were 5.74367220451677e-11 for fold and 5.4324766907143385e-11 for direct.,SUPPORTED,results/raw/p15_foldfull.jsonl | scripts/return3.py | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl,
 docs/RESULTS_RETURN_3.md,62,Full-split maximum layer-output error was 6.382117057057712e-12.,SUPPORTED,results/raw/p15_foldfull.jsonl | scripts/return3.py | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl,
@@ -645,13 +669,13 @@ docs/RESULTS_RETURN_3.md,82,| p15_foldfull | 1.1 | 1 | 4 | 1049689 | 1 | 1 | 263
 docs/RESULTS_RETURN_3.md,83,| p15_foldfull | 1.2 | 63 | 4 | 66130407 | 1 | 1 | 263307 | 135.01462 | 4.5454895 |,SUPPORTED,results/raw/p15_foldfull.jsonl | scripts/return3.py,
 docs/RESULTS_RETURN_3.md,84,| p15_foldfull | 1.3 | 1 | 4 | 1049689 | 2 | 1 | 526614 | 64.358667 | 12.081397 |,SUPPORTED,results/raw/p15_foldfull.jsonl | scripts/return3.py,
 docs/RESULTS_RETURN_3.md,85,| p15_foldfull | 1.4 | 2 | 4 | 2099378 | 1 | 1 | 263307 | 68.732141 | 5.7673003 |,SUPPORTED,results/raw/p15_foldfull.jsonl | scripts/return3.py,
-docs/RESULTS_RETURN_3.md,89,"FIDESlib api/Serialize.cpp SerializeToFile and DeserializeFromFile use OpenFHE lbcrypto::Serial and SerType::BINARY, with cereal registration.",SUPPORTED,third_party/FIDESlib/api/Serialize.cpp,Binary cereal serialization includes the embedded context
-docs/RESULTS_RETURN_3.md,89,The direct client called those OpenFHE functions on the native ciphertext while the server used FIDESlib.,SUPPORTED,results/raw/p14_direct.jsonl | fhe/r1.cpp,Direct client and wrapper server exchanged ciphertexts in both directions
-docs/RESULTS_RETURN_3.md,89,This checks interoperability both ways.,SUPPORTED,results/raw/p14_direct.jsonl | fhe/r1.cpp,Direct client and wrapper server exchanged ciphertexts in both directions
-docs/RESULTS_RETURN_3.md,89,Files include object and context metadata.,SUPPORTED,third_party/FIDESlib/api/Serialize.cpp,Binary cereal serialization includes the embedded context
-docs/RESULTS_RETURN_3.md,89,Overhead is observed bytes per object less two polynomials times ring dimension times limb count times eight bytes.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_minimum.jsonl | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py | fhe/r1.cpp,"Per-object file bytes minus polynomial payload, grouped by limb count"
-docs/RESULTS_RETURN_3.md,89,It varies by serialized state.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_minimum.jsonl | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py | fhe/r1.cpp,"Per-object file bytes minus polynomial payload, grouped by limb count"
-docs/RESULTS_RETURN_3.md,89,"These are observed sizes in the sampled layouts, excluding file system allocation and socket notifications.",SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_minimum.jsonl | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py | fhe/r1.cpp,"Per-object file bytes minus polynomial payload, grouped by limb count"
+docs/RESULTS_RETURN_3.md,89,"FIDESlib api/Serialize.cpp SerializeToFile and DeserializeFromFile use OpenFHE lbcrypto::Serial and SerType::BINARY, with cereal registration.",SUPPORTED,third_party/FIDESlib/api/Serialize.cpp,H4 #647 Binary cereal serialization includes the embedded context
+docs/RESULTS_RETURN_3.md,89,The direct client called those OpenFHE functions on the native ciphertext while the server used FIDESlib.,UNVERIFIED,,H4 #648 UNVERIFIED. The direct mode label does not establish which serialization calls the client and server binaries executed. Sources checked: results/raw/p14_direct.jsonl | fhe/r1.cpp
+docs/RESULTS_RETURN_3.md,89,This checks interoperability both ways.,UNVERIFIED,,H4 #649 UNVERIFIED. Bidirectional interoperability requires confirming that the two endpoints actually used different serializers in that run. Sources checked: results/raw/p14_direct.jsonl | fhe/r1.cpp
+docs/RESULTS_RETURN_3.md,89,Files include object and context metadata.,SUPPORTED,third_party/FIDESlib/api/Serialize.cpp,H4 #650 Binary cereal serialization includes the embedded context
+docs/RESULTS_RETURN_3.md,89,Overhead is observed bytes per object less two polynomials times ring dimension times limb count times eight bytes.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_minimum.jsonl | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py | fhe/r1.cpp,"H4 #651 Per-object file bytes minus polynomial payload, grouped by limb count"
+docs/RESULTS_RETURN_3.md,89,It varies by serialized state.,SUPPORTED,results/raw/p10_base.jsonl | results/raw/p10_minimum.jsonl | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py | fhe/r1.cpp,"H4 #652 Per-object file bytes minus polynomial payload, grouped by limb count"
+docs/RESULTS_RETURN_3.md,89,"These are observed sizes in the sampled layouts, excluding file system allocation and socket notifications.",UNVERIFIED,,"H4 #653 UNVERIFIED. The byte counters are recorded, but their historical implementation is needed to establish that they exclude allocation and socket overhead. Sources checked: results/raw/p10_base.jsonl | results/raw/p10_minimum.jsonl | results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py | fhe/r1.cpp"
 docs/RESULTS_RETURN_3.md,93,| down | 1 | 262144 | 1163 | 263307 |,SUPPORTED,results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py,
 docs/RESULTS_RETURN_3.md,94,| down | 2 | 524288 | 1301 | 525589 |,SUPPORTED,results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py,
 docs/RESULTS_RETURN_3.md,95,| down | 3 | 786432 | 1439 | 787871 |,SUPPORTED,results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | scripts/return3.py,
@@ -760,22 +784,22 @@ docs/RESULTS_RETURN_3.md,205,Hypothesis.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_3.md,205,The extra rotations and masks offset some local serialization savings.,UNVERIFIED,,Unverified. Unsupported causal attribution. Combined changes were measured without isolating individual effects
 docs/RESULTS_RETURN_3.md,206,Hypothesis.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_3.md,206,Allocation retention or a leak may contribute to rising RSS.,UNVERIFIED,,Unverified. Hypothesis without an isolated comparison or attribution
-docs/RESULTS_RETURN_3.md,206,Device-wide usage includes other workloads.,SUPPORTED,fhe/r1.cpp,cudaMemGetInfo samples total device usage without process attribution
+docs/RESULTS_RETURN_3.md,206,Device-wide usage includes other workloads.,SUPPORTED,fhe/r1.cpp,H4 #762 cudaMemGetInfo samples total device usage without process attribution
 docs/RESULTS_RETURN_3.md,207,Hypothesis.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_3.md,207,File caching and scheduling may explain some timing differences between binary paths.,UNVERIFIED,,Unverified. Hypothesis without an isolated comparison or attribution
 docs/RESULTS_RETURN_3.md,211,Separate runs were not randomized or concurrent.,UNVERIFIED,,Unverified. No synchronized workload timeline to establish overlap or isolation
-docs/RESULTS_RETURN_3.md,211,P13 and P14 include local client activation capture in encoder wall time.,SUPPORTED,results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | fhe/r1.cpp,Capture enabled inside timed encoder for fold and direct
-docs/RESULTS_RETURN_3.md,211,P15 disables capture.,SUPPORTED,results/raw/p15_foldfull.jsonl | fhe/r1.cpp | model/pipeline.py,Foldfull disables capture and uses one process pair in single-worker mode
-docs/RESULTS_RETURN_3.md,211,The full run uses a single process pair and the earlier stability precautions.,SUPPORTED,results/raw/p15_foldfull.jsonl | fhe/r1.cpp | model/pipeline.py,Foldfull disables capture and uses one process pair in single-worker mode
+docs/RESULTS_RETURN_3.md,211,P13 and P14 include local client activation capture in encoder wall time.,UNVERIFIED,,H4 #766 UNVERIFIED. The P13 and P14 mode labels do not show whether capture ran inside the timed region of the measured binaries. Sources checked: results/raw/p13_fold.jsonl | results/raw/p14_direct.jsonl | fhe/r1.cpp
+docs/RESULTS_RETURN_3.md,211,P15 disables capture.,UNVERIFIED,,H4 #767 UNVERIFIED. The P15 log identifies foldfull but does not record whether activation capture was disabled. Sources checked: results/raw/p15_foldfull.jsonl | fhe/r1.cpp | model/pipeline.py
+docs/RESULTS_RETURN_3.md,211,The full run uses a single process pair and the earlier stability precautions.,UNVERIFIED,,H4 #768 UNVERIFIED. The process IDs confirm one pair. The run does not record the worker and synchronization settings of that build. Sources checked: results/raw/p15_foldfull.jsonl | fhe/r1.cpp | model/pipeline.py
 docs/RESULTS_RETURN_3.md,211,"Model, length, checkpoint, thresholds and HEStd_128_classic context are unchanged.",UNVERIFIED,,"Unverified. Logged settings cover only part of the claim, no complete before-and-after configuration"
-docs/RESULTS_RETURN_3.md,211,Client tensors stay under ignored build storage.,SUPPORTED,scripts/ffn_fit.py | .gitignore | fhe/r1.cpp,Capture path under ignored build storage
-docs/RESULTS_RETURN_3.md,211,P16 raw summaries regenerate tables without releasing tensors.,SUPPORTED,results/raw/p16.jsonl | scripts/return3.py,Tables read the summary records
+docs/RESULTS_RETURN_3.md,211,Client tensors stay under ignored build storage.,SUPPORTED,scripts/ffn_fit.py | .gitignore | fhe/r1.cpp,H4 #770 Capture path under ignored build storage
+docs/RESULTS_RETURN_3.md,211,P16 raw summaries regenerate tables without releasing tensors.,SUPPORTED,results/raw/p16.jsonl | scripts/return3.py,H4 #771 Tables read the summary records
 docs/RESULTS_RETURN_3.md,211,"No new dependency, custom encryption or rental.",UNVERIFIED,,Unverified. No complete historical change or dependency audit
 docs/RESULTS_RETURN_3.md,215,No new correctness failure in P13-P17.,UNVERIFIED,,Unverified. Completed logs pass but cannot exclude failures in unlogged attempts
-docs/RESULTS_RETURN_3.md,215,"The separate unused-ring vendor case still has `NTTtests.cu:1702: Failure` at `ASSERT_EQ(res_cpu, res_gpu)`.",SUPPORTED,results/raw/p03_vendor.jsonl | results/raw/p12.jsonl | docs/BLOCKERS.md,Vendor test and assertion recorded separately from inference
+docs/RESULTS_RETURN_3.md,215,"The separate unused-ring vendor case still has `NTTtests.cu:1702: Failure` at `ASSERT_EQ(res_cpu, res_gpu)`.",SUPPORTED,results/raw/p03_vendor.jsonl | results/raw/p12.jsonl | docs/BLOCKERS.md,H4 #774 H3 #774 Direct. Both logs record the same failed test and line. BLOCKERS identifies the equality assertion and different ring.
 docs/RESULTS_RETURN_3.md,215,The historical `*** stack smashing detected ***: terminated` and `R1 failure: IPC peer closed` remain unexplained.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_3.md,215,One OpenMP server worker and a synchronization after serialization avoided the abort.,UNVERIFIED,,"Unverified. Single-worker run completed with synchronization, but no controlled test isolates what prevented recurrence"
-docs/RESULTS_RETURN_3.md,215,See [blockers](BLOCKERS.md).,SUPPORTED,docs/BLOCKERS.md,Document link checked
+docs/RESULTS_RETURN_3.md,215,See [blockers](BLOCKERS.md).,SUPPORTED,docs/BLOCKERS.md,H4 #777 H3 #777 Direct. The linked file exists and documents the cited incidents. This is a navigation check.
 docs/RESULTS_RETURN_3.md,219,Choose whether to prioritize measured local latency or traffic when selecting a default.,UNVERIFIED,,"Unverified. Recommendation or pending decision, no completed result asserted"
 docs/RESULTS_RETURN_3.md,220,"Select the contribution framing, venue and license.",UNVERIFIED,,instruction or proposed work
 docs/RESULTS_RETURN_3.md,220,Rental remains excluded.,UNVERIFIED,,Unverified. Historical funding or release decision without a decision record
@@ -849,11 +873,11 @@ docs/RESULTS_RETURN_4.md,67,Patched usage settles after an early slab allocation
 docs/RESULTS_RETURN_4.md,67,Between requests the ciphertext registry was empty and the original plaintext registry ranged from 2837 to 2837.,SUPPORTED,results/raw/p18_mem200.jsonl | results/raw/p18_mem872.jsonl | scripts/return4.py,
 docs/RESULTS_RETURN_4.md,67,The original pool gained 36288 bytes per request.,SUPPORTED,results/raw/p18_mem200.jsonl | results/raw/p18_mem872.jsonl | scripts/return4.py,
 docs/RESULTS_RETURN_4.md,67,No evidence of growing live ciphertext counts.,SUPPORTED,results/raw/p18_mem200.jsonl | results/raw/p18_mem872.jsonl | scripts/return4.py,
-docs/RESULTS_RETURN_4.md,69,In FIDESlib src/CKKS/LimbPartitionMGPU.cu the non-graph path allocated a temporary digits array without releasing it.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CKKS/LimbPartitionMGPU.cu,Non-graph asynchronous free replaces a commented release
-docs/RESULTS_RETURN_4.md,69,The patch frees it on its stream after use and preserves graph-owned arrays.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CKKS/LimbPartitionMGPU.cu,Non-graph asynchronous free replaces a commented release
-docs/RESULTS_RETURN_4.md,69,In src/CudaUtils.cu stream initialization created two events into one handle.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,Duplicate event creation and patched slab selection
-docs/RESULTS_RETURN_4.md,69,The historical P18 patch retains one creation and lowers the default cached slab size from 1024 to 256 MiB for eligible sizes.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,Duplicate event creation and patched slab selection
-docs/RESULTS_RETURN_4.md,69,The changes were tested together.,SUPPORTED,fhe/p18_build.py | model/pipeline.py | results/raw/p18_mem872.jsonl,"Combined patch build, individual effects unmeasured"
+docs/RESULTS_RETURN_4.md,69,In FIDESlib src/CKKS/LimbPartitionMGPU.cu the non-graph path allocated a temporary digits array without releasing it.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CKKS/LimbPartitionMGPU.cu,H4 #851 Non-graph asynchronous free replaces a commented release
+docs/RESULTS_RETURN_4.md,69,The patch frees it on its stream after use and preserves graph-owned arrays.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CKKS/LimbPartitionMGPU.cu,H4 #852 H3 #852 Direct. The patch uses cudaFreeAsync on the allocation stream only outside graph capture.
+docs/RESULTS_RETURN_4.md,69,In src/CudaUtils.cu stream initialization created two events into one handle.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,H4 #853 Duplicate event creation and patched slab selection
+docs/RESULTS_RETURN_4.md,69,The historical P18 patch retains one creation and lowers the default cached slab size from 1024 to 256 MiB for eligible sizes.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,H4 #854 Duplicate event creation and patched slab selection
+docs/RESULTS_RETURN_4.md,69,The changes were tested together.,UNVERIFIED,,"H4 #855 UNVERIFIED. The build recipe combines the changes, but the run has no identifier linking it to that binary. Already unverified in H3. Sources checked: fhe/p18_build.py | model/pipeline.py | results/raw/p18_mem872.jsonl"
 docs/RESULTS_RETURN_4.md,69,Individual causal shares are unknown.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_4.md,69,The original install is untouched.,UNVERIFIED,,Unverified. No historical file or host activity record establishes this negative claim
 docs/RESULTS_RETURN_4.md,71,Full run per-session peaks from the 2 ms sampler were 3743.5 and 6238.14453125 MiB.,SUPPORTED,results/raw/p18_mem200.jsonl | results/raw/p18_mem872.jsonl | scripts/return4.py,
@@ -883,11 +907,11 @@ docs/RESULTS_RETURN_4.md,88,"One parallel mask level precedes the V product and 
 docs/RESULTS_RETURN_4.md,88,No additional round or parameter change.,SUPPORTED,fhe/r1.cpp | results/raw/p19_upload.jsonl,
 docs/RESULTS_RETURN_4.md,88,R1 still folds both heads.,SUPPORTED,fhe/r1.cpp | results/raw/p19_upload.jsonl,
 docs/RESULTS_RETURN_4.md,88,The client still uses public-key encryption.,SUPPORTED,fhe/r1.cpp | results/raw/p19_upload.jsonl,
-docs/RESULTS_RETURN_4.md,90,OpenFHE include/openfhe/pke/cryptocontext.h lines 1419 and 1445 and FIDESlib api/CryptoContext.cpp lines 644 and 664 provide Encrypt overloads with PrivateKey.,SUPPORTED,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h | third_party/FIDESlib/api/CryptoContext.cpp,Private-key overloads verified at OpenFHE lines 1419 and 1445 and FIDESlib lines 644 and 664
+docs/RESULTS_RETURN_4.md,90,OpenFHE include/openfhe/pke/cryptocontext.h lines 1419 and 1445 and FIDESlib api/CryptoContext.cpp lines 644 and 664 provide Encrypt overloads with PrivateKey.,SUPPORTED,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h | third_party/FIDESlib/api/CryptoContext.cpp,H4 #885 H3 #885 Direct. All four cited header and implementation lines declare the stated overloads.
 docs/RESULTS_RETURN_4.md,90,Availability was checked in source only.,UNVERIFIED,,Unverified. No record of the scope of the historical source inspection
 docs/RESULTS_RETURN_4.md,90,Seeded serialization is UNVERIFIED.,UNVERIFIED,,explicit uncertainty
-docs/RESULTS_RETURN_4.md,90,FIDESlib api/Serialize.hpp lists binary and JSON.,SUPPORTED,third_party/FIDESlib/api/Serialize.hpp,SerType enum lists BINARY and JSON
-docs/RESULTS_RETURN_4.md,90,OpenFHE Compress reduces limbs and is distinct from seeded representation.,SUPPORTED,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h | fhe/r1.cpp | results/raw/p10_compact.jsonl,"Compress lines 2740-2757 describe scale reduction then limb dropping, not seeded serialization"
+docs/RESULTS_RETURN_4.md,90,FIDESlib api/Serialize.hpp lists binary and JSON.,SUPPORTED,third_party/FIDESlib/api/Serialize.hpp,H4 #888 SerType enum lists BINARY and JSON
+docs/RESULTS_RETURN_4.md,90,OpenFHE Compress reduces limbs and is distinct from seeded representation.,SUPPORTED,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h | fhe/r1.cpp | results/raw/p10_compact.jsonl,"H4 #889 Compress lines 2740-2757 describe scale reduction then limb dropping, not seeded serialization"
 docs/RESULTS_RETURN_4.md,96,| p10_base | 140658326 | 205894676 | 346553002 | 3358.86445 | 2227.31667 | 6737.80717 | 4255.5 | 2.24523178e-12 | 100 |,SUPPORTED,results/raw/p10_base.jsonl | scripts/return4.py,
 docs/RESULTS_RETURN_4.md,97,| p10_both | 140658326 | 35283138 | 175941464 | 1622.24758 | 1445.59838 | 4107.64836 | 4255.5 | 2.28167485e-12 | 100 |,SUPPORTED,results/raw/p10_both.jsonl | scripts/return4.py,
 docs/RESULTS_RETURN_4.md,98,| p13_fold | 140658326 | 2633070 | 143291396 | 1425.31987 | 1618.03981 | 4141.46092 | 4255.5 | 2.49045229e-12 | 100 |,SUPPORTED,results/raw/p13_fold.jsonl | scripts/return4.py,
@@ -919,10 +943,10 @@ docs/RESULTS_RETURN_4.md,117,| DecompAndModUpConv | 3678 | 17.784541 | 4.8404732
 docs/RESULTS_RETURN_4.md,118,| ModDown2 | 3752 | 15.90062 | 4.32772071 | Key-switch modulus reduction |,SUPPORTED,results/raw/p21.jsonl | scripts/return4.py,
 docs/RESULTS_RETURN_4.md,120,The initial nsys conversion reported “Wrong event order”.,UNVERIFIED,,Unverified. Missing Nsight diagnostics. CUPTI summaries alone cannot establish the export failure
 docs/RESULTS_RETURN_4.md,120,A retry with CPU context switching disabled generated a report but cuda_gpu_kern_sum reported no kernel data.,UNVERIFIED,,Unverified. Missing Nsight diagnostics. CUPTI summaries alone cannot establish the export failure
-docs/RESULTS_RETURN_4.md,120,"The CUDA toolkit CUPTI concurrent kernel activity fallback captured names, counts and durations.",SUPPORTED,fhe/r1.cpp | results/raw/p21.jsonl,"Concurrent kernel callback records names and duration, summary includes calls"
+docs/RESULTS_RETURN_4.md,120,"The CUDA toolkit CUPTI concurrent kernel activity fallback captured names, counts and durations.",UNVERIFIED,,"H4 #921 UNVERIFIED. The kernel summary has names, counts and durations but no profiler or build identifier tying it to the CUPTI callback. Sources checked: fhe/r1.cpp | results/raw/p21.jsonl"
 docs/RESULTS_RETURN_4.md,120,No DRAM bandwidth counters or transfer throughput were measured.,UNVERIFIED,,"Unverified. Timing summary lacks bandwidth fields, original profiler configuration unavailable"
 docs/RESULTS_RETURN_4.md,120,Build with TRACE_LAYER=ON against the patched prefix and set CIPHERLM_PROFILE=1 for one native upload input.,UNVERIFIED,,instruction or proposed work
-docs/RESULTS_RETURN_4.md,120,The aggregation groups the fresh kernels21.tsv by mangled symbol and sums nanoseconds.,SUPPORTED,results/raw/p21.jsonl | fhe/r1.cpp,"Recomputed local kernels21.tsv by symbol. All 16 call counts and summed durations matched, trace freshness not independently attested"
+docs/RESULTS_RETURN_4.md,120,The aggregation groups the fresh kernels21.tsv by mangled symbol and sums nanoseconds.,SUPPORTED,results/raw/p21.jsonl | fhe/r1.cpp,"H4 #924 Recomputed local kernels21.tsv by symbol. All 16 call counts and summed durations matched, trace freshness not independently attested"
 docs/RESULTS_RETURN_4.md,120,Use a fresh trace output directory because callbacks append.,UNVERIFIED,,instruction or proposed work
 docs/RESULTS_RETURN_4.md,124,"[EncFormer](https://arxiv.org/pdf/2604.09975), [SoK](https://opencryptology.org/2026/491.pdf) and [Tricycle](https://opencryptology.org/2025/1200.pdf) are recorded in [related work](related_work.md).",SUPPORTED,docs/related_work.md,
 docs/RESULTS_RETURN_4.md,124,"NOT COMPARABLE due to different hardware, protocols and workloads.",SUPPORTED,docs/related_work.md,
@@ -937,19 +961,19 @@ docs/RESULTS_RETURN_4.md,142,R2 now uploads one fresh ciphertext per layer (p19_
 docs/RESULTS_RETURN_4.md,146,The missing release and duplicate event contributed to the original linear drift.,UNVERIFIED,,Unverified. Unsupported causal attribution. Combined changes were measured without isolating individual effects
 docs/RESULTS_RETURN_4.md,147,External allocations may explain some transient device peaks.,UNVERIFIED,,Unverified. Hypothesis without an isolated comparison or attribution
 docs/RESULTS_RETURN_4.md,151,The app update interrupted P18 after 793 examples.,UNVERIFIED,,"Unverified. Session boundary at 793 is recorded, interruption cause is unconfirmed"
-docs/RESULTS_RETURN_4.md,151,The validated prefix was retained and the remaining 79 ran with fresh keys.,SUPPORTED,results/raw/p18_mem872.jsonl | model/pipeline.py | fhe/r1.cpp,"Session starts at 0 and 793, prefix validation and per-session KeyGen in code"
+docs/RESULTS_RETURN_4.md,151,The validated prefix was retained and the remaining 79 ran with fresh keys.,UNVERIFIED,,"H4 #939 UNVERIFIED. The session boundary is logged, but there is no run evidence of fresh key generation by the resumed executable. Sources checked: results/raw/p18_mem872.jsonl | model/pipeline.py | fhe/r1.cpp"
 docs/RESULTS_RETURN_4.md,151,Part of the original memory run overlapped a low-priority vendor build.,UNVERIFIED,,Unverified. No synchronized workload timeline to establish overlap or isolation
-docs/RESULTS_RETURN_4.md,151,P19 subsequently completed a separate uninterrupted full validation.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,Full ordered split with one process pair
+docs/RESULTS_RETURN_4.md,151,P19 subsequently completed a separate uninterrupted full validation.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,H4 #941 Full ordered split with one process pair
 docs/RESULTS_RETURN_4.md,151,No changed tolerances or CKKS parameters.,UNVERIFIED,,"Unverified. Logged settings cover only part of the claim, no complete before-and-after configuration"
-docs/RESULTS_RETURN_4.md,151,G1 and full paired accuracy passed.,SUPPORTED,results/raw/p19_upload.jsonl | results/raw/p19_memory.jsonl | docs/SPEC.md | scripts/return5.py,Paired predictions verified on fixed sample and full split
+docs/RESULTS_RETURN_4.md,151,G1 and full paired accuracy passed.,SUPPORTED,results/raw/p19_upload.jsonl | results/raw/p19_memory.jsonl | docs/SPEC.md | scripts/return5.py,H4 #943 Paired predictions verified on fixed sample and full split
 docs/RESULTS_RETURN_4.md,151,No new inference correctness failure occurred.,UNVERIFIED,,Unverified. Completed logs pass but cannot exclude failures in unlogged attempts
 docs/RESULTS_RETURN_4.md,155,Nsight export limitations are detailed above.,UNVERIFIED,,Unverified. Missing Nsight diagnostics. CUPTI summaries alone cannot establish the export failure
 docs/RESULTS_RETURN_4.md,155,The earlier unused-ring NTT mismatch and historical native abort remain unresolved.,UNVERIFIED,,explicit uncertainty
-docs/RESULTS_RETURN_4.md,155,See [blockers](BLOCKERS.md).,SUPPORTED,docs/BLOCKERS.md,Document link checked
+docs/RESULTS_RETURN_4.md,155,See [blockers](BLOCKERS.md).,SUPPORTED,docs/BLOCKERS.md,H4 #947 Document link checked
 docs/RESULTS_RETURN_4.md,155,Rebuild the isolated copy with WSL python3 fhe/p18_build.py.,UNVERIFIED,,instruction or proposed work
-docs/RESULTS_RETURN_4.md,155,The mem200 mode uses the original binary.,SUPPORTED,model/pipeline.py,run_session selects default or isolated binary by mode
-docs/RESULTS_RETURN_4.md,155,mem872 and upload use the isolated binary.,SUPPORTED,model/pipeline.py,run_session selects default or isolated binary by mode
-docs/RESULTS_RETURN_4.md,155,Regenerate plots and tables with make reproduce.,SUPPORTED,Makefile | results/raw/p23.jsonl,Archived v0.1 table reproduction with templates
+docs/RESULTS_RETURN_4.md,155,The mem200 mode uses the original binary.,UNVERIFIED,,H4 #949 UNVERIFIED. The launcher selects the default path for mem200. It does not establish that the original binary occupied that path at run time. Sources checked: model/pipeline.py
+docs/RESULTS_RETURN_4.md,155,mem872 and upload use the isolated binary.,UNVERIFIED,,H4 #950 UNVERIFIED. The launcher selects the isolated path for mem872 and upload. The logs do not identify the binaries that occupied that path. Sources checked: model/pipeline.py
+docs/RESULTS_RETURN_4.md,155,Regenerate plots and tables with make reproduce.,SUPPORTED,Makefile | results/raw/p23.jsonl,H4 #951 Archived v0.1 table reproduction with templates
 docs/RESULTS_RETURN_4.md,159,"Contribution framing, license and venue.",UNVERIFIED,,"Unverified. Recommendation or pending decision, no completed result asserted"
 docs/RESULTS_RETURN_4.md,159,Rental remains excluded.,UNVERIFIED,,Unverified. Historical funding or release decision without a decision record
 docs/RESULTS_RETURN_4.md,163,"Seeded serialization, actual network delays, DRAM throughput, individual patch effects, cause of external VRAM fluctuations and stability beyond the measured session.",UNVERIFIED,,"Unverified. Open question or missing measurement, no conclusion established"
@@ -963,10 +987,10 @@ docs/RESULTS_RETURN_5.md,6,Device peak 8187.5 MiB.,SUPPORTED,results/raw/p19_mem
 docs/RESULTS_RETURN_5.md,7,"Setup 357,149,725 B once (357,148,547 B keys), then 10,496,890 B up + 2,633,070 B down = 13,129,960 B per inference.",SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
 docs/RESULTS_RETURN_5.md,7,Cumulative payload covers setup at request 28.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
 docs/RESULTS_RETURN_5.md,7,Source `results/raw/p19_memory.jsonl`.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,
-docs/RESULTS_RETURN_5.md,9,G1 and G2 passed.,SUPPORTED,results/raw/p19_upload.jsonl | results/raw/p19_memory.jsonl | docs/SPEC.md | scripts/return5.py,Paired predictions verified on fixed sample and full split
-docs/RESULTS_RETURN_5.md,9,"G3 covers instrumented local costs, with process VRAM only partially observable.",SUPPORTED,results/raw/p19_memory.jsonl | results/raw/p24.csv | fhe/r1.cpp,Device and pool readings do not provide complete process VRAM
-docs/RESULTS_RETURN_5.md,9,G4 remains a conditional model.,SUPPORTED,scripts/return5.py | docs/SPEC.md,Conditional network calculations only
-docs/RESULTS_RETURN_5.md,9,G5 passed for tagged tables with their templates.,SUPPORTED,results/raw/p23.jsonl | Makefile,Archived v0.1 checksum test records five matching outputs and requires templates
+docs/RESULTS_RETURN_5.md,9,G1 and G2 passed.,SUPPORTED,results/raw/p19_upload.jsonl | results/raw/p19_memory.jsonl | docs/SPEC.md | scripts/return5.py,H4 #965 Paired predictions verified on fixed sample and full split
+docs/RESULTS_RETURN_5.md,9,"G3 covers instrumented local costs, with process VRAM only partially observable.",SUPPORTED,results/raw/p19_memory.jsonl | results/raw/p24.csv | fhe/r1.cpp,H4 #966 Device and pool readings do not provide complete process VRAM
+docs/RESULTS_RETURN_5.md,9,G4 remains a conditional model.,SUPPORTED,scripts/return5.py | docs/SPEC.md,H4 #967 Conditional network calculations only
+docs/RESULTS_RETURN_5.md,9,G5 passed for tagged tables with their templates.,SUPPORTED,results/raw/p23.jsonl | Makefile,H4 #968 Archived v0.1 checksum test records five matching outputs and requires templates
 docs/RESULTS_RETURN_5.md,10,"The historical device peak first appeared in the report for index 26, layer 1, R1.",SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py,"first: order, no novelty claim"
 docs/RESULTS_RETURN_5.md,10,Exact phase remains UNVERIFIED.,UNVERIFIED,,explicit uncertainty
 docs/RESULTS_RETURN_5.md,11,The quiet-start replay peaked at 3615.5 MiB.,SUPPORTED,results/raw/p19_memory.jsonl | scripts/return5.py | results/raw/p24.jsonl,
@@ -980,17 +1004,17 @@ docs/RESULTS_RETURN_5.md,27,Local tag `v0.1` points to `f2ea6fda72810ab10264724b
 docs/RESULTS_RETURN_5.md,27,"From fresh WSL extracts of `git archive v0.1`, the README build `cmake -S fhe -B fhe/build && cmake --build fhe/build --target r1 -j4` returned `[100%] Built target r1` with preinstalled vendor libraries.",SUPPORTED,results/raw/p23.jsonl | Makefile,
 docs/RESULTS_RETURN_5.md,27,The tagged Makefile build target is a placeholder.,SUPPORTED,results/raw/p23.jsonl | Makefile,
 docs/RESULTS_RETURN_5.md,27,"This tests compilation, not a clean dependency install or fresh training.",SUPPORTED,results/raw/p23.jsonl | Makefile,
-docs/RESULTS_RETURN_5.md,29,git archive v0.1 | tar -xC <fresh-dir>.,SUPPORTED,results/raw/p23.jsonl | Makefile,Archived v0.1 checksum test records five matching outputs and requires templates
+docs/RESULTS_RETURN_5.md,29,git archive v0.1 | tar -xC <fresh-dir>.,SUPPORTED,results/raw/p23.jsonl | Makefile,H4 #982 Archived v0.1 checksum test records five matching outputs and requires templates
 docs/RESULTS_RETURN_5.md,29,"Record sha256sum docs/RESULTS_RETURN*.md docs/memory18.svg, strip lines beginning with | from the reports and move the plot aside.",UNVERIFIED,,instruction or proposed work
-docs/RESULTS_RETURN_5.md,29,make reproduce and sha256sum -c matched all five outputs.,SUPPORTED,results/raw/p23.jsonl | Makefile,Archived v0.1 checksum test records five matching outputs and requires templates
-docs/RESULTS_RETURN_5.md,29,All four return reports and the P18 SVG matched exactly.,SUPPORTED,results/raw/p23.jsonl | Makefile,Archived v0.1 checksum test records five matching outputs and requires templates
-docs/RESULTS_RETURN_5.md,29,This checks table generation with the tracked prose and markers intact.,SUPPORTED,results/raw/p23.jsonl | Makefile,Archived v0.1 checksum test records five matching outputs and requires templates
-docs/RESULTS_RETURN_5.md,29,The [ledger](related_work.md) supplies literature context separately.,SUPPORTED,results/raw/p6_2.jsonl | docs/related_work.md | scripts/return5.py,Comparison combines raw rows with the literature ledger
+docs/RESULTS_RETURN_5.md,29,make reproduce and sha256sum -c matched all five outputs.,SUPPORTED,results/raw/p23.jsonl | Makefile,H4 #984 Archived v0.1 checksum test records five matching outputs and requires templates
+docs/RESULTS_RETURN_5.md,29,All four return reports and the P18 SVG matched exactly.,SUPPORTED,results/raw/p23.jsonl | Makefile,H4 #985 Archived v0.1 checksum test records five matching outputs and requires templates
+docs/RESULTS_RETURN_5.md,29,This checks table generation with the tracked prose and markers intact.,SUPPORTED,results/raw/p23.jsonl | Makefile,H4 #986 Archived v0.1 checksum test records five matching outputs and requires templates
+docs/RESULTS_RETURN_5.md,29,The [ledger](related_work.md) supplies literature context separately.,SUPPORTED,results/raw/p6_2.jsonl | docs/related_work.md | scripts/return5.py,H4 #987 Comparison combines raw rows with the literature ledger
 docs/RESULTS_RETURN_5.md,31,The smaller slabs require `python3 fhe/p18_build.py` in WSL and external vendor source.,SUPPORTED,fhe/p18_build.py,
 docs/RESULTS_RETURN_5.md,31,It uses `tempfile.mkdtemp` and copies `third_party/FIDESlib` before replacing a single matching initializer in the **copy** of `src/CudaUtils.cu`.,SUPPORTED,fhe/p18_build.py,
-docs/RESULTS_RETURN_5.md,31,"In `GPUmalloc`, requests through 64 MiB select 64 MiB, above that through 256 MiB select 256 MiB, and larger requests select 1024 MiB.",SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,Patched slab selection followed by small-request override and free-list check
-docs/RESULTS_RETURN_5.md,31,"The existing below-64-KiB branch overrides that choice, rounds to a power of two starting at 1024 bytes and sets the MiB count to rounded bytes divided by 1024.",SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,Patched slab selection followed by small-request override and free-list check
-docs/RESULTS_RETURN_5.md,31,Under MEMPOOL the cached power-of-two path allocates a slab when its free list is empty.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,Patched slab selection followed by small-request override and free-list check
+docs/RESULTS_RETURN_5.md,31,"In `GPUmalloc`, requests through 64 MiB select 64 MiB, above that through 256 MiB select 256 MiB, and larger requests select 1024 MiB.",SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,H4 #990 Patched slab selection followed by small-request override and free-list check
+docs/RESULTS_RETURN_5.md,31,"The existing below-64-KiB branch overrides that choice, rounds to a power of two starting at 1024 bytes and sets the MiB count to rounded bytes divided by 1024.",SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,H4 #991 Patched slab selection followed by small-request override and free-list check
+docs/RESULTS_RETURN_5.md,31,Under MEMPOOL the cached power-of-two path allocates a slab when its free list is empty.,SUPPORTED,fhe/p18_build.py | third_party/FIDESlib/src/CudaUtils.cu,H4 #992 Patched slab selection followed by small-request override and free-list check
 docs/RESULTS_RETURN_5.md,31,This is not a GPU memory cap.,SUPPORTED,fhe/p18_build.py,
 docs/RESULTS_RETURN_5.md,31,The private install goes to `fhe/build/p18-install`.,SUPPORTED,fhe/p18_build.py,
 docs/RESULTS_RETURN_5.md,31,No vendor-tree edit or setup patch is required.,SUPPORTED,fhe/p18_build.py,
@@ -1067,13 +1091,13 @@ docs/RESULTS_RETURN_5.md,103,"[P24](../results/raw/p24.csv) captured startup, wa
 docs/RESULTS_RETURN_5.md,104,[P16](paper/weights.md) separates prediction error from coefficient recovery.,SUPPORTED,results/raw/p16.jsonl,
 docs/RESULTS_RETURN_5.md,108,Other GPU activity or accounting outside the sampled pool could explain the transient.,UNVERIFIED,,Unverified. Hypothesis without an isolated comparison or attribution
 docs/RESULTS_RETURN_5.md,108,No logged measurement identifies its owner.,UNVERIFIED,,"Unverified. Device and pool samples lack process attribution, no exhaustive owner trace"
-docs/RESULTS_RETURN_5.md,112,The replay targets the historical spike window rather than another full split.,SUPPORTED,results/raw/p19_memory.jsonl | results/raw/p24.jsonl | model/pipeline.py,Replay covers indices 0 through 39 including historical peak index 26
-docs/RESULTS_RETURN_5.md,112,The idle check is a launch snapshot.,SUPPORTED,results/raw/p24_idle.txt | scripts/return5.py,One launch snapshot cannot prove continuous exclusivity
-docs/RESULTS_RETURN_5.md,112,No continuous proof of exclusivity.,SUPPORTED,results/raw/p24_idle.txt | scripts/return5.py,One launch snapshot cannot prove continuous exclusivity
+docs/RESULTS_RETURN_5.md,112,The replay targets the historical spike window rather than another full split.,SUPPORTED,results/raw/p19_memory.jsonl | results/raw/p24.jsonl | model/pipeline.py,H4 #1069 Replay covers indices 0 through 39 including historical peak index 26
+docs/RESULTS_RETURN_5.md,112,The idle check is a launch snapshot.,SUPPORTED,results/raw/p24_idle.txt | scripts/return5.py,H4 #1070 One launch snapshot cannot prove continuous exclusivity
+docs/RESULTS_RETURN_5.md,112,No continuous proof of exclusivity.,SUPPORTED,results/raw/p24_idle.txt | scripts/return5.py,H4 #1071 H3 #1071 Direct. The idle record is a prelaunch snapshot. The replay samples do not track process ownership continuously.
 docs/RESULTS_RETURN_5.md,112,"No CKKS, model, dataset or tolerance change.",UNVERIFIED,,"Unverified. Logged settings cover only part of the claim, no complete before-and-after configuration"
-docs/RESULTS_RETURN_5.md,112,"Local time excludes tokenization, setup, reference checking and real network delay.",SUPPORTED,scripts/return5.py | model/pipeline.py | fhe/r1.cpp,"Local sum includes embedding, encoder and classifier only"
+docs/RESULTS_RETURN_5.md,112,"Local time excludes tokenization, setup, reference checking and real network delay.",SUPPORTED,scripts/return5.py | model/pipeline.py | fhe/r1.cpp,"H4 #1073 Local sum includes embedding, encoder and classifier only"
 docs/RESULTS_RETURN_5.md,112,Prior variants retain their measured results.,UNVERIFIED,,Unverified. No complete prior-version comparison of all variant records
-docs/RESULTS_RETURN_5.md,112,The literature comparison supplements raw rows with the reviewed ledger.,SUPPORTED,results/raw/p6_2.jsonl | docs/related_work.md | scripts/return5.py,Comparison combines raw rows with the literature ledger
+docs/RESULTS_RETURN_5.md,112,The literature comparison supplements raw rows with the reviewed ledger.,SUPPORTED,results/raw/p6_2.jsonl | docs/related_work.md | scripts/return5.py,H4 #1075 Comparison combines raw rows with the literature ledger
 docs/RESULTS_RETURN_5.md,112,No paper text was generated.,UNVERIFIED,,Unverified. No historical file or host activity record establishes this negative claim
 docs/RESULTS_RETURN_5.md,116,A separate destructive-template test in a temporary extract returned `FileNotFoundError: [Errno 2] No such file or directory: 'docs/RESULTS_RETURN.md' when all Markdown templates were moved aside`.,SUPPORTED,results/raw/p23.jsonl,
 docs/RESULTS_RETURN_5.md,116,Retaining the tracked templates and clearing just table rows succeeded.,SUPPORTED,results/raw/p23.jsonl,
@@ -1085,10 +1109,10 @@ docs/RESULTS_RETURN_5.md,120,GPU rental is excluded.,UNVERIFIED,,Unverified. His
 docs/RESULTS_RETURN_5.md,124,"Exact historical phase, attribution to a process, continuous GPU exclusivity, a hard memory ceiling, fresh private installation on another machine and wide-area performance.",UNVERIFIED,,"Unverified. Open question or missing measurement, no conclusion established"
 docs/RESULTS_RETURN_5.md,128,Capture concurrent host process counters and device timestamps over a full split.,UNVERIFIED,,instruction or proposed work
 docs/RESULTS_RETURN_5.md,129,Pin the external vendor source and test private installation on an independent host.,UNVERIFIED,,instruction or proposed work
-docs/RESULTS_RETURN_6.md,5,"The committed baseline uses individual EvalRotate calls in fhe/r1.cpp, make_baby.",SUPPORTED,fhe/r1.cpp,"Baseline checked at a65e012 before b951d04, make_baby calls EvalRotate in a loop"
+docs/RESULTS_RETURN_6.md,5,"The committed baseline uses individual EvalRotate calls in fhe/r1.cpp, make_baby.",SUPPORTED,fhe/r1.cpp,H4 #1087 H3 #1087 Direct. The baseline at a65e012 calls EvalRotate in a loop in make_baby. The current default retains that path.
 docs/RESULTS_RETURN_6.md,5,The existing uncommitted hoist mode calls EvalFastRotationPrecompute once and passes the shifts together to EvalFastRotation.,UNVERIFIED,,"Unverified. Batched calls visible in b951d04, earlier uncommitted working tree not archived"
-docs/RESULTS_RETURN_6.md,5,Both evaluate (R1) and evaluate_r2 (R2) use this helper.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,Checked at b951d04 and current source. Both call sites share make_baby and only explicit hoist mode enables batching
-docs/RESULTS_RETURN_6.md,5,The default upload path still uses individual rotations.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,Checked at b951d04 and current source. Both call sites share make_baby and only explicit hoist mode enables batching
+docs/RESULTS_RETURN_6.md,5,Both evaluate (R1) and evaluate_r2 (R2) use this helper.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,H4 #1089 Checked at b951d04 and current source. Both call sites share make_baby and only explicit hoist mode enables batching
+docs/RESULTS_RETURN_6.md,5,The default upload path still uses individual rotations.,SUPPORTED,fhe/r1.cpp | model/pipeline.py,H4 #1090 Checked at b951d04 and current source. Both call sites share make_baby and only explicit hoist mode enables batching
 docs/RESULTS_RETURN_6.md,9,"Running python scripts/return6.py passed the scalar check, then raised AssertionError at line 26 in check(hoist, reference).",SUPPORTED,scripts/return6.py | docs/BLOCKERS.md,
 docs/RESULTS_RETURN_6.md,9,The distinct index count must equal the reference length.,SUPPORTED,scripts/return6.py | docs/BLOCKERS.md,
 docs/RESULTS_RETURN_6.md,13,| results/raw/p28_hoist.jsonl | 44 | 44 |,SUPPORTED,docs/BLOCKERS.md | scripts/return6.py,

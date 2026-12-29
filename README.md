@@ -1,10 +1,21 @@
 # CipherLM
 
-CipherLM tests whether a laptop can classify a movie review as positive or negative while keeping the text private from a GPU server. The client encrypts numbers that represent the text. The server does part of the calculation on those encrypted numbers, and the client decrypts intermediate results and finishes the prediction. See the [design](docs/SPEC.md) for how BERT-Tiny and CKKS work together.
+- CipherLM uses a small language model to tell whether a movie review is positive or negative.
+- The goal is to let a GPU help without giving the server the review in plain text.
+- A client turns the words into numbers and encrypts them before sending them to the server.
+- The GPU works on the encrypted numbers using a method called CKKS.
+- The client decrypts intermediate results and finishes the prediction.
+- The two sides exchange messages eight times per review.
+- We tested BERT-Tiny on 872 reviews from the SST-2 validation set.
+- The encrypted and ordinary versions agreed on every prediction.
+- Both versions classified 706 reviews correctly.
+- The chart shows how much data each version of the protocol sends and receives per review.
+
+![Upload and download traffic per review, in megabytes](docs/paper/traffic.svg)
 
 <!-- current -->
 > **Current default · P19 on RTX 4060 Laptop**
-> 706/872 correct (80.963303%) on both paths, 872/872 matches, maximum logit error 1.49264e-10. Median local latency 2610.534 ms including embedding and classification. Device peak 8187.5 MiB.
+> 706/872 correct (80.963303%) on both paths, 872/872 matches, maximum logit error 1.49264e-10. Median local latency 2610.534 ms including embedding and classification. Peak GPU pool reservation was 2496 MiB. Typical device use was 3615.5 MiB (median after each input). A transient spike to 8187.5 MiB remains unexplained.
 > Setup 357,149,725 B once (357,148,547 B keys), then 10,496,890 B up + 2,633,070 B down = 13,129,960 B per inference. Cumulative payload covers setup at request 28. Source `results/raw/p19_memory.jsonl`.
 > See [validation and setup accounting](docs/RESULTS_RETURN_5.md).
 <!-- /current -->
@@ -49,7 +60,19 @@ python model/pipeline.py --p44
 python model/gpu_baseline.py
 ```
 
-The stdin command accepts one sentence. Use public examples only. The harness writes intermediate plaintext locally, uses temporary files for bulk IPC and can consume substantial disk space. Session setup and measured local I/O are separate from modeled network delays. Sequence length is capped at 32. The full run validates functional agreement on development data. A vendor NTT case still fails on a different ring. See [failures](docs/BLOCKERS.md). H1 is a partial cost estimate. No server-only inference or cross-system speedup is claimed.
+The stdin command accepts one sentence. Use public examples only. The harness writes intermediate plaintext locally, uses temporary files for bulk IPC and can consume substantial disk space. Sequence length is capped at 32. See the [design](docs/SPEC.md).
+
+## Limitations
+
+- **Network performance.** We ran the client and server on one laptop. Network delays are estimates. We have no real-network test.
+- **GPU memory.** Device memory use spiked early in the full run. The spike did not recur in a shorter replay, and its cause remains unexplained.
+- **Reliability.** A native process crashed during an early run. We recovered the completed examples and finished in shorter sessions. The [crash investigation](docs/BLOCKERS.md) did not establish the cause.
+- **Vendor test.** A FIDESlib NTT test produced different CPU and GPU results for a ring size outside the inference configuration. The [mismatch](docs/BLOCKERS.md) remains unresolved.
+- **Model confidentiality.** The server knows the model weights. The privacy goal covers the client's input.
+- **Slab patch.** Building the [GPU memory allocation patch](fhe/p18_build.py) requires the FIDESlib source tree. The repository archive omits that vendor source.
+- **Reproduction.** `make reproduce` rebuilds tables from archived results and refreshes associated figures. It does not train the model, rerun inference or collect new measurements.
+- **Speed.** Median local time per review was about 2.6 s for the hybrid system versus about 0.98 ms for plaintext BERT-Tiny on a single CPU thread. The [timing comparison](docs/paper/cost.md) uses 872 hybrid inputs and 100 CPU inputs.
+- **Weight recovery.** A client can reconstruct feed-forward weights from its own activations. In [these experiments](docs/paper/weights.md), the client recovered the down-projection weights while fitting the bias. For the up-projection, it needed the bias to recover the weights uniquely.
 
 ## License
 
