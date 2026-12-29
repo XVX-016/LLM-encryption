@@ -1,18 +1,27 @@
 document,kind,line,sentence,sources,review
-README.md,line,3,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
-README.md,line,14,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
-README.md,line,15,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
-README.md,line,16,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
-README.md,line,17,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
-README.md,line,18,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
-README.md,line,22,,Makefile scripts/comparison.py eval/cost_model.py,
-README.md,line,26,,fhe/CMakeLists.txt p19_memory,
-README.md,line,34,,fhe/p18_build.py tests/test_numpy.py model/t2_1_baseline.py,
-README.md,line,38,,model/pipeline.py model/t2_1_baseline.py,
-README.md,line,52,,fhe/r1.cpp model/pipeline.py p19_memory docs/BLOCKERS.md eval/cost_model.py,
-README.md,sentence,34,4,,Unverified. Missing historical Windows package inventory
-README.md,sentence,56,2,,Unverified. No third-party license inventory or archived Perseus license in this checkout
-README.md,sentence,56,4,,Unverified. No third-party license inventory or archived Perseus license in this checkout
+README.md,line,3,,docs/SPEC.md model/pipeline.py,
+README.md,line,4,,docs/SPEC.md,
+README.md,line,5,,model/pipeline.py fhe/r1.cpp,
+README.md,line,6,,docs/SPEC.md fhe/r1.cpp,
+README.md,line,7,,model/pipeline.py fhe/r1.cpp,
+README.md,line,8,,docs/SPEC.md p19_memory,
+README.md,line,9,,model/pipeline.py p19_memory,
+README.md,line,10,,p19_memory,
+README.md,line,11,,p19_memory,
+README.md,line,12,,docs/paper/traffic.svg scripts/return5.py,
+README.md,line,25,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
+README.md,line,26,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
+README.md,line,27,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
+README.md,line,28,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
+README.md,line,29,,fhe/r1.cpp model/pipeline.py docs/SPEC.md,
+README.md,line,33,,Makefile scripts/comparison.py eval/cost_model.py,
+README.md,line,37,,fhe/CMakeLists.txt p19_memory,
+README.md,line,45,,fhe/p18_build.py tests/test_numpy.py model/t2_1_baseline.py,
+README.md,line,49,,model/pipeline.py model/t2_1_baseline.py,
+README.md,line,63,,fhe/r1.cpp model/pipeline.py p19_memory docs/BLOCKERS.md eval/cost_model.py,
+README.md,sentence,45,4,,Unverified. Missing historical Windows package inventory
+README.md,sentence,77,2,,Unverified. No third-party license inventory or archived Perseus license in this checkout
+README.md,sentence,77,4,,Unverified. No third-party license inventory or archived Perseus license in this checkout
 RESULTS_RETURN.md,line,13,,fhe/r1.cpp model/pipeline.py p4_3,
 RESULTS_RETURN.md,line,16,,p4_3 p4_2,
 RESULTS_RETURN.md,line,17,,p4_4,
@@ -46,7 +55,7 @@ RESULTS_RETURN.md,table,87,,p4_4,
 RESULTS_RETURN.md,table,105,,p6_2 docs/related_work.md,
 RESULTS_RETURN.md,table,125,,eval/cost_model.py,
 RESULTS_RETURN.md,sentence,14,1,p4_2 p4_3 p9 docs/SPEC.md scripts/stop_report.py,Fixed sample and full validation checked against G1 and G2
-RESULTS_RETURN.md,sentence,14,2,p4_3_single_1797900809211028800 scripts/audit9.py docs/SPEC.md,G3 covers sampled device use and native process RSS only
+RESULTS_RETURN.md,sentence,14,2,p4_3_single_1797900809211028800 scripts/audit9.py docs/SPEC.md,"H3 #67 Direct. The single-session log records eight rounds per request, client and GPU timings, traffic, setup and host and device memory."
 RESULTS_RETURN.md,sentence,14,3,eval/cost_model.py t2_5 t1_8 t1_9 p5_ln docs/SPEC.md,"Conditional model and omitted costs, no measured H1 run"
 RESULTS_RETURN.md,sentence,14,4,Makefile p23,Archived v0.1 table reproduction with templates
 RESULTS_RETURN.md,sentence,23,6,,"Unverified. Single-worker run completed with synchronization, but no controlled test isolates what prevented recurrence"
@@ -63,7 +72,7 @@ RESULTS_RETURN.md,sentence,160,3,fhe/r1.cpp qk4060,"Projection divisor and bias 
 RESULTS_RETURN.md,sentence,160,4,qk4060,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
 RESULTS_RETURN.md,sentence,160,5,,"Unverified. Open question or missing measurement, no conclusion established"
 RESULTS_RETURN.md,sentence,162,1,,"Unverified. Interpretation or scope qualification, not a measured result"
-RESULTS_RETURN.md,sentence,162,2,fhe/r1.cpp p4_2,Integrated context and tiled feed-forward path
+RESULTS_RETURN.md,sentence,162,2,fhe/r1.cpp p4_2,H3 #230 Direct. The pipeline reuses one depth-three context and tiles the feed-forward layers. All 100 rows report ring dimension 16384.
 RESULTS_RETURN.md,sentence,162,3,,"Unverified. Interpretation or scope qualification, not a measured result"
 RESULTS_RETURN.md,sentence,163,1,,Unverified. No synchronized workload timeline to establish overlap or isolation
 RESULTS_RETURN.md,sentence,163,2,,Unverified. No synchronized workload timeline to establish overlap or isolation
@@ -76,7 +85,7 @@ RESULTS_RETURN.md,sentence,165,1,eval/cost_model.py t2_5 t1_8 t1_9 p5_ln docs/SP
 RESULTS_RETURN.md,sentence,165,2,p5_ln p5_ranges fhe/ln_probe.cpp model/ln_reference.py,"Index 203 output LayerNorm has zero outside tokens, balanced recurrence and local refresh"
 RESULTS_RETURN.md,sentence,165,3,,Unverified. Probe log confirms dnum 4 but does not document the approval history
 RESULTS_RETURN.md,sentence,165,4,p5_ln eval/cost_model.py,"Both records retained, model filters for dnum 3"
-RESULTS_RETURN.md,sentence,165,5,p5_ln eval/cost_model.py,"Both records retained, model filters for dnum 3"
+RESULTS_RETURN.md,sentence,165,5,p5_ln eval/cost_model.py,H3 #248 Direct. The second probe records dnum 3 and the cost model selects it.
 RESULTS_RETURN.md,sentence,165,6,t1_9 t1_8 eval/cost_model.py,Model reads historical rows directly
 RESULTS_RETURN.md,sentence,166,1,,Unverified. No complete historical change or dependency audit
 RESULTS_RETURN.md,sentence,166,2,,Unverified. No complete historical change or dependency audit
@@ -90,12 +99,12 @@ RESULTS_RETURN.md,sentence,179,2,,"Unverified. Interpretation or scope qualifica
 RESULTS_RETURN.md,sentence,179,3,p7_3,"Scan records five pattern categories, limited to the recorded archive"
 RESULTS_RETURN.md,sentence,179,4,,"Unverified. Recommendation or pending decision, no completed result asserted"
 RESULTS_RETURN.md,sentence,185,1,docs/BLOCKERS.md,Historical account corroborated by both local t3_2.jsonl records. The log itself is untracked
-RESULTS_RETURN.md,sentence,185,2,qk4060,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
+RESULTS_RETURN.md,sentence,185,2,qk4060,H3 #274 Direct. Both divisor-eight rows passed.
 RESULTS_RETURN.md,sentence,185,3,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
 RESULTS_RETURN.md,sentence,185,4,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
 RESULTS_RETURN.md,sentence,185,5,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
 RESULTS_RETURN.md,sentence,185,6,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
-RESULTS_RETURN.md,sentence,185,7,docs/BLOCKERS.md p4_3 model/pipeline.py,Ordered split completed across multiple sessions
+RESULTS_RETURN.md,sentence,185,7,docs/BLOCKERS.md p4_3 model/pipeline.py,H3 #279 Direct. The incident log records the restart. The ordered split covers 872 indices with at most 12 per resumed session.
 RESULTS_RETURN.md,sentence,185,8,,"Unverified. Historical abort documented, recurrence risk not quantified"
 RESULTS_RETURN.md,sentence,189,1,,"Unverified. Recommendation or pending decision, no completed result asserted"
 RESULTS_RETURN.md,sentence,191,1,,Unverified. Historical funding or release decision without a decision record
@@ -143,11 +152,11 @@ RESULTS_RETURN_2.md,table,119,,p11_profile,
 RESULTS_RETURN_2.md,table,133,,p11_profile,
 RESULTS_RETURN_2.md,table,156,,p7_3,
 RESULTS_RETURN_2.md,table,168,,scripts/scaling.py p11_cpu p11_profile,
-RESULTS_RETURN_2.md,sentence,16,2,docs/BLOCKERS.md p12,"Recorded stop at P12, scoped to that report"
+RESULTS_RETURN_2.md,sentence,16,2,docs/BLOCKERS.md p12,H3 #313 Direct. BLOCKERS records the stop at the failed P12 rerun. This applies to that reporting period.
 RESULTS_RETURN_2.md,sentence,20,1,scripts/return2.py p12_tasks,Raw log naming convention
 RESULTS_RETURN_2.md,sentence,20,2,p12 p12_tasks scripts/return2.py,Vendor reproduction records an expected nonzero exit
 RESULTS_RETURN_2.md,sentence,44,6,,"Unverified. Interpretation or scope qualification, not a measured result"
-RESULTS_RETURN_2.md,sentence,50,6,third_party/FIDESlib/api/CryptoContext.cpp,LoadContext signature accepts a public key
+RESULTS_RETURN_2.md,sentence,50,6,third_party/FIDESlib/api/CryptoContext.cpp,H3 #343 Direct. CryptoContext.cpp line 211 accepts a PublicKey in LoadContext.
 RESULTS_RETURN_2.md,sentence,52,6,fhe/r1.cpp docs/SPEC.md,Local fork shares account privileges
 RESULTS_RETURN_2.md,sentence,52,7,,Unverified. No historical file or host activity record establishes this negative claim
 RESULTS_RETURN_2.md,sentence,111,2,p10_base p11_profile fhe/r1.cpp,Base layout with extra per-round timing fields
@@ -169,10 +178,10 @@ RESULTS_RETURN_2.md,sentence,199,2,,Unverified. Hypothesis without an isolated c
 RESULTS_RETURN_2.md,sentence,199,3,,"Unverified. Interpretation or scope qualification, not a measured result"
 RESULTS_RETURN_2.md,sentence,203,1,fhe/r1.cpp qk4060,"Projection divisor and bias scaling, client restores squared factor before normalization"
 RESULTS_RETURN_2.md,sentence,203,2,fhe/r1.cpp qk4060,"Projection divisor and bias scaling, client restores squared factor before normalization"
-RESULTS_RETURN_2.md,sentence,203,3,fhe/r1.cpp qk4060,"Projection divisor and bias scaling, client restores squared factor before normalization"
+RESULTS_RETURN_2.md,sentence,203,3,fhe/r1.cpp qk4060,H3 #512 Direct. The client multiplies by the divisor twice before dividing by the square root of the head dimension.
 RESULTS_RETURN_2.md,sentence,203,4,fhe/r1.cpp qk4060,"Projection divisor and bias scaling, client restores squared factor before normalization"
 RESULTS_RETURN_2.md,sentence,203,5,qk4060,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
-RESULTS_RETURN_2.md,sentence,203,6,qk4060,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
+RESULTS_RETURN_2.md,sentence,203,6,qk4060,H3 #515 Direct. Row 4 records 3.9817e-12. The other scaled run has a different error.
 RESULTS_RETURN_2.md,sentence,203,7,qk4060,"Rows 1 and 3 failed unscaled, rows 2 and 4 passed scaled. The quoted scaled error is row 4"
 RESULTS_RETURN_2.md,sentence,205,5,,Unverified. No complete historical change or dependency audit
 RESULTS_RETURN_2.md,sentence,209,1,docs/BLOCKERS.md,"Contemporaneous incident account only, no independent console transcript"
@@ -223,7 +232,7 @@ RESULTS_RETURN_3.md,sentence,17,2,scripts/return3.py eval/cost_model.py,Link del
 RESULTS_RETURN_3.md,sentence,17,3,Makefile p23,Archived v0.1 table reproduction with templates
 RESULTS_RETURN_3.md,sentence,21,1,scripts/return3.py p17_tasks,Raw log naming convention
 RESULTS_RETURN_3.md,sentence,21,2,,Unverified. Task ledger says this report but does not record the reason for the placeholder
-RESULTS_RETURN_3.md,sentence,60,8,p11_profile p13_fold fhe/r1.cpp,Shared rotation key generation and equal setup_rot sizes
+RESULTS_RETURN_3.md,sentence,60,8,p11_profile p13_fold fhe/r1.cpp,H3 #623 Direct. The folding shifts already appear in the generated key set. Both logs record identical rotation-key sizes.
 RESULTS_RETURN_3.md,sentence,89,1,third_party/FIDESlib/api/Serialize.cpp,Binary cereal serialization includes the embedded context
 RESULTS_RETURN_3.md,sentence,89,2,p14_direct fhe/r1.cpp,Direct client and wrapper server exchanged ciphertexts in both directions
 RESULTS_RETURN_3.md,sentence,89,3,p14_direct fhe/r1.cpp,Direct client and wrapper server exchanged ciphertexts in both directions
@@ -236,17 +245,17 @@ RESULTS_RETURN_3.md,sentence,206,2,,Unverified. Hypothesis without an isolated c
 RESULTS_RETURN_3.md,sentence,206,3,fhe/r1.cpp,cudaMemGetInfo samples total device usage without process attribution
 RESULTS_RETURN_3.md,sentence,207,2,,Unverified. Hypothesis without an isolated comparison or attribution
 RESULTS_RETURN_3.md,sentence,211,1,,Unverified. No synchronized workload timeline to establish overlap or isolation
-RESULTS_RETURN_3.md,sentence,211,2,p13_fold p14_direct fhe/r1.cpp,Capture enabled inside timed encoder for fold and direct
-RESULTS_RETURN_3.md,sentence,211,3,p15_foldfull fhe/r1.cpp model/pipeline.py,Foldfull disables capture and uses one process pair in single-worker mode
+RESULTS_RETURN_3.md,sentence,211,2,p13_fold p14_direct fhe/r1.cpp,H3 #766 Direct. Both logged modes save activations inside the encoder timer.
+RESULTS_RETURN_3.md,sentence,211,3,p15_foldfull fhe/r1.cpp model/pipeline.py,H3 #767 Direct. The foldfull mode in the log leaves capture disabled.
 RESULTS_RETURN_3.md,sentence,211,4,p15_foldfull fhe/r1.cpp model/pipeline.py,Foldfull disables capture and uses one process pair in single-worker mode
 RESULTS_RETURN_3.md,sentence,211,5,,"Unverified. Logged settings cover only part of the claim, no complete before-and-after configuration"
 RESULTS_RETURN_3.md,sentence,211,6,scripts/ffn_fit.py .gitignore fhe/r1.cpp,Capture path under ignored build storage
 RESULTS_RETURN_3.md,sentence,211,7,p16 scripts/return3.py,Tables read the summary records
 RESULTS_RETURN_3.md,sentence,211,8,,Unverified. No complete historical change or dependency audit
 RESULTS_RETURN_3.md,sentence,215,1,,Unverified. Completed logs pass but cannot exclude failures in unlogged attempts
-RESULTS_RETURN_3.md,sentence,215,2,p03_vendor p12 docs/BLOCKERS.md,Vendor test and assertion recorded separately from inference
+RESULTS_RETURN_3.md,sentence,215,2,p03_vendor p12 docs/BLOCKERS.md,H3 #774 Direct. Both logs record the same failed test and line. BLOCKERS identifies the equality assertion and different ring.
 RESULTS_RETURN_3.md,sentence,215,4,,"Unverified. Single-worker run completed with synchronization, but no controlled test isolates what prevented recurrence"
-RESULTS_RETURN_3.md,sentence,215,5,docs/BLOCKERS.md,Document link checked
+RESULTS_RETURN_3.md,sentence,215,5,docs/BLOCKERS.md,H3 #777 Direct. The linked file exists and documents the cited incidents. This is a navigation check.
 RESULTS_RETURN_3.md,sentence,219,1,,"Unverified. Recommendation or pending decision, no completed result asserted"
 RESULTS_RETURN_3.md,sentence,220,2,,Unverified. Historical funding or release decision without a decision record
 RESULTS_RETURN_3.md,sentence,224,1,,"Unverified. Open question or missing measurement, no conclusion established"
@@ -280,12 +289,12 @@ RESULTS_RETURN_4.md,table,107,,p21,
 RESULTS_RETURN_4.md,table,128,,p19_upload p13_fold p10_base p10_both,
 RESULTS_RETURN_4.md,sentence,16,1,,Unverified. Missing Nsight diagnostics. CUPTI summaries alone cannot establish the export failure
 RESULTS_RETURN_4.md,sentence,69,1,fhe/p18_build.py third_party/FIDESlib/src/CKKS/LimbPartitionMGPU.cu,Non-graph asynchronous free replaces a commented release
-RESULTS_RETURN_4.md,sentence,69,2,fhe/p18_build.py third_party/FIDESlib/src/CKKS/LimbPartitionMGPU.cu,Non-graph asynchronous free replaces a commented release
+RESULTS_RETURN_4.md,sentence,69,2,fhe/p18_build.py third_party/FIDESlib/src/CKKS/LimbPartitionMGPU.cu,H3 #852 Direct. The patch uses cudaFreeAsync on the allocation stream only outside graph capture.
 RESULTS_RETURN_4.md,sentence,69,3,fhe/p18_build.py third_party/FIDESlib/src/CudaUtils.cu,Duplicate event creation and patched slab selection
 RESULTS_RETURN_4.md,sentence,69,4,fhe/p18_build.py third_party/FIDESlib/src/CudaUtils.cu,Duplicate event creation and patched slab selection
-RESULTS_RETURN_4.md,sentence,69,5,fhe/p18_build.py model/pipeline.py p18_mem872,"Combined patch build, individual effects unmeasured"
+RESULTS_RETURN_4.md,sentence,69,5,,H3 #855 UNVERIFIED. The build script applies all patches and the launcher selects the isolated path. The run log lacks a binary or build identifier linking it to that build.
 RESULTS_RETURN_4.md,sentence,69,7,,Unverified. No historical file or host activity record establishes this negative claim
-RESULTS_RETURN_4.md,sentence,90,1,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h third_party/FIDESlib/api/CryptoContext.cpp,Private-key overloads verified at OpenFHE lines 1419 and 1445 and FIDESlib lines 644 and 664
+RESULTS_RETURN_4.md,sentence,90,1,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h third_party/FIDESlib/api/CryptoContext.cpp,H3 #885 Direct. All four cited header and implementation lines declare the stated overloads.
 RESULTS_RETURN_4.md,sentence,90,2,,Unverified. No record of the scope of the historical source inspection
 RESULTS_RETURN_4.md,sentence,90,4,third_party/FIDESlib/api/Serialize.hpp,SerType enum lists BINARY and JSON
 RESULTS_RETURN_4.md,sentence,90,5,third_party/FIDESlib/deps/openfhe-src/src/pke/include/cryptocontext.h fhe/r1.cpp p10_compact,"Compress lines 2740-2757 describe scale reduction then limb dropping, not seeded serialization"
@@ -306,7 +315,7 @@ RESULTS_RETURN_4.md,sentence,151,7,,Unverified. Completed logs pass but cannot e
 RESULTS_RETURN_4.md,sentence,155,1,,Unverified. Missing Nsight diagnostics. CUPTI summaries alone cannot establish the export failure
 RESULTS_RETURN_4.md,sentence,155,3,docs/BLOCKERS.md,Document link checked
 RESULTS_RETURN_4.md,sentence,155,5,model/pipeline.py,run_session selects default or isolated binary by mode
-RESULTS_RETURN_4.md,sentence,155,6,model/pipeline.py,run_session selects default or isolated binary by mode
+RESULTS_RETURN_4.md,sentence,155,6,model/pipeline.py,H3 #950 Direct. run_session selects fhe/build/p18/r1_bench for both mem872 and upload.
 RESULTS_RETURN_4.md,sentence,155,7,Makefile p23,Archived v0.1 table reproduction with templates
 RESULTS_RETURN_4.md,sentence,159,1,,"Unverified. Recommendation or pending decision, no completed result asserted"
 RESULTS_RETURN_4.md,sentence,159,2,,Unverified. Historical funding or release decision without a decision record
@@ -349,7 +358,7 @@ RESULTS_RETURN_5.md,sentence,108,1,,Unverified. Hypothesis without an isolated c
 RESULTS_RETURN_5.md,sentence,108,2,,"Unverified. Device and pool samples lack process attribution, no exhaustive owner trace"
 RESULTS_RETURN_5.md,sentence,112,1,p19_memory p24 model/pipeline.py,Replay covers indices 0 through 39 including historical peak index 26
 RESULTS_RETURN_5.md,sentence,112,2,results/raw/p24_idle.txt scripts/return5.py,One launch snapshot cannot prove continuous exclusivity
-RESULTS_RETURN_5.md,sentence,112,3,results/raw/p24_idle.txt scripts/return5.py,One launch snapshot cannot prove continuous exclusivity
+RESULTS_RETURN_5.md,sentence,112,3,results/raw/p24_idle.txt scripts/return5.py,H3 #1071 Direct. The idle record is a prelaunch snapshot. The replay samples do not track process ownership continuously.
 RESULTS_RETURN_5.md,sentence,112,4,,"Unverified. Logged settings cover only part of the claim, no complete before-and-after configuration"
 RESULTS_RETURN_5.md,sentence,112,5,scripts/return5.py model/pipeline.py fhe/r1.cpp,"Local sum includes embedding, encoder and classifier only"
 RESULTS_RETURN_5.md,sentence,112,6,,Unverified. No complete prior-version comparison of all variant records
@@ -361,7 +370,7 @@ RESULTS_RETURN_5.md,sentence,124,1,,"Unverified. Open question or missing measur
 RESULTS_RETURN_6.md,line,5,,fhe/r1.cpp,
 RESULTS_RETURN_6.md,line,9,,scripts/return6.py docs/BLOCKERS.md,
 RESULTS_RETURN_6.md,line,16,,scripts/return6.py docs/BLOCKERS.md,
-RESULTS_RETURN_6.md,sentence,5,1,fhe/r1.cpp,"Baseline checked at a65e012 before b951d04, make_baby calls EvalRotate in a loop"
+RESULTS_RETURN_6.md,sentence,5,1,fhe/r1.cpp,H3 #1087 Direct. The baseline at a65e012 calls EvalRotate in a loop in make_baby. The current default retains that path.
 RESULTS_RETURN_6.md,sentence,5,2,,"Unverified. Batched calls visible in b951d04, earlier uncommitted working tree not archived"
 RESULTS_RETURN_6.md,sentence,5,3,fhe/r1.cpp model/pipeline.py,Checked at b951d04 and current source. Both call sites share make_baby and only explicit hoist mode enables batching
 RESULTS_RETURN_6.md,sentence,5,4,fhe/r1.cpp model/pipeline.py,Checked at b951d04 and current source. Both call sites share make_baby and only explicit hoist mode enables batching
@@ -378,3 +387,10 @@ CAPTIONS.md,line,5,,p19_memory scripts/return5.py fhe/r1.cpp,
 CAPTIONS.md,line,6,,p19_memory scripts/return5.py p6_1 p11_cpu,
 CAPTIONS.md,line,7,,p16 scripts/ffn_fit.py,
 CAPTIONS.md,line,8,,p6_2 docs/related_work.md,
+README.md,line,67,,docs/SPEC.md scripts/return7.py,
+README.md,line,68,,p19_memory p24 scripts/return5.py,
+README.md,line,69,,docs/BLOCKERS.md p4_3,
+README.md,line,70,,docs/BLOCKERS.md p12,
+README.md,line,71,,docs/SPEC.md,
+README.md,line,72,,fhe/p18_build.py scripts/install.sh,
+README.md,line,73,,Makefile scripts/return5.py,
